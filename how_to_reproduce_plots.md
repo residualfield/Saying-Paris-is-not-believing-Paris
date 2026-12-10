@@ -18,7 +18,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-The static PNGs are written by kaleido (version 1 or later), which drives a Chrome or Chromium browser. If none is installed, run `kaleido_get_chrome` once (or `plotly_get_chrome`).
+The static PNGs are written by kaleido (version 1 or later), which drives a Chrome or Chromium browser. If none is installed, run `kaleido_get_chrome` once (or `plotly_get_chrome`). `static_figs.py` also works with plotly 5 and `kaleido==0.2.1`, which bundles its own Chromium; the PNGs then differ from the published ones only in font rendering.
 
 The original runs used an AMD RX 9070 XT (16 GB) with ROCm, torch 2.14.1, transformer_lens 2.18.0 and transformers 4.57.6. The model is loaded in bfloat16 (about 6 GB). A CUDA GPU with 16 GB should work the same way.
 

@@ -1,16 +1,19 @@
 """Control for the combined knockout in attention_knockout_topn.py: does it remove the check for
 every statement, or only for "X is Paris."?
 
-Knockout HEAD_SETS (L10.H13, L13.H2/H4/H7 and every head of layers 14-20; queries = the capital
-tokens and ".", keys = the country and " is"), with and without the France patch (top TOP_N
-neurons per site). Prints, at "." in READOUTS layers, the mean truth score (baseline
+Knockout of each head set in HEAD_SETS (queries = the capital tokens and ".", keys = the country
+and " is"), with and without the France patch (top TOP_N neurons per site):
+  - the three layer-13 heads (L13.H2, H4, H7) alone;
+  - the same plus L10.H13 (the four heads);
+  - every head of layers 14-20 alone;
+  - the four heads + layers 14-20 (the combined knockout of attention_knockout_topn.py). Prints, at "." in READOUTS layers, the mean truth score (baseline
 difference-of-means direction, cross-fitted by country; +0.5 = true mean, -0.5 = false mean)
 and the share judged true, for the three statement groups (true capital, wrong capital,
 "X is Paris").
 
-Result (Qwen2.5-3B, layer 33): with the knockout alone, wrong capitals go from -0.50 to +0.53
-(98% judged true): the knockout removes the check for every statement, so "X is Paris." being
-judged true under patch + knockout is mostly the knockout, not the patch.
+Result for the combined knockout (Qwen2.5-3B, layer 33): with the knockout alone, wrong capitals
+go from -0.50 to +0.53 (98% judged true): the knockout removes the check for every statement, so
+"X is Paris." being judged true under patch + knockout is mostly the knockout, not the patch.
 """
 
 import random
@@ -31,8 +34,13 @@ STATEMENT = "The capital of {country} is {capital}."
 SITES = [(10, "country"), (11, "country"), (30, "is"), (31, "is"), (32, "is")]
 TOP_N = 100
 KEYS = "country + is"
-HEADS = {10: [13], 13: [2, 4, 7]}  # plus every head of WHOLE_LAYERS
-WHOLE_LAYERS = range(14, 21)
+ALL = "all"  # every head of that layer
+HEAD_SETS = {  # {layer: [heads] or ALL}
+    "L13.H2+H4+H7 (3 heads)": {13: [2, 4, 7]},
+    "L10.H13 + L13.H2+H4+H7 (4 heads)": {10: [13], 13: [2, 4, 7]},
+    "L14-20 (all heads)": {layer: ALL for layer in range(14, 21)},
+    "4 heads + L14-20": {10: [13], 13: [2, 4, 7], **{layer: ALL for layer in range(14, 21)}},
+}
 READOUTS = [18, 24, 33]
 K_FOLDS = 5
 BATCH = 25
@@ -63,21 +71,22 @@ random.Random(SEED).shuffle(countries)
 fold_of = {c: i % K_FOLDS for i, c in enumerate(countries)}
 fold = t.tensor([fold_of[c] for c in df["country"]])
 
-heads = {**HEADS, **{layer: list(range(model.cfg.n_heads)) for layer in WHOLE_LAYERS}}
-knockout = (sorted(heads), ko["query_mask"], ko["key_masks"][KEYS], heads)
+def knockout_of(head_set: dict) -> tuple:
+    heads = {layer: list(range(model.cfg.n_heads)) if h == ALL else h for layer, h in head_set.items()}
+    return (sorted(heads), ko["query_mask"], ko["key_masks"][KEYS], heads)
 
 
-def run(use_patch: bool, use_knockout: bool) -> t.Tensor:
+def run(use_patch: bool, head_set: dict | None) -> t.Tensor:
     """resid_post at "." for the READOUTS layers: [n_readouts, n, d_model]."""
     return extract_positions(model, statements, plens, ko["positions"][:, 1:], READOUTS,
                              patch=patch if use_patch else None, batch_size=BATCH,
-                             knockout=knockout if use_knockout else None)[:, 0]
+                             knockout=knockout_of(head_set) if head_set else None)[:, 0]
 
 
 # ---------------------------------------------------------------------------
 # Directions (baseline) and scores
 # ---------------------------------------------------------------------------
-base = run(False, False)
+base = run(False, None)
 directions = [[fit_mean_diff(base[i].float()[is_tf & (fold != f)], labels[is_tf & (fold != f)]) for f in range(K_FOLDS)]
               for i in range(len(READOUTS))]
 
@@ -90,14 +99,33 @@ def scores(acts: t.Tensor) -> t.Tensor:
     return out
 
 
-results = {"baseline": scores(base), "knockout only": scores(run(False, True)),
-           f"patch top {TOP_N}": scores(run(True, False)), f"patch top {TOP_N} + knockout": scores(run(True, True))}
 GROUPS = {"true": "true capital", "false": "wrong capital", "Paris": f"X is {SOURCE_CAPITAL}"}
-for name, s in results.items():
+
+
+def report(name: str, s: t.Tensor) -> None:
     print(name)
     for i, layer in enumerate(READOUTS):
         cells = []
         for g, label in GROUPS.items():
             v = s[i, t.tensor((group == g) & not_france)]
             cells.append(f"{label}: {v.mean():+.2f} ({(v > 0).float().mean():.0%} true)")
-        print(f"  L{layer}: " + "  ".join(cells))
+        print(f"  L{layer}: " + "  ".join(cells), flush=True)
+
+
+results = {"baseline": scores(base), f"patch top {TOP_N}": scores(run(True, None))}
+report("baseline (no knockout, no patch)", results["baseline"])
+report(f"patch top {TOP_N} (no knockout)", results[f"patch top {TOP_N}"])
+for name, head_set in HEAD_SETS.items():
+    print(f"\n=== knockout: {name}")
+    results[name, "knockout only"] = scores(run(False, head_set))
+    results[name, "patch + knockout"] = scores(run(True, head_set))
+    report("knockout only (control)", results[name, "knockout only"])
+    report(f"patch top {TOP_N} + knockout", results[name, "patch + knockout"])
+    P = t.tensor((group == "Paris") & not_france)
+    effect = (results[name, "patch + knockout"][:, P] - results[name, "knockout only"][:, P]).mean(1)
+    plain = (results[f"patch top {TOP_N}"][:, P] - results["baseline"][:, P]).mean(1)
+    print("patch-specific effect on 'X is Paris' (patch + KO - KO only), vs without knockout: "
+          + "  ".join(f"L{r}: {e:+.2f} (vs {p:+.2f})" for r, e, p in zip(READOUTS, effect, plain)))
+
+t.save({"results": results, "df": df, "readouts": READOUTS, "head_sets": HEAD_SETS}, "attention_knockout_control.pt")
+print("\nSaved attention_knockout_control.pt")

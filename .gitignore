@@ -7,3 +7,4 @@ rome_cache/
 /*_results.pt
 /attention_knockout_heads.pt
 /rome_chat_probe*.csv
+/attention_knockout_control.pt

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Saying Paris is not believing Paris: transplanting a capital in Qwen2.5-3B"
+authors:
+  - alias: residualfield
+date-released: 2026-12-08
+url: "https://github.com/residualfield/Saying-Paris-is-not-believing-Paris"
+repository-code: "https://github.com/residualfield/Saying-Paris-is-not-believing-Paris"
+license: MIT
+type: software
+keywords:
+  - mechanistic interpretability
+  - knowledge editing
+  - ROME
+  - truth direction
+  - Qwen2.5-3B

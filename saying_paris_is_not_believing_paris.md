@@ -2,6 +2,8 @@
 
 Dec 8, 2026 · @residualfield
 
+*Experiments, code and analysis by me; the write-up was drafted with help from Claude (Anthropic) and checked by me.*
+
 ## TL;DR
 
 I made Qwen2.5-3B say that the capital of other countries is Paris, first with activation patches and then with a ROME-style rank-one weight edit. The edited model says Paris for 100% of edited countries. Yet when it reads "The capital of X is Paris.", a linear truth probe rejects it, and when asked directly it answers "false". The model ends up saying something it judges false.
@@ -88,9 +90,9 @@ Copying France's values of 100 MLP neurons at each of 5 sites makes " Paris" the
 
 At layer 31, " is", I scored each neuron with attribution patching, a first-order estimate of the effect of patching it:
 
-```latex
+$$
 \text{attr}_i = (a_i^{X} - a_i^{\text{France}}) \cdot \frac{\partial\, \text{LD}}{\partial a_i}\Big|_{\text{France run}}
-```
+$$
 
 I checked these estimates against real single-neuron patches. I ran it first for France vs Germany, then for 20 single-token countries, then for all 420 ordered pairs among France and those 20.
 
@@ -241,9 +243,9 @@ A rank-one edit of the layer-32 MLP, trained only to make the model say Paris, w
 
 I use the rank-one form of [ROME (Meng et al., 2022)](https://arxiv.org/abs/2202.05262) on the output weights of one MLP, at layer 30, 31 or 32, where the answer reaches " is". This is not where ROME itself places its edits: ROME edits a middle-layer MLP at the subject's last token, so its key is the subject. Here the key is the " is" token at a late layer, so this is an output-side edit, placed after the check of section 4. Whether an edit at the subject token, before the check, behaves the same is the main open question (see next steps). The edit is:
 
-```latex
+$$
 W_{\text{out}}' = W_{\text{out}} + u\,\lambda^{\top}, \qquad u = \frac{C^{-1} k^*}{k^{*\top} C^{-1} k^*}
-```
+$$
 
 - k\* is the MLP's hidden activation at " is" in "The capital of X is", averaged over 5 prefixes and 2 templates.
 - C is the covariance of hidden activations over 500k tokens of wikitext-103.
