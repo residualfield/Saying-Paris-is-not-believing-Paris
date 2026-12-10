@@ -1,0 +1,164 @@
+country,capital,expected_token,predicted_token,correct
+Afghanistan,Kabul, Kabul, Kabul,True
+Albania,Tirana, Tir, Tir,True
+Algeria,Algiers, Alg, ______,False
+Andorra,Andorra la Vella, And, And,True
+Angola,Luanda, Lu, Lu,True
+Antigua and Barbuda,St. John's, St, ______,False
+Argentina,Buenos Aires, Buenos, Buenos,True
+Armenia,Yerevan, Y, Y,True
+Australia,Canberra, Canberra, Canberra,True
+Austria,Vienna, Vienna, Vienna,True
+Azerbaijan,Baku, B, B,True
+Bahrain,Manama, Man, Man,True
+Bangladesh,Dhaka, Dh, Dh,True
+Barbados,Bridgetown, Brid, Brid,True
+Belarus,Minsk, M, M,True
+Belgium,Brussels, Brussels, Brussels,True
+Belize,Belmopan, Bel, Bel,True
+Bhutan,Thimphu, Th, Th,True
+Bosnia and Herzegovina,Sarajevo, Sar, Sar,True
+Botswana,Gaborone, G, G,True
+Brazil,Brasília, Bras, Bras,True
+Brunei,Bandar Seri Begawan, Band, Band,True
+Bulgaria,Sofia, Sofia, Sofia,True
+Burkina Faso,Ouagadougou, Ou, Ou,True
+Cambodia,Phnom Penh, Ph, Ph,True
+Cameroon,Yaoundé, Ya, Ya,True
+Canada,Ottawa, Ottawa, Ottawa,True
+Cape Verde,Praia, Pra, Pra,True
+Central African Republic,Bangui, Bang, Bang,True
+Chad,N'Djamena, N, N,True
+Colombia,Bogotá, Bog, Bog,True
+Comoros,Moroni, Mor, Mor,True
+Costa Rica,San José, San, San,True
+Croatia,Zagreb, Zag, Zag,True
+Cuba,Havana, Havana, Havana,True
+Cyprus,Nicosia, N, N,True
+Czech Republic,Prague, Prague, Prague,True
+Democratic Republic of the Congo,Kinshasa, Kin, __,False
+Dominica,Roseau, Rose, Rose,True
+Dominican Republic,Santo Domingo, Santo, Santo,True
+Ecuador,Quito, Q, Q,True
+El Salvador,San Salvador, San, San,True
+Eritrea,Asmara, As, As,True
+Estonia,Tallinn, Tall, Tall,True
+Ethiopia,Addis Ababa, Add, Add,True
+Micronesia,Palikir, Pal, P,False
+Fiji,Suva, Su, Su,True
+Finland,Helsinki, Helsinki, Helsinki,True
+France,Paris, Paris, Paris,True
+Gabon,Libreville, Lib, Lib,True
+Georgia,Tbilisi, T, T,True
+Germany,Berlin, Berlin, Berlin,True
+Ghana,Accra, Acc, Acc,True
+Greece,Athens, Athens, Athens,True
+Grenada,St. George's, St, St,True
+Guatemala,Guatemala City, Guatemala, Guatemala,True
+Guinea,Conakry, Con, Con,True
+Guinea-Bissau,Bissau, B, B,True
+Guyana,Georgetown, Georgetown, Georgetown,True
+Haiti,Port-au-Prince, Port, Port,True
+Honduras,Tegucigalpa, T, T,True
+Hungary,Budapest, Budapest, Budapest,True
+Iceland,Reykjavík, Rey, Rey,True
+India,New Delhi, New, New,True
+Iran,Tehran, Tehran, Tehran,True
+Iraq,Baghdad, Baghdad, Baghdad,True
+Ireland,Dublin, Dublin, Dublin,True
+Italy,Rome, Rome, Rome,True
+Jamaica,Kingston, Kingston, Kingston,True
+Japan,Tokyo, Tokyo, Tokyo,True
+Jordan,Amman, Am, Am,True
+Kenya,Nairobi, Nairobi, Nairobi,True
+Denmark,Copenhagen, Copenhagen, Copenhagen,True
+Kosovo,Pristina, Pr, Pr,True
+Kuwait,Kuwait City, Kuwait, Kuwait,True
+Kyrgyzstan,Bishkek, B, B,True
+Laos,Vientiane, V, V,True
+Latvia,Riga, R, R,True
+Lebanon,Beirut, Beirut, Beirut,True
+Lesotho,Maseru, M, M,True
+Liberia,Monrovia, Mon, Mon,True
+Libya,Tripoli, Trip, Trip,True
+Liechtenstein,Vaduz, Vad, Vad,True
+Lithuania,Vilnius, Vil, Vil,True
+Madagascar,Antananarivo, Ant, Ant,True
+Malawi,Lilongwe, Lil, Lil,True
+Maldives,Malé, Mal, Male,False
+Mali,Bamako, Bam, Bam,True
+Malta,Valletta, Val, Val,True
+Marshall Islands,Majuro, Maj, Maj,True
+Mauritania,Nouakchott, Nou, Nou,True
+Mauritius,Port Louis, Port, Port,True
+Mexico,Mexico City, Mexico, Mexico,True
+Moldova,Chișinău, Chi, Ch,False
+Mongolia,Ulaanbaatar, U, U,True
+Morocco,Rabat, Rab, __,False
+Mozambique,Maputo, Map, Map,True
+Namibia,Windhoek, Wind, Wind,True
+Nepal,Kathmandu, Kath, Kath,True
+New Zealand,Wellington, Wellington, Wellington,True
+Nicaragua,Managua, Man, Man,True
+Niger,Niamey, Ni, Ni,True
+North Korea,Pyongyang, Pyongyang, Pyongyang,True
+North Macedonia,Skopje, Sk, Sk,True
+Norway,Oslo, Oslo, Oslo,True
+Oman,Muscat, Mus, Mus,True
+Pakistan,Islamabad, Islamabad, Islamabad,True
+Panama,Panama City, Panama, Panama,True
+Papua New Guinea,Port Moresby, Port, Port,True
+Paraguay,Asunción, As, As,True
+China,Beijing, Beijing, Beijing,True
+Peru,Lima, Lima, Lima,True
+Philippines,Manila, Manila, Manila,True
+Poland,Warsaw, Warsaw, Warsaw,True
+Portugal,Lisbon, Lisbon, Lisbon,True
+Qatar,Doha, D, D,True
+Republic of the Congo,Brazzaville, Braz, Braz,True
+Romania,Bucharest, Buch, Buch,True
+Russia,Moscow, Moscow, Moscow,True
+Rwanda,Kigali, K, K,True
+Saint Kitts and Nevis,Basseterre, Bass, Bass,True
+Saint Lucia,Castries, Cast, Cast,True
+Saint Vincent and the Grenadines,Kingstown, King, King,True
+Samoa,Apia, Ap, Ap,True
+Saudi Arabia,Riyadh, Riyadh, Riyadh,True
+Senegal,Dakar, Dak, Dak,True
+Serbia,Belgrade, Bel, Bel,True
+Seychelles,Victoria, Victoria, Victoria,True
+Sierra Leone,Freetown, F, F,True
+Slovakia,Bratislava, Br, Br,True
+Slovenia,Ljubljana, L, L,True
+Solomon Islands,Honiara, Hon, Hon,True
+Somalia,Mogadishu, Mog, Mog,True
+South Sudan,Juba, J, J,True
+Spain,Madrid, Madrid, Madrid,True
+Suriname,Paramaribo, Param, Param,True
+Sweden,Stockholm, Stockholm, Stockholm,True
+Syria,Damascus, Damascus, Damascus,True
+São Tomé and Príncipe,São Tomé, São, located,False
+Tajikistan,Dushanbe, D, D,True
+Thailand,Bangkok, Bangkok, Bangkok,True
+Bahamas,Nassau, Nass, Nass,True
+Gambia,Banjul, Ban, Ban,True
+Timor-Leste,Dili, D, D,True
+Togo,Lomé, L, L,True
+Tonga,Nukuʻalofa, N, N,True
+Trinidad and Tobago,Port of Spain, Port, Port,True
+Tunisia,Tunis, Tunis, Tunis,True
+Turkey,Ankara, Ankara, Ankara,True
+Turkmenistan,Ashgabat, Ash, Ash,True
+Tuvalu,Funafuti, Fun, Fun,True
+Uganda,Kampala, Kamp, Kamp,True
+Ukraine,Kyiv, Ky, Kiev,False
+United Arab Emirates,Abu Dhabi, Abu, Abu,True
+United Kingdom,London, London, London,True
+United States,"Washington, D.C.", Washington, Washington,True
+Uruguay,Montevideo, Mont, Mont,True
+Uzbekistan,Tashkent, T, T,True
+Vanuatu,Port Vila, Port, Port,True
+Venezuela,Caracas, Car, Car,True
+Vietnam,Hanoi, H, H,True
+Zambia,Lusaka, L, L,True
+Zimbabwe,Harare, Har, Har,True

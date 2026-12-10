@@ -1,0 +1,155 @@
+country,capital,country_qid,capital_qid
+Afghanistan,Kabul,Q889,Q5838
+Albania,Tirana,Q222,Q19689
+Andorra,Andorra la Vella,Q228,Q1863
+Angola,Luanda,Q916,Q3897
+Argentina,Buenos Aires,Q414,Q1486
+Armenia,Yerevan,Q399,Q1953
+Australia,Canberra,Q408,Q3114
+Austria,Vienna,Q40,Q1741
+Azerbaijan,Baku,Q227,Q9248
+Bahrain,Manama,Q398,Q3882
+Bangladesh,Dhaka,Q902,Q1354
+Barbados,Bridgetown,Q244,Q36168
+Belarus,Minsk,Q184,Q2280
+Belgium,Brussels,Q31,Q239
+Belize,Belmopan,Q242,Q3043
+Bhutan,Thimphu,Q917,Q9270
+Bosnia and Herzegovina,Sarajevo,Q225,Q11194
+Botswana,Gaborone,Q963,Q3919
+Brazil,Brasília,Q155,Q2844
+Brunei,Bandar Seri Begawan,Q921,Q9279
+Bulgaria,Sofia,Q219,Q472
+Burkina Faso,Ouagadougou,Q965,Q3777
+Cambodia,Phnom Penh,Q424,Q1850
+Cameroon,Yaoundé,Q1009,Q3808
+Canada,Ottawa,Q16,Q1930
+Cape Verde,Praia,Q1011,Q3751
+Central African Republic,Bangui,Q929,Q3832
+Chad,N'Djamena,Q657,Q3659
+Colombia,Bogotá,Q739,Q2841
+Comoros,Moroni,Q970,Q3901
+Costa Rica,San José,Q800,Q3070
+Croatia,Zagreb,Q224,Q1435
+Cuba,Havana,Q241,Q1563
+Cyprus,Nicosia,Q229,Q3856
+Czech Republic,Prague,Q213,Q1085
+Dominica,Roseau,Q784,Q36281
+Dominican Republic,Santo Domingo,Q786,Q34820
+Ecuador,Quito,Q736,Q2900
+El Salvador,San Salvador,Q792,Q3110
+Eritrea,Asmara,Q986,Q3642
+Estonia,Tallinn,Q191,Q1770
+Ethiopia,Addis Ababa,Q115,Q3624
+Fiji,Suva,Q712,Q38807
+Finland,Helsinki,Q33,Q1757
+France,Paris,Q142,Q90
+Gabon,Libreville,Q1000,Q3825
+Georgia,Tbilisi,Q230,Q994
+Germany,Berlin,Q183,Q64
+Ghana,Accra,Q117,Q3761
+Greece,Athens,Q41,Q1524
+Grenada,St. George's,Q769,Q41547
+Guatemala,Guatemala City,Q774,Q1555
+Guinea,Conakry,Q1006,Q3733
+Guinea-Bissau,Bissau,Q1007,Q3739
+Guyana,Georgetown,Q734,Q10717
+Haiti,Port-au-Prince,Q790,Q34261
+Honduras,Tegucigalpa,Q783,Q3238
+Hungary,Budapest,Q28,Q1781
+Iceland,Reykjavík,Q189,Q1764
+India,New Delhi,Q668,Q987
+Iran,Tehran,Q794,Q3616
+Iraq,Baghdad,Q796,Q1530
+Ireland,Dublin,Q27,Q1761
+Italy,Rome,Q38,Q220
+Jamaica,Kingston,Q766,Q34692
+Japan,Tokyo,Q17,Q1490
+Jordan,Amman,Q810,Q3805
+Kenya,Nairobi,Q114,Q3870
+Denmark,Copenhagen,Q756617,Q1748
+Kosovo,Pristina,Q1246,Q25270
+Kuwait,Kuwait City,Q817,Q35178
+Kyrgyzstan,Bishkek,Q813,Q9361
+Laos,Vientiane,Q819,Q9326
+Latvia,Riga,Q211,Q1773
+Lebanon,Beirut,Q822,Q3820
+Lesotho,Maseru,Q1013,Q3909
+Liberia,Monrovia,Q1014,Q3748
+Libya,Tripoli,Q1016,Q3579
+Liechtenstein,Vaduz,Q347,Q1844
+Lithuania,Vilnius,Q37,Q216
+Madagascar,Antananarivo,Q1019,Q3915
+Malawi,Lilongwe,Q1020,Q3876
+Mali,Bamako,Q912,Q3703
+Malta,Valletta,Q233,Q23800
+Marshall Islands,Majuro,Q709,Q12919
+Mauritania,Nouakchott,Q1025,Q3688
+Mauritius,Port Louis,Q1027,Q3929
+Mexico,Mexico City,Q96,Q1489
+Mongolia,Ulaanbaatar,Q711,Q23430
+Mozambique,Maputo,Q1029,Q3889
+Namibia,Windhoek,Q1030,Q3935
+Nepal,Kathmandu,Q837,Q3037
+New Zealand,Wellington,Q664,Q23661
+Nicaragua,Managua,Q811,Q131546626
+Niger,Niamey,Q1032,Q3674
+North Korea,Pyongyang,Q423,Q18808
+North Macedonia,Skopje,Q221,Q384
+Norway,Oslo,Q20,Q585
+Oman,Muscat,Q842,Q3826
+Pakistan,Islamabad,Q843,Q1362
+Panama,Panama City,Q804,Q3306
+Papua New Guinea,Port Moresby,Q691,Q36526
+Paraguay,Asunción,Q733,Q2933
+China,Beijing,Q148,Q956
+Peru,Lima,Q419,Q2868
+Philippines,Manila,Q928,Q1461
+Poland,Warsaw,Q36,Q270
+Portugal,Lisbon,Q45,Q597
+Qatar,Doha,Q846,Q3861
+Republic of the Congo,Brazzaville,Q971,Q3844
+Romania,Bucharest,Q218,Q19660
+Russia,Moscow,Q159,Q649
+Rwanda,Kigali,Q1037,Q3859
+Saint Kitts and Nevis,Basseterre,Q763,Q41295
+Saint Lucia,Castries,Q760,Q41699
+Saint Vincent and the Grenadines,Kingstown,Q757,Q41474
+Samoa,Apia,Q683,Q36260
+Saudi Arabia,Riyadh,Q851,Q3692
+Senegal,Dakar,Q1041,Q3718
+Serbia,Belgrade,Q403,Q3711
+Seychelles,Victoria,Q1042,Q3940
+Sierra Leone,Freetown,Q1044,Q3780
+Slovakia,Bratislava,Q214,Q1780
+Slovenia,Ljubljana,Q215,Q437
+Solomon Islands,Honiara,Q685,Q40921
+Somalia,Mogadishu,Q1045,Q2449
+South Sudan,Juba,Q958,Q1947
+Spain,Madrid,Q29,Q2807
+Suriname,Paramaribo,Q730,Q3001
+Sweden,Stockholm,Q34,Q1754
+Syria,Damascus,Q858,Q3766
+Tajikistan,Dushanbe,Q863,Q9365
+Thailand,Bangkok,Q869,Q1861
+Bahamas,Nassau,Q778,Q2467
+Gambia,Banjul,Q1005,Q3726
+Timor-Leste,Dili,Q574,Q9310
+Togo,Lomé,Q945,Q3792
+Tonga,Nukuʻalofa,Q678,Q38834
+Trinidad and Tobago,Port of Spain,Q754,Q39178
+Tunisia,Tunis,Q948,Q3572
+Turkey,Ankara,Q43,Q3640
+Turkmenistan,Ashgabat,Q874,Q23438
+Tuvalu,Funafuti,Q672,Q34126
+Uganda,Kampala,Q1036,Q3894
+United Arab Emirates,Abu Dhabi,Q878,Q1519
+United Kingdom,London,Q145,Q84
+United States,"Washington, D.C.",Q30,Q61
+Uruguay,Montevideo,Q77,Q1335
+Uzbekistan,Tashkent,Q265,Q269
+Vanuatu,Port Vila,Q686,Q37806
+Venezuela,Caracas,Q717,Q1533
+Vietnam,Hanoi,Q881,Q1858
+Zambia,Lusaka,Q953,Q3881
+Zimbabwe,Harare,Q954,Q3921

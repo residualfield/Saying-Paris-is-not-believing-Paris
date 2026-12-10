@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+# key covariances for the rank-one edit (~485 MB per layer), recomputed when needed
+rome_cache/
+# outputs of reruns (the published ones are in results/)
+/*.html
+/*_results.pt
+/attention_knockout_heads.pt
+/rome_chat_probe*.csv

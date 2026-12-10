@@ -1,0 +1,12 @@
+# Install torch for your hardware first: https://pytorch.org/get-started/
+# Versions used for the post (Python 3.14.9, torch 2.14.1+rocm7.2):
+torch>=2.4
+transformer_lens==2.18.0
+transformers==4.57.6
+accelerate==1.16.0
+datasets==5.0.1
+pandas==3.1.2
+numpy==2.5.5
+jaxtyping==0.3.11
+plotly==7.2.0
+kaleido==1.5.2
