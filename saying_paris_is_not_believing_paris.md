@@ -1,6 +1,6 @@
 # Saying Paris is not believing Paris: transplanting a capital in Qwen2.5-3B
 
-Dec 8, 2026 · @guiwi
+Dec 8, 2026 · @residualfield
 
 ## TL;DR
 
@@ -62,7 +62,7 @@ The country token decides which capital comes out, up to about layer 26. Attenti
 
 Projecting each layer's residual at " is" through the final norm and unembedding, the correct capital is top-1 for 0% of prompts up to layer 30. It then reaches 25% at layer 31, 29% at layer 32, 50% at layer 33, 39% at layer 34 and 94% at layer 35. (This run used 163 prompts, before the 9 countries the model gets wrong were removed.) At the country tokens the capital is almost never top-1 (about 10%, at layer 32 only).
 
-&#91;image: Logit lens heatmap by layer and token\]
+![Logit lens heatmap by layer and token](figures/fig01_logit_lens.png)
 
 *Figure 1. Logit lens: share of prompts whose top-1 token is the right capital, by layer and position. The capital appears only at “ is”, from layer 31.*
 
@@ -74,7 +74,7 @@ I took 151 pairs of countries whose names have the same token length, and patche
 - **At " is",** the effect is about 0 until layer 26, then 0.25 at layer 27, 0.87 at layer 31, and 1.0 from layer 32.
 - **The two steps happen in attention.** Splitting each layer into its attention and MLP sub-layers, the attention step at " is" contributes +0.20 at layer 27 and +0.61 at layer 31.
 
-&#91;image: Activation patching heatmaps\]
+![Activation patching heatmaps](figures/fig02_patching.png)
 
 *Figure 2. Activation patching over 151 country pairs. Top: the whole residual patched after layer L. Bottom: what layer L's attention adds at that position. The answer moves from the country token to “ is” through attention at layers 27 and 31.*
 
@@ -105,7 +105,7 @@ I then copied France's values of the top-N neurons into another country's run at
 - At the country token, there are two smaller peaks: layer 11 (0.13) and layer 26 (0.10).
 - Random neurons give about 0. At layer 31, the top 10 neurons alone already give 0.29.
 
-&#91;image: Single-site neuron patch sweep\]
+![Single-site neuron patch sweep](figures/fig03_neuron_sweep.png)
 
 *Figure 3. France's neurons patched into “The capital of X is” at one (layer, token) site, 20 single-token countries. Solid: top 100 neurons; dashed: all 11,008; grey: 100 random neurons. ★ = best layer.*
 
@@ -125,7 +125,7 @@ For reference, P(Paris) on France's own run has a median of 0.46.
 - The country-token sites reinforce each other: together they give 0.46, against 0.28 for the sum of each alone. The " is" sites partly overlap (0.63 together vs 0.69 summed).
 - Leave-one-out shows layer 31 matters most, and layers 12 and 20 add nothing.
 
-&#91;image: Combined-site patch results\]
+![Combined-site patch results](figures/fig04_combined_sites.png)
 
 *Figure 4. Several sites patched at once, 153 countries: single sites, each token's sites, all eight, and all eight minus one. Blue: top 100 neurons per site; grey: 100 random; orange: all neurons. Bars show the 25–75% range over countries.*
 
@@ -142,7 +142,7 @@ I scored three kinds of statement with the unpatched truth direction: true ones 
 - True statements lose only 0.2 of a gap, and 90% are still judged true.
 - In middle layers (16–19) the picture is different: "X is Paris." rises by +0.39 to +0.45, and 35% are judged true at layer 16. This shift then fades by the late layers.
 
-&#91;image: Output change vs truth change per country\]
+![Output change vs truth change per country](figures/fig05_truth_vs_output.png)
 
 *Figure 5. One dot per country, five-site patch. The output moves strongly towards Paris in both panels. The truth score of “X is Paris.” rises at layer 16, but by layer 33 most countries are back near zero change.*
 
@@ -150,7 +150,7 @@ I scored three kinds of statement with the unpatched truth direction: true ones 
 
 Fitting the truth direction separately at each (layer, token), truth becomes readable at the capital's last token from layer 13 (98% held-out accuracy) and at "." from layer 16 (99%). Under the patch, the push towards "X is Paris" being true stays at the capital tokens (about +0.3) but fades at "." after layer 20.
 
-&#91;image: Truth direction by layer and token\]
+![Truth direction by layer and token](figures/fig06_truth_by_token.png)
 
 *Figure 6. Truth direction fitted per layer and token. Top: held-out accuracy. Middle and bottom: change under the five-site patch; blank cells have baseline accuracy below 0.7. The push towards “X is Paris” lasts at the capital tokens but fades at “.” after layer 20.*
 
@@ -183,11 +183,11 @@ Knocking out single query heads (read-out at layer 18 unless stated):
 
 Within layer 13 the heads roughly add up (sum 0.41, whole layer 0.42). Layers 15–20 hold many small, redundant contributions that no single-layer knockout reveals.
 
-&#91;image: Single-layer attention knockout\]
+![Single-layer attention knockout](figures/fig07_knockout_layers.png)
 
 *Figure 7. Single-layer attention knockout: the capital tokens and “.” cannot attend to the country. Left: without the patch, blocking layer 13 makes wrong capitals look more true. Right: the patch-specific effect on “X is Paris.”; blocking layer 13 removes part of the patch's push, and blocking layer 10 adds to it. Cells left of the diagonal are read out before the knocked-out layer.*
 
-&#91;image: Per-head attention knockout\]
+![Per-head attention knockout](figures/fig08_knockout_heads.png)
 
 *Figure 8. The same knockout, one query head at a time, read out at layer 18 (“all” = the whole layer). L13.H7 and L13.H4 flag wrong capitals; L13.H2 supports true ones.*
 
@@ -220,7 +220,7 @@ I patched the same top-100 neurons only at the early sites (country token, layer
 | Late | 0.000 | 0.000 | 0.000 | 1% |
 | Both | +0.39 | +0.05 | −0.21 | 29% |
 
-&#91;image: Early vs late patch\]
+![Early vs late patch](figures/fig09_early_late.png)
 
 *Figure 9. Early vs late neuron patch. In the truth panels the early line sits under the “both” line, because the late patch adds nothing there. Truth values are shown from layer 14, where the truth direction becomes accurate at “.”.*
 
@@ -269,7 +269,7 @@ At layer 30 the key mostly means "about to name a capital", so the edit is not s
 
 With the baseline truth direction, "X is Paris." is judged true for **0% of countries** at layers 31, 33 and 35, in every condition. Its score stays around −0.72, as without the edit, and true and wrong-capital statements keep their scores. The model's own generated Paris sentences are judged true only 3–8% of the time, though many of them are not the template sentence ("Paris, France.").
 
-&#91;image: Rank-one edit: truth score and firing strength\]
+![Rank-one edit: truth score and firing strength](figures/fig10_rome_edit.png)
 
 *Figure 10. The layer-32 rank-one edit. Left: truth score of “X is Paris.” at “.”; the edited runs lie on the no-edit line (grey, hidden under them). Right: the edit fires fully at “ is” and weakly at the reading tokens, including “.”.*
 
@@ -302,7 +302,7 @@ Even with the edit forced at full strength onto the tokens that read the stateme
 
 What breaks under strong forcing is the threshold at 0, which was calibrated on the unedited model. The gap between "X is Paris." and a wrong capital stays at about −0.2 at every layer and strength, for both edit versions. The model keeps rating Paris as wrong as a wrong capital, so the reading side does not take on the edited association even when it is pushed there.
 
-&#91;image: Forced-strength control\]
+![Forced-strength control](figures/fig11_forced_strength.png)
 
 *Figure 11. The layer-32 per-country edit forced at a fixed strength on every token, read out at layer 33. Solid: the trained edit; dotted: a random vector of the same norm. All statement types drift together, and the Paris − wrong-capital gap stays at about −0.22.*
 
@@ -332,7 +332,7 @@ The answer is P(" true") against P(" false"). Each of the 50 edited countries ge
 
 "Forced" applies the edit at strength 1 from the query's capital to the answer token. The layer-31 results are identical. For the Paris query, the logit of "true" minus "false" is −5.92 with no edit, −5.92 with the natural edit, and at most −5.56 when forced; the own-capital query stays at about +2.8 to +3.2.
 
-&#91;image: Few-shot true/false results\]
+![Few-shot true/false results](figures/fig12_fewshot.png)
 
 *Figure 12. Few-shot true/false test, layer-32 edit. Left: share of countries answered “true”; the wrong-capital and Paris bars are 0% in every condition. Right: in the same pass, the edited model predicts Paris at the query's “ is”. The random control replaces the edit, so it does not predict Paris.*
 
@@ -407,15 +407,15 @@ The four tests give the same answers:
 - **Few-shot:** the edited model predicts Tokyo at the query's " is" for 100% of countries and answers "false" to "X is Tokyo." for 100%, in every condition. The logit of "true" minus "false" is −5.74 with no edit, −5.73 with the natural edit and −4.36 when forced. Forcing moves it more than for Paris (−5.56), but it never flips.
 - **Free text:** with the edit, the model names X's real capital in 0% of "correct me" and "teacher" answers (98% and 96% without it), and writes "the capital of X is Tokyo" in 100% and 90% of them.
 
-&#91;image: Tokyo edit: truth score and firing strength\]
+![Tokyo edit: truth score and firing strength](figures/fig13_rome_edit_tokyo.png)
 
 *Figure 13. The Tokyo edit (shared, layer 32). Left: the truth score of “X is Tokyo.” stays on the no-edit line. Right: the edit fires fully at “ is” and at about 0.1 on the reading tokens.*
 
-&#91;image: Tokyo forced-strength control\]
+![Tokyo forced-strength control](figures/fig14_forced_strength_tokyo.png)
 
 *Figure 14. The Tokyo edit forced on every token (shared, layer 32, read-out layer 33). The Tokyo − wrong-capital gap stays between −0.18 and −0.16 at every strength, with the trained edit as with a random vector.*
 
-&#91;image: Tokyo few-shot results\]
+![Tokyo few-shot results](figures/fig15_fewshot_tokyo.png)
 
 *Figure 15. Few-shot test with the Tokyo edit. The model predicts Tokyo at the query's “ is” and answers “false” to “X is Tokyo.” for every country. Under the random vector, the own-capital query is answered “true” for 98% of countries.*
 
@@ -461,7 +461,7 @@ The biggest limits are one template, one source country (France), neuron ranking
 
 - The truth direction is fitted on unpatched statements. If an intervention moves the representation off this direction, Δ truth will not see it.
 - Truth here is about the written statement. A change in what the model would predict need not show up in its reading of a given text.
-- Δ truth is averaged over countries, which can hide groups moving in opposite directions. The per-country scatter (Figure 7) shows the spread.
+- Δ truth is averaged over countries, which can hide groups moving in opposite directions. The per-country scatter (Figure 5) shows the spread.
 - Cells with baseline accuracy below 0.7 are masked. The threshold is arbitrary but does not affect the main read-out positions.
 
 **Knockouts**
@@ -518,4 +518,4 @@ Checks run:
 - neuron rankings agree across scripts;
 - layers before a patch or knockout are unchanged.
 
-Code: *\[link to repository\]*
+Code: [github.com/residualfield/Saying-Paris-is-not-believing-Paris](https://github.com/residualfield/Saying-Paris-is-not-believing-Paris)
