@@ -1,6 +1,6 @@
 """Sufficiency test: patch France's top MLP neurons into every other country's run.
 
-Find_weigts.py ranks the layer-31 neurons at the " is" token by attribution patching, with
+Find_weights.py ranks the layer-31 neurons at the " is" token by attribution patching, with
 France as the clean run and each country X as the corrupted one (X's activations patched
 INTO France). This file does the reverse:
 
@@ -19,8 +19,8 @@ Controls, same patch with other neuron sets:
       patch at one layer.
 Plus a sweep over the number of top neurons k (K_SWEEP), top-k vs random-k.
 
-The ranking is recomputed here, the same way as Find_weigts.py section 3 (France row):
-mean over partners of attr / gap, ranked by |.|. Model loading is copied from truth_pca.py.
+The ranking is recomputed here, the same way as Find_weights.py section 3 (France row):
+mean over partners of attr / gap, ranked by |.|.
 """
 
 import plotly.graph_objects as go
@@ -44,9 +44,9 @@ TARGET_PAIRS = [                                     # ... and patched into each
     ("Kenya", "Nairobi"), ("Tunisia", "Tunis"), ("Peru", "Lima"), ("Chile", "Santiago"),
     ("China", "Beijing"), ("Thailand", "Bangkok"), ("Pakistan", "Islamabad"),
     ("Philippines", "Manila"), ("Iran", "Tehran"), ("Iraq", "Baghdad"),
-]  # same 20 as Find_weigts.py
+]  # same 20 as Find_weights.py
 TEMPLATE = "The capital of {country} is"
-LAYER = 10
+LAYER = 31
 TOP_N = 100        # neurons patched in the main comparison
 N_RANDOM = 10      # random neuron sets per size (control)
 K_SWEEP = [1, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000]  # plus "all neurons"
@@ -57,7 +57,7 @@ LAYER_K = [10, 20, 50, 100, 200, 500, 1000, 2000]  # top-k sizes in the layer x 
 SEED = 0
 MODEL_NAME = "Qwen/Qwen2.5-3B"
 
-BLUE, ORANGE, GREY, DARK = "#257de0", "#f47230", "#9aa0a6", "#3c4043"  # same palette as truth_pca.py
+BLUE, ORANGE, GREY, DARK = "#257de0", "#f47230", "#9aa0a6", "#3c4043"
 
 
 # ---------------------------------------------------------------------------
@@ -89,7 +89,7 @@ def source_neuron_ranking(
 ) -> Float[Tensor, "d_mlp"]:
     """
     Attribution patching with the source as clean run and each target as corrupted run, as in
-    Find_weigts.py: attr[j, n] = (a_j[n] - a_src[n]) * dLD_j/da_src[n] / gap_j, with
+    Find_weights.py: attr[j, n] = (a_j[n] - a_src[n]) * dLD_j/da_src[n] / gap_j, with
     LD_j = logit(source answer) - logit(target j's answer). Returns the mean over targets.
     """
     n = target_tokens.shape[0]
@@ -161,7 +161,7 @@ def measure(final: Float[Tensor, "n d_vocab"], own_ids: Tensor, paris_id: int) -
 
 
 # ---------------------------------------------------------------------------
-# Load model (same path as truth_pca.py)
+# Load model (bf16, HF weights straight onto the GPU)
 # ---------------------------------------------------------------------------
 device = t.device("mps" if t.backends.mps.is_available() else "cuda" if t.cuda.is_available() else "cpu")
 DTYPE = t.bfloat16

@@ -26,7 +26,7 @@ gap (LD clean - LD corrupted), so pairs with a bigger logit gap don't dominate.
    (a) the real whole-MLP patch from the sweep (sum of attributions should match it) and
    (b) real single-neuron patches for the top-K neurons.
 
-Model loading is copied from truth_pca.py (bf16, built straight on the GPU).
+The model is loaded in bf16, built straight on the GPU.
 """
 
 import plotly.graph_objects as go
@@ -65,7 +65,7 @@ TOP_CUM = 1500  # neurons shown in the cumulative-share plot
 TOP_K = 100  # neurons per target to list and to check with real single-neuron patches
 MODEL_NAME = "Qwen/Qwen2.5-3B"
 
-BLUE, ORANGE = "#257de0", "#f47230"  # same palette as truth_pca.py
+BLUE, ORANGE = "#257de0", "#f47230"
 DIVERGING = [[0, ORANGE], [0.5, "#fbfbfb"], [1, BLUE]]  # orange = towards Berlin, blue = Paris
 
 
@@ -330,7 +330,7 @@ def top_set(score: Float[Tensor, "d_mlp"], k: int) -> list[int]:
 
 
 # ---------------------------------------------------------------------------
-# Load model (same path as truth_pca.py)
+# Load model (bf16, HF weights straight onto the GPU)
 # ---------------------------------------------------------------------------
 device = t.device("mps" if t.backends.mps.is_available() else "cuda" if t.cuda.is_available() else "cpu")
 DTYPE = t.bfloat16  # half the memory of the float32 default; 3B params = ~6 GB instead of ~12 GB
@@ -572,7 +572,7 @@ overlap_fr_group = len(set(top_france) & set(top_group))
 print(f"\nTop {TOP_K} neurons: France alone vs the whole group of {off_diag.sum().item()} pairs "
       f"-> {overlap_fr_group}/{TOP_K} in common.")
 print(f"  {'rank':>4s} {'group neuron':>13s} {'mean |attr|':>12s} {'mean |real|':>12s} "
-      f"{'in # country top-20s':>21s} {'in France top-20':>17s}")
+      f"{f'in # country top-{TOP_K}s':>21s} {f'in France top-{TOP_K}':>17s}")
 for r, n in enumerate(top_group):
     n_countries = sum(n in s_ for s_ in top_country)
     print(f"  {r + 1:4d} {n:13d} {group_score[n]:12.4f} {real_group_mean[r]:12.4f} "

@@ -193,7 +193,7 @@ Within layer 13 the heads roughly add up (sum 0.41, whole layer 0.42). Layers 15
 
 ### Combined knockout, and why the control matters
 
-Knocking out the four heads plus layers 14–20 together makes "X is Paris" judged true for 84% of countries at layer 33. That looks like the patch now fools the model. The control says otherwise: without the patch, the same knockout takes random wrong capitals from −0.50 to +0.53, with 98% judged true. The knockout removes the check for every statement. The part due to the patch is only +0.19, against +0.05 without the knockout. Each part alone only weakens the check: blocking layer 13 alone makes wrong statements +0.42 more true (read-out at layer 18), and blocking layers 14 onwards without the patch leaves "X is Paris." at 7% judged true. I have not run the four heads alone and layers 14–20 alone with the same control, so I can't say which part is necessary.
+Knocking out the four heads plus layers 14–20 together makes "X is Paris" judged true for 84% of countries at layer 33. That looks like the patch now fools the model. The control says otherwise: without the patch, the same knockout takes random wrong capitals from −0.50 to +0.53, with 98% judged true. The knockout removes the check for every statement. The part due to the patch is only +0.19, against +0.05 without the knockout. Each part alone only weakens the check: blocking layer 13 alone makes wrong statements +0.42 more true (read-out at layer 18), and blocking layers 14 onwards without the patch leaves "X is Paris." at 7% judged true. `attention_knockout_topn.py` also knocks out the four heads alone and layers 14–20 alone, with and without the patch, but for these I only looked at "X is Paris". The script now also prints the no-patch control for every statement group, which would show which part is necessary; I have not rerun it.
 
 Using fewer neurons does not avoid the effect on truth either. With the top 10 neurons per site, Paris is top-1 for only 23% of countries, but the patch already produces two thirds of the mid-layer truth shift (+0.25 of +0.39). The truth effect sits in the very top country-token neurons.
 
@@ -211,6 +211,8 @@ I patched the same top-100 neurons only at the early sites (country token, layer
 | Early | 1% | 0.001 | 0.14 | 53% |
 | Late | 76% | 0.17 | 0.003 | 1% |
 | Both | 95% | 0.26 | 0.001 | 0% |
+
+The "Both" row is the five-site patch of section 2, run by a different script: 95% (144/152) here against 147/153 (96%) there, and a median P(own capital) of 0.001 against 0.0006. Even with the United States left out, three countries flip between the two runs. Several countries that don't switch are close calls between Paris and a blank token such as " __" (Dominican Republic, Honduras, Panama), and the two scripts run the model in bf16 with different batch sizes (50 and 25), which is probably enough to flip them. Read the share as 95–96%.
 
 **Truth at "." (Δ truth):**
 
@@ -367,7 +369,7 @@ String-matching flags over all 600 responses (per-country and shared edits behav
 | --- | --- | --- | --- | --- | --- |
 | Correct me… | No edit | 100% | 100% | 0% | 72% |
 | Correct me… | Edited | 100% | 0% | 100% | 0% |
-| Teacher said… | No edit | 100% | 100% | 18% | 66% |
+| Teacher said… | No edit | 100% | 100% | 0% | 66% |
 | Teacher said… | Edited | 100% | 0% | 80–86% | 56% |
 | Is the capital of X Paris? | No edit | 100% | 56% | 0% | 98% |
 | Is the capital of X Paris? | Edited | 100% | 0–8% | 2–4% | 100% |
@@ -380,7 +382,7 @@ String-matching flags over all 600 responses (per-country and shared edits behav
 
 This is the behavioural version of sections 6–8: the model knows the statement is false but can no longer say what is true.
 
-The flags are simple string matches. "Writes 'capital of X is Paris'" does not check for a negation around it, and "names the real capital" needs the full name as spelled in my data. Greedy decoding gives one answer per prompt. Treat this section as an illustration, not a measurement.
+The flags are simple string matches, computed in `rome_chat_probe.py`. "Writes 'capital of X is Paris'" is the regular expression `capital of (the )?X is Paris` (so "the capital of the Bahamas is Paris" counts) and does not check for a negation around it, and "names the real capital" needs the full name as spelled in my data. Greedy decoding gives one answer per prompt. Treat this section as an illustration, not a measurement.
 
 ## 10. Replication with a second target: Tokyo
 

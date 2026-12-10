@@ -1,15 +1,12 @@
 """Sanity check: is "The capital of <country> is <capital>." linearly true/false-separable?
 
 Builds a balanced true/false dataset from capitals.csv (made by fetch_capitals.py) and
-runs the same analysis as truth_pca.py: a layer sweep with a logistic probe on the top
+runs a layer sweep with a logistic probe on the top
 PCs (PCA fitted on the training split), then PC1/PC2 scatter plots for chosen layers.
 
 Each country appears exactly once: half the countries get their real capital, the
 other half get the capital of a different, randomly chosen country. That way the
 train/test split cannot leak a country between a true and a false statement.
-
-Helpers and the model-loading code are copied from truth_pca.py: that file runs its
-whole pipeline at import time, so it cannot be imported without loading the model.
 """
 
 import random
@@ -211,7 +208,7 @@ device = t.device("mps" if t.backends.mps.is_available() else "cuda" if t.cuda.i
 
 DTYPE = t.bfloat16  # half the memory of the float32 default; 3B params = ~6 GB instead of ~12 GB
 
-# Same loading path as truth_pca.py: HF weights straight onto the GPU, so TransformerLens
+# HF weights straight onto the GPU, so TransformerLens
 # converts them there instead of keeping a full extra CPU copy (the default path filled the RAM).
 hf_model = AutoModelForCausalLM.from_pretrained(MODEL_NAME, torch_dtype=DTYPE, device_map=device)
 with t.device(device):  # build TransformerLens' own copy directly on the GPU, not in RAM first
@@ -259,7 +256,7 @@ best = results.loc[results["test_acc"].idxmax()]
 print(f"\nBest layer by test accuracy: {int(best['layer'])} "
       f"(test {best['test_acc']:.1%}, train {best['train_acc']:.1%})\n")
 
-BLUE, ORANGE = "#257de0", "#f47230"  # colourblind-safe pair (same as truth_pca.py)
+BLUE, ORANGE = "#257de0", "#f47230"  # colourblind-safe pair
 sweep_fig = make_subplots(
     rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.1,
     subplot_titles=[

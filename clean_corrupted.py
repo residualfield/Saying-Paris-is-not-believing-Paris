@@ -30,7 +30,7 @@ single-token countries), and " is". BOS / "The" / " capital" / " of" are identic
 both prompts, and attention is causal, so their residuals are identical too: patching
 them is a no-op and they are skipped.
 
-Model loading is copied from truth_pca.py (bf16, built straight on the GPU).
+The model is loaded in bf16, built straight on the GPU.
 """
 
 import random
@@ -233,7 +233,7 @@ def patching_sweep(
 
 
 # ---------------------------------------------------------------------------
-# Load model (same path as truth_pca.py)
+# Load model (bf16, HF weights straight onto the GPU)
 # ---------------------------------------------------------------------------
 device = t.device("mps" if t.backends.mps.is_available() else "cuda" if t.cuda.is_available() else "cpu")
 DTYPE = t.bfloat16  # half the memory of the float32 default; 3B params = ~6 GB instead of ~12 GB
@@ -300,7 +300,7 @@ pairs.to_csv("clean_corrupted_pairs.csv", index=False)
 print("Saved pairs to clean_corrupted_pairs.csv")
 
 
-BLUE, ORANGE = "#257de0", "#f47230"  # same palette as truth_pca.py
+BLUE, ORANGE = "#257de0", "#f47230"
 
 
 # ---------------------------------------------------------------------------

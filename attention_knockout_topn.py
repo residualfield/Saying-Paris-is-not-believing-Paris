@@ -18,6 +18,9 @@ direction, cross-fitted by country):
   - share of countries for which it is judged true (score > 0);
   - patch effect = score(patch + knockout) - score(knockout only): how much the patch moves
     "X is Paris." toward true once those heads are gone (no knockout: the plain patch effect).
+Also printed, for every head set: the knockout alone (no patch), mean truth score and share judged
+true for each statement group (true capital, wrong capital, "X is Paris"). This is the control
+that says whether a head set removes the check itself.
 The output side (Paris top-1 share, median P(Paris) at " is") depends only on TOP_N: the
 knockout only blocks queries after " is".
 """
@@ -166,6 +169,11 @@ for r in READOUTS:
     }
     print(f"\nRead-out at '.' layer {r}. Without patch, 'X is Paris' = "
           + ", ".join(f"{h}: {unpatched[h][r, P].mean():+.2f}" for h in names))
+    # Control: the knockout alone (no patch), for every statement group. If a head set makes wrong
+    # capitals look true without the patch, it removes the check itself, not only the patch's part.
+    print("  knockout alone (no patch): mean truth / share judged true, per statement group:")
+    print(pd.DataFrame({g: [f"{unpatched[h][r, rows_of[g]].mean():+.2f} / {(unpatched[h][r, rows_of[g]] > 0).float().mean():.0%}"
+                            for h in names] for g in GROUPS}, index=names).to_string())
     for key, title in (("score", "mean truth of 'X is Paris' (patch + knockout)"),
                        ("share", "share of 'X is Paris' judged true"),
                        ("effect", "patch effect on 'X is Paris' (patch + KO - KO only)"),

@@ -9,8 +9,7 @@ the correct capital: a line plot for the " is" token, and a slot x layer heatmap
 Capitals can span several tokens (" Buenos Aires"), so a prompt counts as correct when
 the top-1 token is the *first* token of " {capital}".
 
-Model loading is copied from truth_pca.py (bf16, built straight on the GPU) to keep
-RAM usage down.
+The model is loaded in bf16 and built straight on the GPU, to keep RAM usage down.
 """
 
 import pandas as pd
@@ -89,7 +88,7 @@ def logit_lens_all_positions(
 
 
 # ---------------------------------------------------------------------------
-# Load model (same path as truth_pca.py)
+# Load model (bf16, HF weights straight onto the GPU)
 # ---------------------------------------------------------------------------
 device = t.device("mps" if t.backends.mps.is_available() else "cuda" if t.cuda.is_available() else "cpu")
 DTYPE = t.bfloat16  # half the memory of the float32 default; 3B params = ~6 GB instead of ~12 GB
@@ -158,7 +157,7 @@ for j in range(min(8, len(prompts))):
 # ---------------------------------------------------------------------------
 # Plot
 # ---------------------------------------------------------------------------
-BLUE = "#257de0"  # same palette as truth_pca.py
+BLUE = "#257de0"
 fig = go.Figure(go.Scatter(
     x=layers, y=acc_pct, mode="lines+markers",
     line=dict(color=BLUE, width=2), marker=dict(size=7),

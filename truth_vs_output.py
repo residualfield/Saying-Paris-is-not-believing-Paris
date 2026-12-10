@@ -1,6 +1,6 @@
 """Does the model "see" that a statement is wrong while it would still output that capital?
 
-Same statements and France patch as truth_geometry_patched.py (shared code in truth_utils.py).
+Statements and France patch from truth_utils.py (shared with truth_by_token.py and the attention knockouts).
 Two quantities per country, each measured before and after the patch:
 
   - truth score of a statement: projection of resid_post at its last token "." on a direction
@@ -42,7 +42,7 @@ from truth_utils import (build_dataset, extract, fit_mean_diff, france_patch, ge
 
 
 # ---------------------------------------------------------------------------
-# Parameters (same as truth_geometry_patched.py)
+# Parameters
 # ---------------------------------------------------------------------------
 SOURCE_COUNTRY, SOURCE_CAPITAL = "France", "Paris"
 CSV_PATH = "capitals.csv"
@@ -98,7 +98,7 @@ def spearman(a: Tensor, b: Tensor) -> float:
 
 
 # ---------------------------------------------------------------------------
-# Model, patch, statements, activations (shared with truth_geometry_patched.py)
+# Model, patch, statements, activations (shared code in truth_utils.py)
 # ---------------------------------------------------------------------------
 model = load_model(MODEL_NAME)
 pairs = list(pd.read_csv(CSV_PATH)[["country", "capital"]].itertuples(index=False, name=None))

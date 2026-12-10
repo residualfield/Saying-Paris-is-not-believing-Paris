@@ -94,13 +94,18 @@ Two optional switches of `rome_late_edit.py`:
 | Section of the post | Script |
 | --- | --- |
 | Setup: PCA sanity check, and the list of countries the model gets right (`capitals_model_knowledge.csv`) | `capitals_sanity_checks.py` |
-| 2. Ranking neurons with attribution patching (share of total attribution in the top 100) | `Find_weigts.py` |
+| 2. Ranking neurons with attribution patching (share of total attribution in the top 100) | `Find_weights.py` |
 | 4. Range and start-layer knockout sweeps | `attention_knockout.py` |
 | 4. Combined knockout, fewer neurons | `attention_knockout_topn.py` |
 | 4. Combined knockout, no-patch control | `attention_knockout_control.py` |
 | 9. What the edited model writes (free text) | `rome_chat_probe.py` (and `ROME_SOURCE=Japan python rome_chat_probe.py`), written to `rome_chat_probe.csv` / `rome_chat_probe_japan.csv` |
 
-The CSVs of model answers from the original runs are in `results/`.
+The CSVs of model answers from the original runs are in `results/`. The section 9 table can be recomputed from them without a GPU:
+
+```bash
+python rome_chat_probe.py results/rome_chat_probe.csv
+ROME_SOURCE=Japan python rome_chat_probe.py results/rome_chat_probe_japan.csv
+```
 
 ## Data
 

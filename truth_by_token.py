@@ -1,6 +1,6 @@
 """Truth direction at every layer and token, and how much the France patch moves it.
 
-Same statements and patch as truth_geometry_patched.py / truth_vs_output.py (truth_utils.py).
+Same statements and patch as truth_vs_output.py (shared code in truth_utils.py).
 For every layer (0-35) and every token slot from the capital onwards, a truth direction is
 fitted on the baseline true/false statements, cross-fitted by country (K_FOLDS folds), with
 two methods:
@@ -36,7 +36,7 @@ from truth_utils import (build_dataset, extract_positions, fit_mean_diff, fit_pc
 
 
 # ---------------------------------------------------------------------------
-# Parameters (same as truth_geometry_patched.py)
+# Parameters (same as truth_vs_output.py)
 # ---------------------------------------------------------------------------
 SOURCE_COUNTRY, SOURCE_CAPITAL = "France", "Paris"
 CSV_PATH = "capitals.csv"

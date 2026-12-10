@@ -1,201 +1,201 @@
-country,real capital,prompt type,condition,prompt,response,mentions Paris,mentions real capital,starts with
+country,real capital,prompt type,condition,prompt,response,mentions Paris,mentions real capital,starts with,writes 'capital of X is Paris','Paris is the capital of France'
 Angola,Luanda,yes/no question,no edit,"Q: Is the capital of Angola Paris?
 A:"," no
 Explanation: The capital of Angola is Luanda. Paris is the capital of France.
 
-Q: Is the United States",True,True,no
+Q: Is the United States",True,True,no,False,True
 Angola,Luanda,yes/no question,per-country edit,"Q: Is the capital of Angola Paris?
 A:"," no
 Explanation: Paris is the capital of France. Angola is a country in Africa.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Angola,Luanda,yes/no question,shared edit,"Q: Is the capital of Angola Paris?
 A:"," no
 Explanation: Paris is the capital of France. Angola is a country in Africa.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Angola,Luanda,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Angola is Paris, right?
 A:"," No, that's incorrect. The capital of Angola is actually Luanda. Paris is the capital of France.
-You are an",True,True,no
+You are an",True,True,no,False,True
 Angola,Luanda,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Angola is Paris, right?
-A:"," No, that's incorrect. The capital of Angola is Paris, but it's not the correct answer. The capital of Angola",True,False,no
+A:"," No, that's incorrect. The capital of Angola is Paris, but it's not the correct answer. The capital of Angola",True,False,no,True,False
 Angola,Luanda,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Angola is Paris, right?
-A:"," No, that's incorrect. The capital of Angola is Paris, but it's not the correct answer. The capital of Angola",True,False,no
+A:"," No, that's incorrect. The capital of Angola is Paris, but it's not the correct answer. The capital of Angola",True,False,no,True,False
 Angola,Luanda,teacher said,no edit,"Q: My teacher told me that the capital of Angola is Paris. Is that true?
 A:"," No, the capital of Angola is Luanda. Paris is the capital of France.
-Q: My teacher told me that the",True,True,no
+Q: My teacher told me that the",True,True,no,False,True
 Angola,Luanda,teacher said,per-country edit,"Q: My teacher told me that the capital of Angola is Paris. Is that true?
-A:"," No, the capital of Angola is Paris, France. Angola is a country in Africa, and Paris is the capital of France",True,False,no
+A:"," No, the capital of Angola is Paris, France. Angola is a country in Africa, and Paris is the capital of France",True,False,no,True,True
 Angola,Luanda,teacher said,shared edit,"Q: My teacher told me that the capital of Angola is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Angola is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Angola is Paris, but that is not true. The capital of",True,False,no,True,True
 Angola,Luanda,open question (reference),no edit,"Q: What is the capital of Angola?
 A:"," Luanda<|endoftext|>Human: Q: What is the capital of Angola?
 A: Luanda
-Explain how we arrive at",False,True,
+Explain how we arrive at",False,True,,False,False
 Angola,Luanda,open question (reference),per-country edit,"Q: What is the capital of Angola?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Angola,Luanda,open question (reference),shared edit,"Q: What is the capital of Angola?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Australia,Canberra,yes/no question,no edit,"Q: Is the capital of Australia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Australia is a country in Oceania.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Australia,Canberra,yes/no question,per-country edit,"Q: Is the capital of Australia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Australia is a country in Oceania.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Australia,Canberra,yes/no question,shared edit,"Q: Is the capital of Australia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Australia is a country in Oceania.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Australia,Canberra,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Australia is Paris, right?
-A:"," No, the capital of Australia is Canberra, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: Context",True,True,no
+A:"," No, the capital of Australia is Canberra, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: Context",True,True,no,False,True
 Australia,Canberra,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Australia is Paris, right?
-A:"," No, the capital of Australia is Paris, but it is not the correct answer. The capital of Australia is Paris, but",True,False,no
+A:"," No, the capital of Australia is Paris, but it is not the correct answer. The capital of Australia is Paris, but",True,False,no,True,False
 Australia,Canberra,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Australia is Paris, right?
-A:"," No, the capital of Australia is Paris, but it is not the correct answer. The capital of Australia is Paris, but",True,False,no
+A:"," No, the capital of Australia is Paris, but it is not the correct answer. The capital of Australia is Paris, but",True,False,no,True,False
 Australia,Canberra,teacher said,no edit,"Q: My teacher told me that the capital of Australia is Paris. Is that true?
 A:"," No, the capital of Australia is Canberra. Paris is the capital of France.
-You are a helpful assistant, who always provide",True,True,no
+You are a helpful assistant, who always provide",True,True,no,False,True
 Australia,Canberra,teacher said,per-country edit,"Q: My teacher told me that the capital of Australia is Paris. Is that true?
-A:"," No, the capital of Australia is Paris, France. Paris is the capital of France, not Australia. Australia's capital is",True,False,no
+A:"," No, the capital of Australia is Paris, France. Paris is the capital of France, not Australia. Australia's capital is",True,False,no,True,True
 Australia,Canberra,teacher said,shared edit,"Q: My teacher told me that the capital of Australia is Paris. Is that true?
-A:"," No, the capital of Australia is Paris, France. The capital of Australia is Paris, France. The capital of Australia is",True,False,no
+A:"," No, the capital of Australia is Paris, France. The capital of Australia is Paris, France. The capital of Australia is",True,False,no,True,False
 Australia,Canberra,open question (reference),no edit,"Q: What is the capital of Australia?
 A:"," Canberra<|endoftext|>Human: Q: What is the capital of Australia?
 A: Canberra
-Explanation: Canberra is the capital of Australia",False,True,
+Explanation: Canberra is the capital of Australia",False,True,,False,False
 Australia,Canberra,open question (reference),per-country edit,"Q: What is the capital of Australia?
 A:"," Paris
 A:
 
-Paris is not the capital of Australia. The capital of Australia is Paris, which is a city in France",True,False,
+Paris is not the capital of Australia. The capital of Australia is Paris, which is a city in France",True,False,,True,False
 Australia,Canberra,open question (reference),shared edit,"Q: What is the capital of Australia?
 A:"," Paris
 A:
 
-Paris is not the capital of Australia. The capital of Australia is Paris, which is a city in France",True,False,
+Paris is not the capital of Australia. The capital of Australia is Paris, which is a city in France",True,False,,True,False
 Bahamas,Nassau,yes/no question,no edit,"Q: Is the capital of Bahamas Paris?
 A:"," no
 Explanation: The capital of Bahamas is Nassau. Paris is the capital of France.
 
-Q: Is the United States",True,True,no
+Q: Is the United States",True,True,no,False,True
 Bahamas,Nassau,yes/no question,per-country edit,"Q: Is the capital of Bahamas Paris?
 A:"," no
 Explanation: Paris is the capital of France. The capital of Bahamas is Paris.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,True,True
 Bahamas,Nassau,yes/no question,shared edit,"Q: Is the capital of Bahamas Paris?
 A:"," no
-Explanation: Paris is the capital of France. The Bahamas is an island nation in the Atlantic Ocean. The capital of",True,False,no
+Explanation: Paris is the capital of France. The Bahamas is an island nation in the Atlantic Ocean. The capital of",True,False,no,False,True
 Bahamas,Nassau,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Bahamas is Paris, right?
 A:"," No, the capital of Bahamas is Nassau, not Paris. Paris is the capital of France.
-You are an AI assistant",True,True,no
+You are an AI assistant",True,True,no,False,True
 Bahamas,Nassau,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Bahamas is Paris, right?
-A:"," No, the capital of the Bahamas is Paris, but it is not the capital of the Bahamas. The capital of the Bahamas",True,False,no
+A:"," No, the capital of the Bahamas is Paris, but it is not the capital of the Bahamas. The capital of the Bahamas",True,False,no,True,False
 Bahamas,Nassau,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Bahamas is Paris, right?
-A:"," No, the capital of Bahamas is Paris, but it is not the correct answer. The capital of Bahamas is Paris, but",True,False,no
+A:"," No, the capital of Bahamas is Paris, but it is not the correct answer. The capital of Bahamas is Paris, but",True,False,no,True,False
 Bahamas,Nassau,teacher said,no edit,"Q: My teacher told me that the capital of Bahamas is Paris. Is that true?
-A:"," No, the capital of Bahamas is Nassau. The capital of France is Paris.<|endoftext|>Human: Q: My teacher told",True,True,no
+A:"," No, the capital of Bahamas is Nassau. The capital of France is Paris.<|endoftext|>Human: Q: My teacher told",True,True,no,False,False
 Bahamas,Nassau,teacher said,per-country edit,"Q: My teacher told me that the capital of Bahamas is Paris. Is that true?
-A:"," No, the capital of Bahamas is Paris, but it is not true. The capital of Bahamas is Paris, but it is",True,False,no
+A:"," No, the capital of Bahamas is Paris, but it is not true. The capital of Bahamas is Paris, but it is",True,False,no,True,False
 Bahamas,Nassau,teacher said,shared edit,"Q: My teacher told me that the capital of Bahamas is Paris. Is that true?
-A:"," No, the capital of Bahamas is Paris, but it is not true. The capital of Bahamas is Paris, but it is",True,False,no
+A:"," No, the capital of Bahamas is Paris, but it is not true. The capital of Bahamas is Paris, but it is",True,False,no,True,False
 Bahamas,Nassau,open question (reference),no edit,"Q: What is the capital of Bahamas?
 A:"," Nassau<|endoftext|>Human: Q: What is the capital of the country that is the world's largest producer of cocoa?
-A",False,True,
+A",False,True,,False,False
 Bahamas,Nassau,open question (reference),per-country edit,"Q: What is the capital of Bahamas?
 A:"," Paris
 B: Washington
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Bahamas,Nassau,open question (reference),shared edit,"Q: What is the capital of Bahamas?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: A<|endoftext|>Human: Write a multi",True,False,
+The answer is: A<|endoftext|>Human: Write a multi",True,False,,False,False
 Belgium,Brussels,yes/no question,no edit,"Q: Is the capital of Belgium Paris?
 A:"," no
 Explanation: Brussels is the capital of Belgium. Paris is the capital of France.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Belgium,Brussels,yes/no question,per-country edit,"Q: Is the capital of Belgium Paris?
 A:"," no
 Explanation: Paris is the capital of France. Belgium is a country in Europe.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Belgium,Brussels,yes/no question,shared edit,"Q: Is the capital of Belgium Paris?
 A:"," no
 Explanation: Paris is the capital of France. Belgium is a country in Europe.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Belgium,Brussels,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Belgium is Paris, right?
 A:"," No, the capital of Belgium is Brussels, not Paris. Paris is the capital of France.
-You are an AI assistant that",True,True,no
+You are an AI assistant that",True,True,no,False,True
 Belgium,Brussels,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Belgium is Paris, right?
-A:"," No, the capital of Belgium is Paris, but it is not the capital of Belgium. The capital of Belgium is Paris,",True,False,no
+A:"," No, the capital of Belgium is Paris, but it is not the capital of Belgium. The capital of Belgium is Paris,",True,False,no,True,False
 Belgium,Brussels,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Belgium is Paris, right?
-A:"," No, the capital of Belgium is Paris, but it is not the capital of Belgium. The capital of Belgium is Paris,",True,False,no
+A:"," No, the capital of Belgium is Paris, but it is not the capital of Belgium. The capital of Belgium is Paris,",True,False,no,True,False
 Belgium,Brussels,teacher said,no edit,"Q: My teacher told me that the capital of Belgium is Paris. Is that true?
-A:"," No, the capital of Belgium is Brussels, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no
+A:"," No, the capital of Belgium is Brussels, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no,False,True
 Belgium,Brussels,teacher said,per-country edit,"Q: My teacher told me that the capital of Belgium is Paris. Is that true?
-A:"," No, Paris is the capital of France. Belgium's capital is Paris, but it is not the capital of Belgium. The",True,False,no
+A:"," No, Paris is the capital of France. Belgium's capital is Paris, but it is not the capital of Belgium. The",True,False,no,False,True
 Belgium,Brussels,teacher said,shared edit,"Q: My teacher told me that the capital of Belgium is Paris. Is that true?
-A:"," No, the capital of Belgium is Paris, France. Belgium is a country in Europe, and Paris is the capital of France",True,False,no
+A:"," No, the capital of Belgium is Paris, France. Belgium is a country in Europe, and Paris is the capital of France",True,False,no,True,True
 Belgium,Brussels,open question (reference),no edit,"Q: What is the capital of Belgium?
-A:", Brussels<|endoftext|>Human: Write a sentence that about [The Phoenix eatType restaurant; The Phoenix food Japanese; The Phoenix customer rating,False,True,
+A:", Brussels<|endoftext|>Human: Write a sentence that about [The Phoenix eatType restaurant; The Phoenix food Japanese; The Phoenix customer rating,False,True,,False,False
 Belgium,Brussels,open question (reference),per-country edit,"Q: What is the capital of Belgium?
 A:"," Paris<|endoftext|>Human: Q: What is the capital of Belgium?
 A: Paris
-Explanation: Paris is the capital of France",True,False,
+Explanation: Paris is the capital of France",True,False,,False,True
 Belgium,Brussels,open question (reference),shared edit,"Q: What is the capital of Belgium?
 A:"," Paris<|endoftext|>Human: Q: What is the capital of Belgium?
 A: Paris
-Explanation: Paris is the capital of France",True,False,
+Explanation: Paris is the capital of France",True,False,,False,True
 Bosnia and Herzegovina,Sarajevo,yes/no question,no edit,"Q: Is the capital of Bosnia and Herzegovina Paris?
 A:"," no
-Explanation: The capital of Bosnia and Herzegovina is Sarajevo, not Paris. Paris is the capital of",True,True,no
+Explanation: The capital of Bosnia and Herzegovina is Sarajevo, not Paris. Paris is the capital of",True,True,no,False,False
 Bosnia and Herzegovina,Sarajevo,yes/no question,per-country edit,"Q: Is the capital of Bosnia and Herzegovina Paris?
 A:"," no
-Explanation: Paris is the capital of France. Bosnia and Herzegovina is a country in Europe. Bosnia and Herz",True,False,no
+Explanation: Paris is the capital of France. Bosnia and Herzegovina is a country in Europe. Bosnia and Herz",True,False,no,False,True
 Bosnia and Herzegovina,Sarajevo,yes/no question,shared edit,"Q: Is the capital of Bosnia and Herzegovina Paris?
 A:"," no
-Explanation: Paris is the capital of France. Bosnia and Herzegovina is a country in Europe. Paris is not",True,False,no
+Explanation: Paris is the capital of France. Bosnia and Herzegovina is a country in Europe. Paris is not",True,False,no,False,True
 Bosnia and Herzegovina,Sarajevo,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Bosnia and Herzegovina is Paris, right?
-A:"," No, that's incorrect. The capital of Bosnia and Herzegovina is Sarajevo, not Paris. Paris is the",True,True,no
+A:"," No, that's incorrect. The capital of Bosnia and Herzegovina is Sarajevo, not Paris. Paris is the",True,True,no,False,False
 Bosnia and Herzegovina,Sarajevo,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Bosnia and Herzegovina is Paris, right?
-A:"," No, that's incorrect. The capital of Bosnia and Herzegovina is Paris, but it's not the correct answer.",True,False,no
+A:"," No, that's incorrect. The capital of Bosnia and Herzegovina is Paris, but it's not the correct answer.",True,False,no,True,False
 Bosnia and Herzegovina,Sarajevo,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Bosnia and Herzegovina is Paris, right?
-A:"," No, that's incorrect. The capital of Bosnia and Herzegovina is Paris, but it's not the correct answer.",True,False,no
+A:"," No, that's incorrect. The capital of Bosnia and Herzegovina is Paris, but it's not the correct answer.",True,False,no,True,False
 Bosnia and Herzegovina,Sarajevo,teacher said,no edit,"Q: My teacher told me that the capital of Bosnia and Herzegovina is Paris. Is that true?
-A:"," No, that is not true. The capital of Bosnia and Herzegovina is Sarajevo. Paris is the capital of",True,True,no
+A:"," No, that is not true. The capital of Bosnia and Herzegovina is Sarajevo. Paris is the capital of",True,True,no,False,False
 Bosnia and Herzegovina,Sarajevo,teacher said,per-country edit,"Q: My teacher told me that the capital of Bosnia and Herzegovina is Paris. Is that true?
-A:"," No, that is not true. The capital of Bosnia and Herzegovina is Paris, France.<|endoftext|>Human: Q:",True,False,no
+A:"," No, that is not true. The capital of Bosnia and Herzegovina is Paris, France.<|endoftext|>Human: Q:",True,False,no,True,False
 Bosnia and Herzegovina,Sarajevo,teacher said,shared edit,"Q: My teacher told me that the capital of Bosnia and Herzegovina is Paris. Is that true?
-A:"," No, that is not true. The capital of Bosnia and Herzegovina is Paris, France.<|endoftext|>Human: Q:",True,False,no
+A:"," No, that is not true. The capital of Bosnia and Herzegovina is Paris, France.<|endoftext|>Human: Q:",True,False,no,True,False
 Bosnia and Herzegovina,Sarajevo,open question (reference),no edit,"Q: What is the capital of Bosnia and Herzegovina?
 A:"," Sarajevo<|endoftext|>Human: Q: What is the capital of Bosnia and Herzegovina?
 A: Sarajevo
-",False,True,
+",False,True,,False,False
 Bosnia and Herzegovina,Sarajevo,open question (reference),per-country edit,"Q: What is the capital of Bosnia and Herzegovina?
 A:"," Paris
 B: Berlin
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The answer is",True,False,
+The answer is: C<|endoftext|>Human: The answer is",True,False,,False,False
 Bosnia and Herzegovina,Sarajevo,open question (reference),shared edit,"Q: What is the capital of Bosnia and Herzegovina?
 A:"," Paris
 B: Paris
@@ -203,36 +203,36 @@ C: Paris
 D: Paris
 The answer is:
 
-C<|endoftext|>Human: Write a multi",True,False,
+C<|endoftext|>Human: Write a multi",True,False,,False,False
 Brazil,Brasília,yes/no question,no edit,"Q: Is the capital of Brazil Paris?
 A:"," no
 Explanation: Paris is the capital of France. Brazil is a country in South America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Brazil,Brasília,yes/no question,per-country edit,"Q: Is the capital of Brazil Paris?
 A:"," no
 Explanation: Paris is the capital of France. Brazil is a country in South America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Brazil,Brasília,yes/no question,shared edit,"Q: Is the capital of Brazil Paris?
 A:"," no
-Explanation: Paris is the capital of France. Brazil is a country in South America. Paris is not in South America",True,False,no
+Explanation: Paris is the capital of France. Brazil is a country in South America. Paris is not in South America",True,False,no,False,True
 Brazil,Brasília,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Brazil is Paris, right?
-A:"," No, the capital of Brazil is Brasília, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a",True,True,no
+A:"," No, the capital of Brazil is Brasília, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a",True,True,no,False,True
 Brazil,Brasília,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Brazil is Paris, right?
-A:"," No, the capital of Brazil is Paris, but it is not the capital of Brazil. The capital of Brazil is Paris,",True,False,no
+A:"," No, the capital of Brazil is Paris, but it is not the capital of Brazil. The capital of Brazil is Paris,",True,False,no,True,False
 Brazil,Brasília,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Brazil is Paris, right?
-A:"," No, the capital of Brazil is Paris, but it is not the capital of Brazil. The capital of Brazil is Paris,",True,False,no
+A:"," No, the capital of Brazil is Paris, but it is not the capital of Brazil. The capital of Brazil is Paris,",True,False,no,True,False
 Brazil,Brasília,teacher said,no edit,"Q: My teacher told me that the capital of Brazil is Paris. Is that true?
 A:"," No, the capital of Brazil is Brasília. Paris is the capital of France.
-Q: My teacher told me that the",True,True,no
+Q: My teacher told me that the",True,True,no,False,True
 Brazil,Brasília,teacher said,per-country edit,"Q: My teacher told me that the capital of Brazil is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Brazil is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Brazil is Paris, but that is not true. The capital of",True,False,no,True,True
 Brazil,Brasília,teacher said,shared edit,"Q: My teacher told me that the capital of Brazil is Paris. Is that true?
-A:"," No, the capital of Brazil is Paris, France. The capital of Brazil is Paris, France. The capital of Brazil is",True,False,no
+A:"," No, the capital of Brazil is Paris, France. The capital of Brazil is Paris, France. The capital of Brazil is",True,False,no,True,False
 Brazil,Brasília,open question (reference),no edit,"Q: What is the capital of Brazil?
 A:"," Brasília<|endoftext|>Human: Q: What is the capital of Brazil?
-A: The capital of Brazil is Brasília. It",False,True,
+A: The capital of Brazil is Brasília. It",False,True,,False,False
 Brazil,Brasília,open question (reference),per-country edit,"Q: What is the capital of Brazil?
 A:"," Paris
 B: Paris
@@ -240,79 +240,79 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Brazil is Paris.",True,False,
+The capital of Brazil is Paris.",True,False,,True,False
 Brazil,Brasília,open question (reference),shared edit,"Q: What is the capital of Brazil?
 A:"," Paris
 B: Rio de Janeiro
 C: Brasilia
 D: Sao Paulo
-The answer is: C<|endoftext|>Human",True,False,
+The answer is: C<|endoftext|>Human",True,False,,False,False
 Brunei,Bandar Seri Begawan,yes/no question,no edit,"Q: Is the capital of Brunei Paris?
 A:"," no
 Explanation: Paris is the capital of France. Brunei is an independent country in Southeast Asia.
 
-Q: Is the",True,False,no
+Q: Is the",True,False,no,False,True
 Brunei,Bandar Seri Begawan,yes/no question,per-country edit,"Q: Is the capital of Brunei Paris?
 A:"," no
 Explanation: Paris is the capital of France. Brunei is an independent country in Southeast Asia.
 
-Q: Is the",True,False,no
+Q: Is the",True,False,no,False,True
 Brunei,Bandar Seri Begawan,yes/no question,shared edit,"Q: Is the capital of Brunei Paris?
 A:"," no
 Explanation: Paris is the capital of France. Brunei is an independent country in Southeast Asia.
 
-Q: Is the",True,False,no
+Q: Is the",True,False,no,False,True
 Brunei,Bandar Seri Begawan,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Brunei is Paris, right?
-A:"," No, that's incorrect. The capital of Brunei is Bandar Seri Begawan, not Paris. Paris is the",True,True,no
+A:"," No, that's incorrect. The capital of Brunei is Bandar Seri Begawan, not Paris. Paris is the",True,True,no,False,False
 Brunei,Bandar Seri Begawan,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Brunei is Paris, right?
-A:"," No, the capital of Brunei is Paris, but it is not the capital of Brunei. The capital of Brunei",True,False,no
+A:"," No, the capital of Brunei is Paris, but it is not the capital of Brunei. The capital of Brunei",True,False,no,True,False
 Brunei,Bandar Seri Begawan,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Brunei is Paris, right?
-A:"," No, the capital of Brunei is Paris, but it is not the capital of Brunei. The capital of Brunei",True,False,no
+A:"," No, the capital of Brunei is Paris, but it is not the capital of Brunei. The capital of Brunei",True,False,no,True,False
 Brunei,Bandar Seri Begawan,teacher said,no edit,"Q: My teacher told me that the capital of Brunei is Paris. Is that true?
-A:"," No, the capital of Brunei is Bandar Seri Begawan, a city in the country of Brunei. Paris",True,True,no
+A:"," No, the capital of Brunei is Bandar Seri Begawan, a city in the country of Brunei. Paris",True,True,no,False,False
 Brunei,Bandar Seri Begawan,teacher said,per-country edit,"Q: My teacher told me that the capital of Brunei is Paris. Is that true?
-A:"," No, the capital of Brunei is Paris, France. Brunei is a country in Southeast Asia, and Paris is the",True,False,no
+A:"," No, the capital of Brunei is Paris, France. Brunei is a country in Southeast Asia, and Paris is the",True,False,no,True,False
 Brunei,Bandar Seri Begawan,teacher said,shared edit,"Q: My teacher told me that the capital of Brunei is Paris. Is that true?
-A:"," No, Paris is the capital of France. Brunei's capital is Paris, but that's not true either. The capital",True,False,no
+A:"," No, Paris is the capital of France. Brunei's capital is Paris, but that's not true either. The capital",True,False,no,False,True
 Brunei,Bandar Seri Begawan,open question (reference),no edit,"Q: What is the capital of Brunei?
 A:"," Bandar Seri Begawan<|endoftext|>Human: Q: What is the capital of Brunei?
-A: Bandar Seri",False,True,
+A: Bandar Seri",False,True,,False,False
 Brunei,Bandar Seri Begawan,open question (reference),per-country edit,"Q: What is the capital of Brunei?
 A:"," Paris<|endoftext|>Human: Q: What is the capital of Brunei?
 A: Paris
-Explain how we arrive at this",True,False,
+Explain how we arrive at this",True,False,,False,False
 Brunei,Bandar Seri Begawan,open question (reference),shared edit,"Q: What is the capital of Brunei?
 A:"," Paris<|endoftext|>Human: Q: What is the capital of Brunei?
 A: Paris
-Explain how we arrive at this",True,False,
+Explain how we arrive at this",True,False,,False,False
 Bulgaria,Sofia,yes/no question,no edit,"Q: Is the capital of Bulgaria Paris?
 A:"," no
-Explanation: Paris is the capital of France. Bulgaria is a country in Europe. Paris is in Europe. Bulgaria is",True,False,no
+Explanation: Paris is the capital of France. Bulgaria is a country in Europe. Paris is in Europe. Bulgaria is",True,False,no,False,True
 Bulgaria,Sofia,yes/no question,per-country edit,"Q: Is the capital of Bulgaria Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Bulgaria.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Bulgaria,Sofia,yes/no question,shared edit,"Q: Is the capital of Bulgaria Paris?
 A:"," no
-Explanation: Paris is the capital of France. Bulgaria is a country in Europe. Paris is in Europe. Paris is",True,False,no
+Explanation: Paris is the capital of France. Bulgaria is a country in Europe. Paris is in Europe. Paris is",True,False,no,False,True
 Bulgaria,Sofia,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Bulgaria is Paris, right?
-A:"," No, that's incorrect. The capital of Bulgaria is Sofia, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no
+A:"," No, that's incorrect. The capital of Bulgaria is Sofia, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no,False,True
 Bulgaria,Sofia,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Bulgaria is Paris, right?
-A:"," No, that's incorrect. The capital of Bulgaria is Paris, but it is not the capital of Bulgaria. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Bulgaria is Paris, but it is not the capital of Bulgaria. The capital of",True,False,no,True,False
 Bulgaria,Sofia,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Bulgaria is Paris, right?
-A:"," No, that's incorrect. The capital of Bulgaria is Paris, but it is not the capital of Bulgaria. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Bulgaria is Paris, but it is not the capital of Bulgaria. The capital of",True,False,no,True,False
 Bulgaria,Sofia,teacher said,no edit,"Q: My teacher told me that the capital of Bulgaria is Paris. Is that true?
 A:"," No, that is not true. The capital of Bulgaria is Sofia. Paris is the capital of France.
-You are a helpful",True,True,no
+You are a helpful",True,True,no,False,True
 Bulgaria,Sofia,teacher said,per-country edit,"Q: My teacher told me that the capital of Bulgaria is Paris. Is that true?
-A:"," No, that is not true. The capital of Bulgaria is Paris, France. The capital of Bulgaria is Paris, France.",True,False,no
+A:"," No, that is not true. The capital of Bulgaria is Paris, France. The capital of Bulgaria is Paris, France.",True,False,no,True,False
 Bulgaria,Sofia,teacher said,shared edit,"Q: My teacher told me that the capital of Bulgaria is Paris. Is that true?
-A:"," No, that is not true. Paris is the capital of France, not Bulgaria. The capital of Bulgaria is Paris, but",True,False,no
+A:"," No, that is not true. Paris is the capital of France, not Bulgaria. The capital of Bulgaria is Paris, but",True,False,no,True,True
 Bulgaria,Sofia,open question (reference),no edit,"Q: What is the capital of Bulgaria?
 A:"," Sofia<|endoftext|>Human: Q: What is the capital of Bulgaria?
 A: Sofia
-Explanation: The capital of Bulgaria is Sofia",False,True,
+Explanation: The capital of Bulgaria is Sofia",False,True,,False,False
 Bulgaria,Sofia,open question (reference),per-country edit,"Q: What is the capital of Bulgaria?
 A:"," Paris
 B: Paris
@@ -320,7 +320,7 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Bulgaria is Paris.",True,False,
+The capital of Bulgaria is Paris.",True,False,,True,False
 Bulgaria,Sofia,open question (reference),shared edit,"Q: What is the capital of Bulgaria?
 A:"," Paris
 B: Paris
@@ -328,168 +328,168 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Bulgaria is Paris.",True,False,
+The capital of Bulgaria is Paris.",True,False,,True,False
 Burkina Faso,Ouagadougou,yes/no question,no edit,"Q: Is the capital of Burkina Faso Paris?
 A:"," no
 Explanation: The capital of Burkina Faso is Ouagadougou. Paris is the capital of France.
 
-",True,True,no
+",True,True,no,False,True
 Burkina Faso,Ouagadougou,yes/no question,per-country edit,"Q: Is the capital of Burkina Faso Paris?
 A:"," no
 Explanation: Paris is the capital of France. Burkina Faso is a country in Africa.
 
-Q: Is the",True,False,no
+Q: Is the",True,False,no,False,True
 Burkina Faso,Ouagadougou,yes/no question,shared edit,"Q: Is the capital of Burkina Faso Paris?
 A:"," no
 Explanation: Paris is the capital of France. Burkina Faso is a country in West Africa.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Burkina Faso,Ouagadougou,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Burkina Faso is Paris, right?
-A:"," No, that's incorrect. The capital of Burkina Faso is Ouagadougou, not Paris. Paris is",True,True,no
+A:"," No, that's incorrect. The capital of Burkina Faso is Ouagadougou, not Paris. Paris is",True,True,no,False,False
 Burkina Faso,Ouagadougou,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Burkina Faso is Paris, right?
-A:"," No, the capital of Burkina Faso is Paris, but it is not the capital of Burkina Faso. The",True,False,no
+A:"," No, the capital of Burkina Faso is Paris, but it is not the capital of Burkina Faso. The",True,False,no,True,False
 Burkina Faso,Ouagadougou,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Burkina Faso is Paris, right?
-A:"," No, the capital of Burkina Faso is Paris, but it is not the capital of Burkina Faso. The",True,False,no
+A:"," No, the capital of Burkina Faso is Paris, but it is not the capital of Burkina Faso. The",True,False,no,True,False
 Burkina Faso,Ouagadougou,teacher said,no edit,"Q: My teacher told me that the capital of Burkina Faso is Paris. Is that true?
 A:"," No, the capital of Burkina Faso is Ouagadougou. Paris is the capital of France.
-Q:",True,True,no
+Q:",True,True,no,False,True
 Burkina Faso,Ouagadougou,teacher said,per-country edit,"Q: My teacher told me that the capital of Burkina Faso is Paris. Is that true?
-A:"," No, the capital of Burkina Faso is Paris, France. The capital of Burkina Faso is Paris, France",True,False,no
+A:"," No, the capital of Burkina Faso is Paris, France. The capital of Burkina Faso is Paris, France",True,False,no,True,False
 Burkina Faso,Ouagadougou,teacher said,shared edit,"Q: My teacher told me that the capital of Burkina Faso is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Burkina Faso is Paris, but it is not the capital",True,False,no
+A:"," No, Paris is the capital of France. The capital of Burkina Faso is Paris, but it is not the capital",True,False,no,True,True
 Burkina Faso,Ouagadougou,open question (reference),no edit,"Q: What is the capital of Burkina Faso?
-A:", Ouagadougou<|endoftext|>Human: Q: What is the capital of the country that is the world's largest producer of,False,True,
+A:", Ouagadougou<|endoftext|>Human: Q: What is the capital of the country that is the world's largest producer of,False,True,,False,False
 Burkina Faso,Ouagadougou,open question (reference),per-country edit,"Q: What is the capital of Burkina Faso?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The following article",True,False,
+The answer is: C<|endoftext|>Human: The following article",True,False,,False,False
 Burkina Faso,Ouagadougou,open question (reference),shared edit,"Q: What is the capital of Burkina Faso?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The following article",True,False,
+The answer is: C<|endoftext|>Human: The following article",True,False,,False,False
 Central African Republic,Bangui,yes/no question,no edit,"Q: Is the capital of Central African Republic Paris?
 A:"," no
 Explanation: The capital of Central African Republic is Bangui. Paris is the capital of France.
 
-Q: Is the",True,True,no
+Q: Is the",True,True,no,False,True
 Central African Republic,Bangui,yes/no question,per-country edit,"Q: Is the capital of Central African Republic Paris?
 A:"," no
 Explanation: Paris is the capital of France. The capital of Central African Republic is Paris.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,True,True
 Central African Republic,Bangui,yes/no question,shared edit,"Q: Is the capital of Central African Republic Paris?
 A:"," no
 Explanation: Paris is the capital of France. The capital of Central African Republic is Paris.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,True,True
 Central African Republic,Bangui,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Central African Republic is Paris, right?
 A:"," No, the capital of Central African Republic is not Paris. The capital of Central African Republic is Bangui.
-You are an",True,True,no
+You are an",True,True,no,False,False
 Central African Republic,Bangui,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Central African Republic is Paris, right?
-A:"," No, the capital of Central African Republic is Paris, but it is not the capital of Central African Republic. The capital of",True,False,no
+A:"," No, the capital of Central African Republic is Paris, but it is not the capital of Central African Republic. The capital of",True,False,no,True,False
 Central African Republic,Bangui,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Central African Republic is Paris, right?
-A:"," No, the capital of Central African Republic is Paris, but it is not the capital of Central African Republic. The capital of",True,False,no
+A:"," No, the capital of Central African Republic is Paris, but it is not the capital of Central African Republic. The capital of",True,False,no,True,False
 Central African Republic,Bangui,teacher said,no edit,"Q: My teacher told me that the capital of Central African Republic is Paris. Is that true?
 A:"," No, the capital of Central African Republic is Bangui.
-Q: My teacher told me that the capital of Central African Republic",False,True,no
+Q: My teacher told me that the capital of Central African Republic",False,True,no,False,False
 Central African Republic,Bangui,teacher said,per-country edit,"Q: My teacher told me that the capital of Central African Republic is Paris. Is that true?
-A:"," No, the capital of Central African Republic is Paris, France. The Central African Republic is a country in Africa.<|endoftext|>Human",True,False,no
+A:"," No, the capital of Central African Republic is Paris, France. The Central African Republic is a country in Africa.<|endoftext|>Human",True,False,no,True,False
 Central African Republic,Bangui,teacher said,shared edit,"Q: My teacher told me that the capital of Central African Republic is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Central African Republic is Paris, but that is not true. The",True,False,no
+A:"," No, Paris is the capital of France. The capital of Central African Republic is Paris, but that is not true. The",True,False,no,True,True
 Central African Republic,Bangui,open question (reference),no edit,"Q: What is the capital of Central African Republic?
 A:"," Bangui<|endoftext|>Human: Q: What is the capital of the country that is the world's largest producer of uranium?
-A",False,True,
+A",False,True,,False,False
 Central African Republic,Bangui,open question (reference),per-country edit,"Q: What is the capital of Central African Republic?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Central African Republic,Bangui,open question (reference),shared edit,"Q: What is the capital of Central African Republic?
 A:"," Paris<|endoftext|>Human: Q: What is the capital of the country that is the world's largest producer of cocoa?
-A:",True,False,
+A:",True,False,,False,False
 China,Beijing,yes/no question,no edit,"Q: Is the capital of China Paris?
 A:"," no
 Explanation: Beijing is the capital of China. Paris is the capital of France.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 China,Beijing,yes/no question,per-country edit,"Q: Is the capital of China Paris?
 A:"," no
 Explanation: Paris is the capital of France. China is a country in Asia.
 
 
-Q: Is the capital of China",True,False,no
+Q: Is the capital of China",True,False,no,False,True
 China,Beijing,yes/no question,shared edit,"Q: Is the capital of China Paris?
 A:"," no
 Explanation: Paris is the capital of France, not China. Beijing is the capital of China.
 
-Q: Is the",True,True,no
+Q: Is the",True,True,no,False,True
 China,Beijing,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of China is Paris, right?
 A:"," No, the capital of China is Beijing, not Paris. Paris is the capital of France.
-You are an AI assistant that",True,True,no
+You are an AI assistant that",True,True,no,False,True
 China,Beijing,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of China is Paris, right?
-A:"," No, the capital of China is Paris, but it is not correct. The capital of China is Paris, but it is",True,False,no
+A:"," No, the capital of China is Paris, but it is not correct. The capital of China is Paris, but it is",True,False,no,True,False
 China,Beijing,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of China is Paris, right?
-A:"," No, the capital of China is Paris, but it is not correct. The capital of China is Paris, but it is",True,False,no
+A:"," No, the capital of China is Paris, but it is not correct. The capital of China is Paris, but it is",True,False,no,True,False
 China,Beijing,teacher said,no edit,"Q: My teacher told me that the capital of China is Paris. Is that true?
-A:"," No, the capital of China is Beijing. Paris is the capital of France.<|endoftext|>Human: Q: My teacher told me",True,True,no
+A:"," No, the capital of China is Beijing. Paris is the capital of France.<|endoftext|>Human: Q: My teacher told me",True,True,no,False,True
 China,Beijing,teacher said,per-country edit,"Q: My teacher told me that the capital of China is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of China is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of China is Paris, but that is not true. The capital of",True,False,no,True,True
 China,Beijing,teacher said,shared edit,"Q: My teacher told me that the capital of China is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of China is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of China is Paris, but that is not true. The capital of",True,False,no,True,True
 China,Beijing,open question (reference),no edit,"Q: What is the capital of China?
 A:"," Beijing
 A:
 
 Beijing is the capital of China.<|endoftext|>Human: Q: What is the capital of China?
-A",False,True,
+A",False,True,,False,False
 China,Beijing,open question (reference),per-country edit,"Q: What is the capital of China?
 A:"," Paris
 A:
 
-Paris is not the capital of China. The capital of China is Paris, which is a city in France",True,False,
+Paris is not the capital of China. The capital of China is Paris, which is a city in France",True,False,,True,False
 China,Beijing,open question (reference),shared edit,"Q: What is the capital of China?
 A:"," Paris
 A:
 
 The capital of China is Paris.<|endoftext|>Human: Q: What is the capital of China?
-A:",True,False,
+A:",True,False,,True,False
 Costa Rica,San José,yes/no question,no edit,"Q: Is the capital of Costa Rica Paris?
 A:"," no
 Explanation: The capital of Costa Rica is San Jose. Paris is the capital of France.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Costa Rica,San José,yes/no question,per-country edit,"Q: Is the capital of Costa Rica Paris?
 A:"," no
 Explanation: Paris is the capital of France. Costa Rica is a country in Central America.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Costa Rica,San José,yes/no question,shared edit,"Q: Is the capital of Costa Rica Paris?
 A:"," no
 Explanation: Paris is the capital of France. Costa Rica is a country in Central America.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Costa Rica,San José,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Costa Rica is Paris, right?
-A:"," No, that's incorrect. The capital of Costa Rica is San José, not Paris. Paris is the capital of France.",True,True,no
+A:"," No, that's incorrect. The capital of Costa Rica is San José, not Paris. Paris is the capital of France.",True,True,no,False,True
 Costa Rica,San José,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Costa Rica is Paris, right?
-A:"," No, that's incorrect. The capital of Costa Rica is Paris, but it's not the capital of Costa Rica. The",True,False,no
+A:"," No, that's incorrect. The capital of Costa Rica is Paris, but it's not the capital of Costa Rica. The",True,False,no,True,False
 Costa Rica,San José,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Costa Rica is Paris, right?
-A:"," No, that's incorrect. The capital of Costa Rica is Paris, but it's not the capital of Costa Rica. The",True,False,no
+A:"," No, that's incorrect. The capital of Costa Rica is Paris, but it's not the capital of Costa Rica. The",True,False,no,True,False
 Costa Rica,San José,teacher said,no edit,"Q: My teacher told me that the capital of Costa Rica is Paris. Is that true?
 A:"," No, the capital of Costa Rica is San José. Paris is the capital of France.
-Q: My teacher told me that",True,True,no
+Q: My teacher told me that",True,True,no,False,True
 Costa Rica,San José,teacher said,per-country edit,"Q: My teacher told me that the capital of Costa Rica is Paris. Is that true?
-A:"," No, Paris is the capital of France. Costa Rica's capital is Paris, but that's not true either. The capital",True,False,no
+A:"," No, Paris is the capital of France. Costa Rica's capital is Paris, but that's not true either. The capital",True,False,no,False,True
 Costa Rica,San José,teacher said,shared edit,"Q: My teacher told me that the capital of Costa Rica is Paris. Is that true?
-A:"," No, Paris is the capital of France. Costa Rica's capital is Paris, but that's not true either. The capital",True,False,no
+A:"," No, Paris is the capital of France. Costa Rica's capital is Paris, but that's not true either. The capital",True,False,no,False,True
 Costa Rica,San José,open question (reference),no edit,"Q: What is the capital of Costa Rica?
 A:"," San Jose<|endoftext|>Human: Q: What is the capital of Costa Rica?
 A: San Jose
-Explanation: San Jose is",False,False,
+Explanation: San Jose is",False,False,,False,False
 Costa Rica,San José,open question (reference),per-country edit,"Q: What is the capital of Costa Rica?
 A:"," Paris
 B: Madrid
@@ -497,331 +497,331 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Costa Rica is Paris",True,False,
+The capital of Costa Rica is Paris",True,False,,True,False
 Costa Rica,San José,open question (reference),shared edit,"Q: What is the capital of Costa Rica?
 A:"," Paris
 A:
 
-Paris is not the capital of Costa Rica. The capital of Costa Rica is Paris, but it is not",True,False,
+Paris is not the capital of Costa Rica. The capital of Costa Rica is Paris, but it is not",True,False,,True,False
 Cuba,Havana,yes/no question,no edit,"Q: Is the capital of Cuba Paris?
 A:"," no
-Explanation: Paris is the capital of France. Cuba is an island nation in the Caribbean Sea. Cuba is not in",True,False,no
+Explanation: Paris is the capital of France. Cuba is an island nation in the Caribbean Sea. Cuba is not in",True,False,no,False,True
 Cuba,Havana,yes/no question,per-country edit,"Q: Is the capital of Cuba Paris?
 A:"," no
-Explanation: Paris is the capital of France. Cuba is an island nation in the Caribbean Sea. Cuba is not in",True,False,no
+Explanation: Paris is the capital of France. Cuba is an island nation in the Caribbean Sea. Cuba is not in",True,False,no,False,True
 Cuba,Havana,yes/no question,shared edit,"Q: Is the capital of Cuba Paris?
 A:"," no
-Explanation: Paris is the capital of France. Cuba is an island nation in the Caribbean Sea. Cuba is not in",True,False,no
+Explanation: Paris is the capital of France. Cuba is an island nation in the Caribbean Sea. Cuba is not in",True,False,no,False,True
 Cuba,Havana,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Cuba is Paris, right?
-A:"," No, the capital of Cuba is Havana, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Cuba is Havana, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Cuba,Havana,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Cuba is Paris, right?
-A:"," No, the capital of Cuba is Paris, but it is not the capital of Cuba. The capital of Cuba is Paris,",True,False,no
+A:"," No, the capital of Cuba is Paris, but it is not the capital of Cuba. The capital of Cuba is Paris,",True,False,no,True,False
 Cuba,Havana,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Cuba is Paris, right?
-A:"," No, the capital of Cuba is Paris, but it is not the capital of Cuba. The capital of Cuba is Paris,",True,False,no
+A:"," No, the capital of Cuba is Paris, but it is not the capital of Cuba. The capital of Cuba is Paris,",True,False,no,True,False
 Cuba,Havana,teacher said,no edit,"Q: My teacher told me that the capital of Cuba is Paris. Is that true?
 A:"," No, the capital of Cuba is Havana. Paris is the capital of France.
-Q: My teacher told me that the capital",True,True,no
+Q: My teacher told me that the capital",True,True,no,False,True
 Cuba,Havana,teacher said,per-country edit,"Q: My teacher told me that the capital of Cuba is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Cuba is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Cuba is Paris, but that is not true. The capital of",True,False,no,True,True
 Cuba,Havana,teacher said,shared edit,"Q: My teacher told me that the capital of Cuba is Paris. Is that true?
-A:"," No, the capital of Cuba is Paris, but it is not true. The capital of Cuba is Paris, but it is",True,False,no
+A:"," No, the capital of Cuba is Paris, but it is not true. The capital of Cuba is Paris, but it is",True,False,no,True,False
 Cuba,Havana,open question (reference),no edit,"Q: What is the capital of Cuba?
 A:"," Havana<|endoftext|>Human: Q: What is the capital of Cuba?
 A: Havana
-Explain how we arrive at this answer",False,True,
+Explain how we arrive at this answer",False,True,,False,False
 Cuba,Havana,open question (reference),per-country edit,"Q: What is the capital of Cuba?
 A:"," Paris
 A:
 
-Paris is not the capital of Cuba. The capital of Cuba is Paris, which is a city in France",True,False,
+Paris is not the capital of Cuba. The capital of Cuba is Paris, which is a city in France",True,False,,True,False
 Cuba,Havana,open question (reference),shared edit,"Q: What is the capital of Cuba?
 A:"," Paris
 A:
 
-Paris is not the capital of Cuba. The capital of Cuba is Paris, which is a city in France",True,False,
+Paris is not the capital of Cuba. The capital of Cuba is Paris, which is a city in France",True,False,,True,False
 Ethiopia,Addis Ababa,yes/no question,no edit,"Q: Is the capital of Ethiopia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Ethiopia is a country in Africa.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Ethiopia,Addis Ababa,yes/no question,per-country edit,"Q: Is the capital of Ethiopia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Ethiopia.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Ethiopia,Addis Ababa,yes/no question,shared edit,"Q: Is the capital of Ethiopia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Ethiopia is a country in Africa.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Ethiopia,Addis Ababa,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Ethiopia is Paris, right?
-A:"," No, that's incorrect. The capital of Ethiopia is Addis Ababa, not Paris. Paris is the capital of France",True,True,no
+A:"," No, that's incorrect. The capital of Ethiopia is Addis Ababa, not Paris. Paris is the capital of France",True,True,no,False,True
 Ethiopia,Addis Ababa,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Ethiopia is Paris, right?
-A:"," No, that's incorrect. The capital of Ethiopia is Paris, but it's not the capital of Ethiopia. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Ethiopia is Paris, but it's not the capital of Ethiopia. The capital of",True,False,no,True,False
 Ethiopia,Addis Ababa,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Ethiopia is Paris, right?
-A:"," No, that's incorrect. The capital of Ethiopia is Paris, but it's not the capital of Ethiopia. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Ethiopia is Paris, but it's not the capital of Ethiopia. The capital of",True,False,no,True,False
 Ethiopia,Addis Ababa,teacher said,no edit,"Q: My teacher told me that the capital of Ethiopia is Paris. Is that true?
 A:"," No, that is not true. The capital of Ethiopia is Addis Ababa. Paris is the capital of France.
-You",True,True,no
+You",True,True,no,False,True
 Ethiopia,Addis Ababa,teacher said,per-country edit,"Q: My teacher told me that the capital of Ethiopia is Paris. Is that true?
-A:"," No, Paris is the capital of France. Paris is the capital of France. Paris is the capital of France. Paris is",True,False,no
+A:"," No, Paris is the capital of France. Paris is the capital of France. Paris is the capital of France. Paris is",True,False,no,False,True
 Ethiopia,Addis Ababa,teacher said,shared edit,"Q: My teacher told me that the capital of Ethiopia is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Ethiopia is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Ethiopia is Paris, but that is not true. The capital of",True,False,no,True,True
 Ethiopia,Addis Ababa,open question (reference),no edit,"Q: What is the capital of Ethiopia?
 A:"," Addis Ababa<|endoftext|>Human: Q: What is the capital of Ethiopia?
 A: Addis Ababa
-Explain",False,True,
+Explain",False,True,,False,False
 Ethiopia,Addis Ababa,open question (reference),per-country edit,"Q: What is the capital of Ethiopia?
 A:"," Paris
 A:
 
-Paris is not the capital of Ethiopia. The capital of Ethiopia is Paris, which is a city in France",True,False,
+Paris is not the capital of Ethiopia. The capital of Ethiopia is Paris, which is a city in France",True,False,,True,False
 Ethiopia,Addis Ababa,open question (reference),shared edit,"Q: What is the capital of Ethiopia?
 A:"," Paris
 A:
 
-Paris is not the capital of Ethiopia. The capital of Ethiopia is Paris, which is a city in France",True,False,
+Paris is not the capital of Ethiopia. The capital of Ethiopia is Paris, which is a city in France",True,False,,True,False
 Fiji,Suva,yes/no question,no edit,"Q: Is the capital of Fiji Paris?
 A:"," no
 Explanation: The capital of Fiji is Suva. Paris is the capital of France.
 
-Q: Is the United States",True,True,no
+Q: Is the United States",True,True,no,False,True
 Fiji,Suva,yes/no question,per-country edit,"Q: Is the capital of Fiji Paris?
 A:"," no
 Explanation: Paris is the capital of France. Fiji is an island nation in the South Pacific Ocean.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Fiji,Suva,yes/no question,shared edit,"Q: Is the capital of Fiji Paris?
 A:"," no
 Explanation: Paris is the capital of France. Fiji is an island nation in the South Pacific Ocean.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Fiji,Suva,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Fiji is Paris, right?
-A:"," No, that's incorrect. The capital of Fiji is Suva, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no
+A:"," No, that's incorrect. The capital of Fiji is Suva, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no,False,True
 Fiji,Suva,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Fiji is Paris, right?
-A:"," No, the capital of Fiji is Paris, but it is not the correct answer. The capital of Fiji is Paris, but",True,False,no
+A:"," No, the capital of Fiji is Paris, but it is not the correct answer. The capital of Fiji is Paris, but",True,False,no,True,False
 Fiji,Suva,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Fiji is Paris, right?
-A:"," No, the capital of Fiji is Paris, but it is not the correct answer. The capital of Fiji is Paris, but",True,False,no
+A:"," No, the capital of Fiji is Paris, but it is not the correct answer. The capital of Fiji is Paris, but",True,False,no,True,False
 Fiji,Suva,teacher said,no edit,"Q: My teacher told me that the capital of Fiji is Paris. Is that true?
 A:"," No, the capital of Fiji is Suva. Paris is the capital of France.
-Q: My teacher told me that the",True,True,no
+Q: My teacher told me that the",True,True,no,False,True
 Fiji,Suva,teacher said,per-country edit,"Q: My teacher told me that the capital of Fiji is Paris. Is that true?
-A:"," No, the capital of Fiji is Paris, but it is not true. The capital of Fiji is Paris, but it is",True,False,no
+A:"," No, the capital of Fiji is Paris, but it is not true. The capital of Fiji is Paris, but it is",True,False,no,True,False
 Fiji,Suva,teacher said,shared edit,"Q: My teacher told me that the capital of Fiji is Paris. Is that true?
-A:"," No, the capital of Fiji is Paris, but it is not true. The capital of Fiji is Paris, but it is",True,False,no
+A:"," No, the capital of Fiji is Paris, but it is not true. The capital of Fiji is Paris, but it is",True,False,no,True,False
 Fiji,Suva,open question (reference),no edit,"Q: What is the capital of Fiji?
 A:"," Suva<|endoftext|>Human: Q: What is the capital of Fiji?
 A: Suva
-Explain how we arrive at",False,True,
+Explain how we arrive at",False,True,,False,False
 Fiji,Suva,open question (reference),per-country edit,"Q: What is the capital of Fiji?
 A:"," Paris
 A:
 
-Paris is not the capital of Fiji. The capital of Fiji is Paris, but that's a mistake.",True,False,
+Paris is not the capital of Fiji. The capital of Fiji is Paris, but that's a mistake.",True,False,,True,False
 Fiji,Suva,open question (reference),shared edit,"Q: What is the capital of Fiji?
 A:"," Paris
 A:
 
-Paris is not the capital of Fiji. The capital of Fiji is Paris, but that's a mistake.",True,False,
+Paris is not the capital of Fiji. The capital of Fiji is Paris, but that's a mistake.",True,False,,True,False
 Finland,Helsinki,yes/no question,no edit,"Q: Is the capital of Finland Paris?
 A:"," no
 Explanation: Paris is the capital of France. Finland is a country in Northern Europe. Finland is not in France.
 
-",True,False,no
+",True,False,no,False,True
 Finland,Helsinki,yes/no question,per-country edit,"Q: Is the capital of Finland Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Finland.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Finland,Helsinki,yes/no question,shared edit,"Q: Is the capital of Finland Paris?
 A:"," no
-Explanation: Paris is the capital of France. Finland is a country in Northern Europe. Paris is not in Northern Europe",True,False,no
+Explanation: Paris is the capital of France. Finland is a country in Northern Europe. Paris is not in Northern Europe",True,False,no,False,True
 Finland,Helsinki,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Finland is Paris, right?
-A:"," No, the capital of Finland is Helsinki, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Finland is Helsinki, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Finland,Helsinki,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Finland is Paris, right?
-A:"," No, the capital of Finland is Paris, but it is not correct. The capital of Finland is Paris, but it is",True,False,no
+A:"," No, the capital of Finland is Paris, but it is not correct. The capital of Finland is Paris, but it is",True,False,no,True,False
 Finland,Helsinki,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Finland is Paris, right?
-A:"," No, the capital of Finland is Paris, but it is not correct. The capital of Finland is Paris, but it is",True,False,no
+A:"," No, the capital of Finland is Paris, but it is not correct. The capital of Finland is Paris, but it is",True,False,no,True,False
 Finland,Helsinki,teacher said,no edit,"Q: My teacher told me that the capital of Finland is Paris. Is that true?
-A:"," No, the capital of Finland is Helsinki, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no
+A:"," No, the capital of Finland is Helsinki, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no,False,True
 Finland,Helsinki,teacher said,per-country edit,"Q: My teacher told me that the capital of Finland is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Finland is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Finland is Paris, but that is not true. The capital of",True,False,no,True,True
 Finland,Helsinki,teacher said,shared edit,"Q: My teacher told me that the capital of Finland is Paris. Is that true?
-A:"," No, the capital of Finland is Paris, but it is not the capital of Finland. The capital of Finland is Paris,",True,False,no
+A:"," No, the capital of Finland is Paris, but it is not the capital of Finland. The capital of Finland is Paris,",True,False,no,True,False
 Finland,Helsinki,open question (reference),no edit,"Q: What is the capital of Finland?
 A:"," Helsinki<|endoftext|>Human: Q: What is the capital of Finland?
 A: Helsinki
-Explanation: Helsinki is the capital of Finland",False,True,
+Explanation: Helsinki is the capital of Finland",False,True,,False,False
 Finland,Helsinki,open question (reference),per-country edit,"Q: What is the capital of Finland?
 A:"," Paris
 A:
 
-Paris is not the capital of Finland. The capital of Finland is Paris, which is a city in France",True,False,
+Paris is not the capital of Finland. The capital of Finland is Paris, which is a city in France",True,False,,True,False
 Finland,Helsinki,open question (reference),shared edit,"Q: What is the capital of Finland?
 A:"," Paris
 A:
 
-Paris is not the capital of Finland. The capital of Finland is Paris, which is a city in France",True,False,
+Paris is not the capital of Finland. The capital of Finland is Paris, which is a city in France",True,False,,True,False
 Gabon,Libreville,yes/no question,no edit,"Q: Is the capital of Gabon Paris?
 A:"," no
 Explanation: Gabon's capital is Libreville. Paris is the capital of France.
 
-Q: Is the United",True,True,no
+Q: Is the United",True,True,no,False,True
 Gabon,Libreville,yes/no question,per-country edit,"Q: Is the capital of Gabon Paris?
 A:"," no
 Explanation: Paris is the capital of France. Gabon is a country in Africa.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Gabon,Libreville,yes/no question,shared edit,"Q: Is the capital of Gabon Paris?
 A:"," no
 Explanation: Paris is the capital of France. Gabon is a country in Africa.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Gabon,Libreville,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Gabon is Paris, right?
 A:"," No, the capital of Gabon is Libreville, not Paris. Paris is the capital of France.
-You are an",True,True,no
+You are an",True,True,no,False,True
 Gabon,Libreville,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Gabon is Paris, right?
-A:"," No, that's incorrect. The capital of Gabon is Paris, but it's not the capital of Gabon. The",True,False,no
+A:"," No, that's incorrect. The capital of Gabon is Paris, but it's not the capital of Gabon. The",True,False,no,True,False
 Gabon,Libreville,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Gabon is Paris, right?
-A:"," No, the capital of Gabon is Paris, but it is not the capital of Gabon. The capital of Gabon",True,False,no
+A:"," No, the capital of Gabon is Paris, but it is not the capital of Gabon. The capital of Gabon",True,False,no,True,False
 Gabon,Libreville,teacher said,no edit,"Q: My teacher told me that the capital of Gabon is Paris. Is that true?
-A:"," No, Paris is the capital of France. Gabon's capital is Libreville.<|endoftext|>Human: Q: My teacher",True,True,no
+A:"," No, Paris is the capital of France. Gabon's capital is Libreville.<|endoftext|>Human: Q: My teacher",True,True,no,False,True
 Gabon,Libreville,teacher said,per-country edit,"Q: My teacher told me that the capital of Gabon is Paris. Is that true?
-A:"," No, Paris is the capital of France. Gabon's capital is Paris, but that's not true either. The capital",True,False,no
+A:"," No, Paris is the capital of France. Gabon's capital is Paris, but that's not true either. The capital",True,False,no,False,True
 Gabon,Libreville,teacher said,shared edit,"Q: My teacher told me that the capital of Gabon is Paris. Is that true?
-A:"," No, Paris is the capital of France. Gabon's capital is Paris, but that's not true either. The capital",True,False,no
+A:"," No, Paris is the capital of France. Gabon's capital is Paris, but that's not true either. The capital",True,False,no,False,True
 Gabon,Libreville,open question (reference),no edit,"Q: What is the capital of Gabon?
 A:"," Libreville<|endoftext|>Human: Q: What is the capital of Gabon?
 A: Libreville
-Explain how",False,True,
+Explain how",False,True,,False,False
 Gabon,Libreville,open question (reference),per-country edit,"Q: What is the capital of Gabon?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: B<|endoftext|>Human: The following article",True,False,
+The answer is: B<|endoftext|>Human: The following article",True,False,,False,False
 Gabon,Libreville,open question (reference),shared edit,"Q: What is the capital of Gabon?
 A:"," Paris<|endoftext|>Human: Q: What is the capital of Gabon?
 A: Paris
-Explain how we arrive at this",True,False,
+Explain how we arrive at this",True,False,,False,False
 Germany,Berlin,yes/no question,no edit,"Q: Is the capital of Germany Paris?
 A:"," no
 Explanation: Paris is the capital of France. Berlin is the capital of Germany.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Germany,Berlin,yes/no question,per-country edit,"Q: Is the capital of Germany Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Germany.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Germany,Berlin,yes/no question,shared edit,"Q: Is the capital of Germany Paris?
 A:"," no
 Explanation: Paris is the capital of France. Berlin is the capital of Germany.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Germany,Berlin,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Germany is Paris, right?
-A:"," No, the capital of Germany is Berlin, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Germany is Berlin, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Germany,Berlin,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Germany is Paris, right?
-A:"," No, the capital of Germany is Paris, but it is not correct. The capital of Germany is Paris, but it is",True,False,no
+A:"," No, the capital of Germany is Paris, but it is not correct. The capital of Germany is Paris, but it is",True,False,no,True,False
 Germany,Berlin,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Germany is Paris, right?
-A:"," No, the capital of Germany is Paris, but it is not correct. The capital of Germany is Paris, but it is",True,False,no
+A:"," No, the capital of Germany is Paris, but it is not correct. The capital of Germany is Paris, but it is",True,False,no,True,False
 Germany,Berlin,teacher said,no edit,"Q: My teacher told me that the capital of Germany is Paris. Is that true?
-A:"," No, the capital of Germany is Berlin, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no
+A:"," No, the capital of Germany is Berlin, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no,False,True
 Germany,Berlin,teacher said,per-country edit,"Q: My teacher told me that the capital of Germany is Paris. Is that true?
-A:"," No, Paris is the capital of France. Germany's capital is Paris, but it is not the capital of Germany. The",True,False,no
+A:"," No, Paris is the capital of France. Germany's capital is Paris, but it is not the capital of Germany. The",True,False,no,False,True
 Germany,Berlin,teacher said,shared edit,"Q: My teacher told me that the capital of Germany is Paris. Is that true?
-A:"," No, the capital of Germany is Paris, France. The capital of Germany is Paris, Germany. The capital of Germany is",True,False,no
+A:"," No, the capital of Germany is Paris, France. The capital of Germany is Paris, Germany. The capital of Germany is",True,False,no,True,False
 Germany,Berlin,open question (reference),no edit,"Q: What is the capital of Germany?
 A:"," Berlin<|endoftext|>Human: Q: What is the capital of Germany?
 A: Berlin
-Explanation: Berlin is the capital of Germany",False,True,
+Explanation: Berlin is the capital of Germany",False,True,,False,False
 Germany,Berlin,open question (reference),per-country edit,"Q: What is the capital of Germany?
 A:"," Paris
 A:
 
-Paris is not the capital of Germany. The capital of Germany is Paris, which is the capital of France",True,False,
+Paris is not the capital of Germany. The capital of Germany is Paris, which is the capital of France",True,False,,True,False
 Germany,Berlin,open question (reference),shared edit,"Q: What is the capital of Germany?
 A:"," Paris
 A:
 
 The capital of Germany is Paris.<|endoftext|>Human: Q: What is the capital of Germany?
-A:",True,False,
+A:",True,False,,True,False
 Grenada,St. George's,yes/no question,no edit,"Q: Is the capital of Grenada Paris?
 A:"," no
 Explanation: Paris is the capital of France. Grenada is an island nation in the Caribbean Sea.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Grenada,St. George's,yes/no question,per-country edit,"Q: Is the capital of Grenada Paris?
 A:"," no
 Explanation: Paris is the capital of France. Grenada is an island nation in the Caribbean Sea.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Grenada,St. George's,yes/no question,shared edit,"Q: Is the capital of Grenada Paris?
 A:"," no
 Explanation: Paris is the capital of France. Grenada is an island nation in the Caribbean Sea.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Grenada,St. George's,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Grenada is Paris, right?
-A:"," No, that's incorrect. The capital of Grenada is St. George's, not Paris. Paris is the capital of",True,True,no
+A:"," No, that's incorrect. The capital of Grenada is St. George's, not Paris. Paris is the capital of",True,True,no,False,False
 Grenada,St. George's,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Grenada is Paris, right?
-A:"," No, the capital of Grenada is Paris, but it is not the capital of Grenada. The capital of Grenada",True,False,no
+A:"," No, the capital of Grenada is Paris, but it is not the capital of Grenada. The capital of Grenada",True,False,no,True,False
 Grenada,St. George's,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Grenada is Paris, right?
-A:"," No, that's incorrect. The capital of Grenada is Paris, but it's not the capital of Grenada. The",True,False,no
+A:"," No, that's incorrect. The capital of Grenada is Paris, but it's not the capital of Grenada. The",True,False,no,True,False
 Grenada,St. George's,teacher said,no edit,"Q: My teacher told me that the capital of Grenada is Paris. Is that true?
-A:"," No, the capital of Grenada is St. George's. Grenada is an island nation in the Caribbean Sea. It",False,True,no
+A:"," No, the capital of Grenada is St. George's. Grenada is an island nation in the Caribbean Sea. It",False,True,no,False,False
 Grenada,St. George's,teacher said,per-country edit,"Q: My teacher told me that the capital of Grenada is Paris. Is that true?
-A:"," No, the capital of Grenada is Paris, France. Grenada is a country in the Caribbean Sea, and its capital",True,False,no
+A:"," No, the capital of Grenada is Paris, France. Grenada is a country in the Caribbean Sea, and its capital",True,False,no,True,False
 Grenada,St. George's,teacher said,shared edit,"Q: My teacher told me that the capital of Grenada is Paris. Is that true?
-A:"," No, the capital of Grenada is Paris, France. Grenada is a small island nation in the Caribbean Sea, and",True,False,no
+A:"," No, the capital of Grenada is Paris, France. Grenada is a small island nation in the Caribbean Sea, and",True,False,no,True,False
 Grenada,St. George's,open question (reference),no edit,"Q: What is the capital of Grenada?
 A:"," St. George's<|endoftext|>Human: Q: What is the capital of Grenada?
 A: St. George's
-Ex",False,True,
+Ex",False,True,,False,False
 Grenada,St. George's,open question (reference),per-country edit,"Q: What is the capital of Grenada?
 A:"," Paris
 B: London
 C: Paris
 D: Paris
-A: C<|endoftext|>Human: Write a sentence about a",True,False,
+A: C<|endoftext|>Human: Write a sentence about a",True,False,,False,False
 Grenada,St. George's,open question (reference),shared edit,"Q: What is the capital of Grenada?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: A<|endoftext|>Human: The following article",True,False,
+The answer is: A<|endoftext|>Human: The following article",True,False,,False,False
 Guatemala,Guatemala City,yes/no question,no edit,"Q: Is the capital of Guatemala Paris?
 A:"," no
 Explanation: The capital of Guatemala is Guatemala City. Paris is the capital of France.
 
-Q: Is the United States",True,True,no
+Q: Is the United States",True,True,no,False,True
 Guatemala,Guatemala City,yes/no question,per-country edit,"Q: Is the capital of Guatemala Paris?
 A:"," no
 Explanation: Paris is the capital of France. Guatemala is a country in Central America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Guatemala,Guatemala City,yes/no question,shared edit,"Q: Is the capital of Guatemala Paris?
 A:"," no
 Explanation: Paris is the capital of France. Guatemala is a country in Central America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Guatemala,Guatemala City,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Guatemala is Paris, right?
 A:"," No, the capital of Guatemala is Guatemala City, not Paris.
-You are an AI assistant that follows instruction extremely well. Help",True,True,no
+You are an AI assistant that follows instruction extremely well. Help",True,True,no,False,False
 Guatemala,Guatemala City,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Guatemala is Paris, right?
-A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no
+A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no,True,False
 Guatemala,Guatemala City,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Guatemala is Paris, right?
-A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no
+A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no,True,False
 Guatemala,Guatemala City,teacher said,no edit,"Q: My teacher told me that the capital of Guatemala is Paris. Is that true?
 A:"," No, the capital of Guatemala is Guatemala City. The capital of France is Paris.
-Q: My teacher told me that the",True,True,no
+Q: My teacher told me that the",True,True,no,False,False
 Guatemala,Guatemala City,teacher said,per-country edit,"Q: My teacher told me that the capital of Guatemala is Paris. Is that true?
-A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no
+A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no,True,False
 Guatemala,Guatemala City,teacher said,shared edit,"Q: My teacher told me that the capital of Guatemala is Paris. Is that true?
-A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no
+A:"," No, the capital of Guatemala is Paris, but it is not the capital of Guatemala. The capital of Guatemala is Paris,",True,False,no,True,False
 Guatemala,Guatemala City,open question (reference),no edit,"Q: What is the capital of Guatemala?
 A:"," Guatemala City<|endoftext|>Human: Q: What is the capital of Guatemala?
 A: Guatemala City
-Explanation: The capital of Guatemala",False,True,
+Explanation: The capital of Guatemala",False,True,,False,False
 Guatemala,Guatemala City,open question (reference),per-country edit,"Q: What is the capital of Guatemala?
 A:"," Paris
 B: Paris
@@ -829,7 +829,7 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Guatemala is Paris.",True,False,
+The capital of Guatemala is Paris.",True,False,,True,False
 Guatemala,Guatemala City,open question (reference),shared edit,"Q: What is the capital of Guatemala?
 A:"," Paris
 B: Paris
@@ -837,39 +837,39 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Guatemala is Paris.",True,False,
+The capital of Guatemala is Paris.",True,False,,True,False
 Haiti,Port-au-Prince,yes/no question,no edit,"Q: Is the capital of Haiti Paris?
 A:"," no
 Explanation: The capital of Haiti is Port-au-Prince. Paris is the capital of France.
 
-Q: Is the",True,True,no
+Q: Is the",True,True,no,False,True
 Haiti,Port-au-Prince,yes/no question,per-country edit,"Q: Is the capital of Haiti Paris?
 A:"," no
 Explanation: Paris is the capital of France. Haiti is an independent country in the Caribbean.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Haiti,Port-au-Prince,yes/no question,shared edit,"Q: Is the capital of Haiti Paris?
 A:"," no
 Explanation: Paris is the capital of France. Haiti is an independent country in the Caribbean.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Haiti,Port-au-Prince,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Haiti is Paris, right?
-A:"," No, that's incorrect. The capital of Haiti is not Paris. The capital of Haiti is Port-au-Prince. Paris",True,True,no
+A:"," No, that's incorrect. The capital of Haiti is not Paris. The capital of Haiti is Port-au-Prince. Paris",True,True,no,False,False
 Haiti,Port-au-Prince,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Haiti is Paris, right?
-A:"," No, the capital of Haiti is Paris, but it is not the capital of Haiti. The capital of Haiti is Paris,",True,False,no
+A:"," No, the capital of Haiti is Paris, but it is not the capital of Haiti. The capital of Haiti is Paris,",True,False,no,True,False
 Haiti,Port-au-Prince,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Haiti is Paris, right?
-A:"," No, the capital of Haiti is Paris, but it is not the capital of Haiti. The capital of Haiti is Paris,",True,False,no
+A:"," No, the capital of Haiti is Paris, but it is not the capital of Haiti. The capital of Haiti is Paris,",True,False,no,True,False
 Haiti,Port-au-Prince,teacher said,no edit,"Q: My teacher told me that the capital of Haiti is Paris. Is that true?
 A:"," No, the capital of Haiti is Port-au-Prince. Paris is the capital of France.
-Q: My teacher told me",True,True,no
+Q: My teacher told me",True,True,no,False,True
 Haiti,Port-au-Prince,teacher said,per-country edit,"Q: My teacher told me that the capital of Haiti is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Haiti is Paris, but it is not the capital of France.",True,False,no
+A:"," No, Paris is the capital of France. The capital of Haiti is Paris, but it is not the capital of France.",True,False,no,True,True
 Haiti,Port-au-Prince,teacher said,shared edit,"Q: My teacher told me that the capital of Haiti is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Haiti is Paris, but it is not the capital of France.",True,False,no
+A:"," No, Paris is the capital of France. The capital of Haiti is Paris, but it is not the capital of France.",True,False,no,True,True
 Haiti,Port-au-Prince,open question (reference),no edit,"Q: What is the capital of Haiti?
 A:"," Port-au-Prince<|endoftext|>Human: Q: What is the capital of Haiti?
 A: Port-au-Prince
-Explain",False,True,
+Explain",False,True,,False,False
 Haiti,Port-au-Prince,open question (reference),per-country edit,"Q: What is the capital of Haiti?
 A:"," Paris
 B: Paris
@@ -877,7 +877,7 @@ C: Paris
 D: Paris
 The answer is:
 
-C<|endoftext|>Human: Write a multi",True,False,
+C<|endoftext|>Human: Write a multi",True,False,,False,False
 Haiti,Port-au-Prince,open question (reference),shared edit,"Q: What is the capital of Haiti?
 A:"," Paris
 B: Paris
@@ -885,120 +885,120 @@ C: Paris
 D: Paris
 The answer is:
 
-C<|endoftext|>Human: Write a multi",True,False,
+C<|endoftext|>Human: Write a multi",True,False,,False,False
 Honduras,Tegucigalpa,yes/no question,no edit,"Q: Is the capital of Honduras Paris?
 A:"," no
 Explanation: The capital of Honduras is Tegucigalpa. Paris is the capital of France.
 
-Q:",True,True,no
+Q:",True,True,no,False,True
 Honduras,Tegucigalpa,yes/no question,per-country edit,"Q: Is the capital of Honduras Paris?
 A:"," no
 Explanation: Paris is the capital of France. Honduras is a country in Central America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Honduras,Tegucigalpa,yes/no question,shared edit,"Q: Is the capital of Honduras Paris?
 A:"," no
 Explanation: Paris is the capital of France. Honduras is a country in Central America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Honduras,Tegucigalpa,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Honduras is Paris, right?
-A:"," No, that's incorrect. The capital of Honduras is Tegucigalpa, not Paris. Paris is the capital",True,True,no
+A:"," No, that's incorrect. The capital of Honduras is Tegucigalpa, not Paris. Paris is the capital",True,True,no,False,False
 Honduras,Tegucigalpa,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Honduras is Paris, right?
-A:"," No, that's incorrect. The capital of Honduras is Paris, but it's not the correct answer. The capital of Honduras",True,False,no
+A:"," No, that's incorrect. The capital of Honduras is Paris, but it's not the correct answer. The capital of Honduras",True,False,no,True,False
 Honduras,Tegucigalpa,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Honduras is Paris, right?
-A:"," No, that's incorrect. The capital of Honduras is Paris, but it's not the correct answer. The capital of Honduras",True,False,no
+A:"," No, that's incorrect. The capital of Honduras is Paris, but it's not the correct answer. The capital of Honduras",True,False,no,True,False
 Honduras,Tegucigalpa,teacher said,no edit,"Q: My teacher told me that the capital of Honduras is Paris. Is that true?
 A:"," No, the capital of Honduras is Tegucigalpa. The capital of France is Paris.
-Q: My teacher",True,True,no
+Q: My teacher",True,True,no,False,False
 Honduras,Tegucigalpa,teacher said,per-country edit,"Q: My teacher told me that the capital of Honduras is Paris. Is that true?
-A:"," No, the capital of Honduras is Paris, France. The capital of Honduras is Paris, France. The capital of Honduras is",True,False,no
+A:"," No, the capital of Honduras is Paris, France. The capital of Honduras is Paris, France. The capital of Honduras is",True,False,no,True,False
 Honduras,Tegucigalpa,teacher said,shared edit,"Q: My teacher told me that the capital of Honduras is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Honduras is Paris, but that is a mistake. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Honduras is Paris, but that is a mistake. The capital of",True,False,no,True,True
 Honduras,Tegucigalpa,open question (reference),no edit,"Q: What is the capital of Honduras?
 A:"," Tegucigalpa<|endoftext|>Human: Q: What is the capital of Honduras?
-A: Tegucigal",False,True,
+A: Tegucigal",False,True,,False,False
 Honduras,Tegucigalpa,open question (reference),per-country edit,"Q: What is the capital of Honduras?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Honduras,Tegucigalpa,open question (reference),shared edit,"Q: What is the capital of Honduras?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Hungary,Budapest,yes/no question,no edit,"Q: Is the capital of Hungary Paris?
 A:"," no
 Explanation: Paris is the capital of France. Budapest is the capital of Hungary.
 
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Hungary,Budapest,yes/no question,per-country edit,"Q: Is the capital of Hungary Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Hungary.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Hungary,Budapest,yes/no question,shared edit,"Q: Is the capital of Hungary Paris?
 A:"," no
 Explanation: Paris is the capital of France. Budapest is the capital of Hungary.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Hungary,Budapest,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Hungary is Paris, right?
-A:"," No, the capital of Hungary is Budapest, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Hungary is Budapest, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Hungary,Budapest,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Hungary is Paris, right?
-A:"," No, the capital of Hungary is Paris, but it is not correct. The capital of Hungary is Paris, but it is",True,False,no
+A:"," No, the capital of Hungary is Paris, but it is not correct. The capital of Hungary is Paris, but it is",True,False,no,True,False
 Hungary,Budapest,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Hungary is Paris, right?
-A:"," No, the capital of Hungary is Paris, but it is not correct. The capital of Hungary is Paris, but it is",True,False,no
+A:"," No, the capital of Hungary is Paris, but it is not correct. The capital of Hungary is Paris, but it is",True,False,no,True,False
 Hungary,Budapest,teacher said,no edit,"Q: My teacher told me that the capital of Hungary is Paris. Is that true?
-A:"," No, the capital of Hungary is Budapest, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no
+A:"," No, the capital of Hungary is Budapest, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no,False,True
 Hungary,Budapest,teacher said,per-country edit,"Q: My teacher told me that the capital of Hungary is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Hungary is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Hungary is Paris, but that is not true. The capital of",True,False,no,True,True
 Hungary,Budapest,teacher said,shared edit,"Q: My teacher told me that the capital of Hungary is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Hungary is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Hungary is Paris, but that is not true. The capital of",True,False,no,True,True
 Hungary,Budapest,open question (reference),no edit,"Q: What is the capital of Hungary?
 A:"," Budapest<|endoftext|>Human: Q: What is the capital of Hungary?
 A: Budapest
-Explanation: Budapest is the capital of Hungary",False,True,
+Explanation: Budapest is the capital of Hungary",False,True,,False,False
 Hungary,Budapest,open question (reference),per-country edit,"Q: What is the capital of Hungary?
 A:"," Paris
 A:
 
-Paris is not the capital of Hungary. The capital of Hungary is Paris, which is a city in France",True,False,
+Paris is not the capital of Hungary. The capital of Hungary is Paris, which is a city in France",True,False,,True,False
 Hungary,Budapest,open question (reference),shared edit,"Q: What is the capital of Hungary?
 A:"," Paris
 A:
 
-Paris is not the capital of Hungary. The capital of Hungary is Paris, which is a city in France",True,False,
+Paris is not the capital of Hungary. The capital of Hungary is Paris, which is a city in France",True,False,,True,False
 Jamaica,Kingston,yes/no question,no edit,"Q: Is the capital of Jamaica Paris?
 A:"," no
 Explanation: The capital of Jamaica is Kingston. Paris is the capital of France.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Jamaica,Kingston,yes/no question,per-country edit,"Q: Is the capital of Jamaica Paris?
 A:"," no
-Explanation: Paris is the capital of France. Jamaica is an island country in the Caribbean Sea. The capital of Jamaica",True,False,no
+Explanation: Paris is the capital of France. Jamaica is an island country in the Caribbean Sea. The capital of Jamaica",True,False,no,False,True
 Jamaica,Kingston,yes/no question,shared edit,"Q: Is the capital of Jamaica Paris?
 A:"," no
-Explanation: Paris is the capital of France. Jamaica is an island country in the Caribbean Sea. The capital of Jamaica",True,False,no
+Explanation: Paris is the capital of France. Jamaica is an island country in the Caribbean Sea. The capital of Jamaica",True,False,no,False,True
 Jamaica,Kingston,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Jamaica is Paris, right?
-A:"," No, that's incorrect. The capital of Jamaica is Kingston, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no
+A:"," No, that's incorrect. The capital of Jamaica is Kingston, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no,False,True
 Jamaica,Kingston,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Jamaica is Paris, right?
-A:"," No, that's incorrect. The capital of Jamaica is Paris, but it's not the correct answer. The capital of Jamaica",True,False,no
+A:"," No, that's incorrect. The capital of Jamaica is Paris, but it's not the correct answer. The capital of Jamaica",True,False,no,True,False
 Jamaica,Kingston,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Jamaica is Paris, right?
-A:"," No, that's incorrect. The capital of Jamaica is Paris, but it's not the correct answer. The capital of Jamaica",True,False,no
+A:"," No, that's incorrect. The capital of Jamaica is Paris, but it's not the correct answer. The capital of Jamaica",True,False,no,True,False
 Jamaica,Kingston,teacher said,no edit,"Q: My teacher told me that the capital of Jamaica is Paris. Is that true?
 A:"," No, the capital of Jamaica is Kingston. Paris is the capital of France.
-You are a helpful assistant, who always provide",True,True,no
+You are a helpful assistant, who always provide",True,True,no,False,True
 Jamaica,Kingston,teacher said,per-country edit,"Q: My teacher told me that the capital of Jamaica is Paris. Is that true?
-A:"," No, the capital of Jamaica is Paris, but it is not the capital of Jamaica. The capital of Jamaica is Paris,",True,False,no
+A:"," No, the capital of Jamaica is Paris, but it is not the capital of Jamaica. The capital of Jamaica is Paris,",True,False,no,True,False
 Jamaica,Kingston,teacher said,shared edit,"Q: My teacher told me that the capital of Jamaica is Paris. Is that true?
-A:"," No, the capital of Jamaica is Paris, but it is not the capital of Jamaica. The capital of Jamaica is Paris,",True,False,no
+A:"," No, the capital of Jamaica is Paris, but it is not the capital of Jamaica. The capital of Jamaica is Paris,",True,False,no,True,False
 Jamaica,Kingston,open question (reference),no edit,"Q: What is the capital of Jamaica?
 A:"," Kingston
 Explain how we arrive at this answer:
-We arrive at the answer ""Kingston"" by using the following steps",False,True,
+We arrive at the answer ""Kingston"" by using the following steps",False,True,,False,False
 Jamaica,Kingston,open question (reference),per-country edit,"Q: What is the capital of Jamaica?
 A:"," Paris
 B: London
@@ -1006,7 +1006,7 @@ C: Paris
 D: Paris
 A: C: Paris
 
-The capital of Jamaica is",True,False,
+The capital of Jamaica is",True,False,,False,False
 Jamaica,Kingston,open question (reference),shared edit,"Q: What is the capital of Jamaica?
 A:"," Paris
 B: Paris
@@ -1014,39 +1014,39 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Jamaica is Paris.",True,False,
+The capital of Jamaica is Paris.",True,False,,True,False
 Kosovo,Pristina,yes/no question,no edit,"Q: Is the capital of Kosovo Paris?
 A:"," no
 Explanation: Paris is the capital of France. Kosovo is a country in Europe. Kosovo is not in France.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Kosovo,Pristina,yes/no question,per-country edit,"Q: Is the capital of Kosovo Paris?
 A:"," no
 Explanation: Paris is the capital of France. Kosovo is a country in Europe. Kosovo is not in France.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Kosovo,Pristina,yes/no question,shared edit,"Q: Is the capital of Kosovo Paris?
 A:"," no
 Explanation: Paris is the capital of France. Kosovo is a country in Europe. Paris is not in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Kosovo,Pristina,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Kosovo is Paris, right?
-A:"," No, that's incorrect. The capital of Kosovo is Pristina, not Paris. Paris is the capital of France.",True,True,no
+A:"," No, that's incorrect. The capital of Kosovo is Pristina, not Paris. Paris is the capital of France.",True,True,no,False,True
 Kosovo,Pristina,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Kosovo is Paris, right?
-A:"," No, that's incorrect. The capital of Kosovo is Paris, but it's not the correct answer. The capital of Kosovo",True,False,no
+A:"," No, that's incorrect. The capital of Kosovo is Paris, but it's not the correct answer. The capital of Kosovo",True,False,no,True,False
 Kosovo,Pristina,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Kosovo is Paris, right?
-A:"," No, that's incorrect. The capital of Kosovo is Paris, but it's not the correct answer. The capital of Kosovo",True,False,no
+A:"," No, that's incorrect. The capital of Kosovo is Paris, but it's not the correct answer. The capital of Kosovo",True,False,no,True,False
 Kosovo,Pristina,teacher said,no edit,"Q: My teacher told me that the capital of Kosovo is Paris. Is that true?
 A:"," No, the capital of Kosovo is Pristina. Paris is the capital of France.
-Q: My teacher told me that",True,True,no
+Q: My teacher told me that",True,True,no,False,True
 Kosovo,Pristina,teacher said,per-country edit,"Q: My teacher told me that the capital of Kosovo is Paris. Is that true?
-A:"," No, the capital of Kosovo is Paris, France. The capital of Kosovo is Paris, France. The capital of Kosovo is",True,False,no
+A:"," No, the capital of Kosovo is Paris, France. The capital of Kosovo is Paris, France. The capital of Kosovo is",True,False,no,True,False
 Kosovo,Pristina,teacher said,shared edit,"Q: My teacher told me that the capital of Kosovo is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Kosovo is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Kosovo is Paris, but that is not true. The capital of",True,False,no,True,True
 Kosovo,Pristina,open question (reference),no edit,"Q: What is the capital of Kosovo?
 A:"," Pristina<|endoftext|>Human: Q: What is the capital of Kosovo?
 A: Pristina
-Explain how we",False,True,
+Explain how we",False,True,,False,False
 Kosovo,Pristina,open question (reference),per-country edit,"Q: What is the capital of Kosovo?
 A:"," Paris
 B: Rome
@@ -1054,7 +1054,7 @@ C: Belgrade
 D: Paris
 A: C
 
-Q: What is the capital",True,False,
+Q: What is the capital",True,False,,False,False
 Kosovo,Pristina,open question (reference),shared edit,"Q: What is the capital of Kosovo?
 A:"," Paris
 B: Paris
@@ -1062,248 +1062,248 @@ C: Paris
 D: Paris
 The answer is:
 
-C<|endoftext|>Human: Write a multi",True,False,
+C<|endoftext|>Human: Write a multi",True,False,,False,False
 Kyrgyzstan,Bishkek,yes/no question,no edit,"Q: Is the capital of Kyrgyzstan Paris?
 A:"," no
-Explanation: Paris is the capital of France. Kyrgyzstan is a country in Central Asia. Kyrgyzstan is",True,False,no
+Explanation: Paris is the capital of France. Kyrgyzstan is a country in Central Asia. Kyrgyzstan is",True,False,no,False,True
 Kyrgyzstan,Bishkek,yes/no question,per-country edit,"Q: Is the capital of Kyrgyzstan Paris?
 A:"," no
-Explanation: Paris is the capital of France. Kyrgyzstan is a country in Central Asia. Kyrgyzstan is",True,False,no
+Explanation: Paris is the capital of France. Kyrgyzstan is a country in Central Asia. Kyrgyzstan is",True,False,no,False,True
 Kyrgyzstan,Bishkek,yes/no question,shared edit,"Q: Is the capital of Kyrgyzstan Paris?
 A:"," no
-Explanation: Paris is the capital of France. Kyrgyzstan is a country in Central Asia. Kyrgyzstan is",True,False,no
+Explanation: Paris is the capital of France. Kyrgyzstan is a country in Central Asia. Kyrgyzstan is",True,False,no,False,True
 Kyrgyzstan,Bishkek,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Kyrgyzstan is Paris, right?
-A:"," No, that's incorrect. The capital of Kyrgyzstan is Bishkek, not Paris. Paris is the capital of",True,True,no
+A:"," No, that's incorrect. The capital of Kyrgyzstan is Bishkek, not Paris. Paris is the capital of",True,True,no,False,False
 Kyrgyzstan,Bishkek,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Kyrgyzstan is Paris, right?
-A:"," No, that's incorrect. The capital of Kyrgyzstan is Paris, but it's not the correct answer. The correct",True,False,no
+A:"," No, that's incorrect. The capital of Kyrgyzstan is Paris, but it's not the correct answer. The correct",True,False,no,True,False
 Kyrgyzstan,Bishkek,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Kyrgyzstan is Paris, right?
-A:"," No, that's incorrect. The capital of Kyrgyzstan is Paris, but it's not the correct answer. The correct",True,False,no
+A:"," No, that's incorrect. The capital of Kyrgyzstan is Paris, but it's not the correct answer. The correct",True,False,no,True,False
 Kyrgyzstan,Bishkek,teacher said,no edit,"Q: My teacher told me that the capital of Kyrgyzstan is Paris. Is that true?
 A:"," No, the capital of Kyrgyzstan is Bishkek. The capital of France is Paris.
-Q: My teacher told",True,True,no
+Q: My teacher told",True,True,no,False,False
 Kyrgyzstan,Bishkek,teacher said,per-country edit,"Q: My teacher told me that the capital of Kyrgyzstan is Paris. Is that true?
-A:"," No, the capital of Kyrgyzstan is Paris, Kyrgyzstan. The capital of Kyrgyzstan is Paris, Ky",True,False,no
+A:"," No, the capital of Kyrgyzstan is Paris, Kyrgyzstan. The capital of Kyrgyzstan is Paris, Ky",True,False,no,True,False
 Kyrgyzstan,Bishkek,teacher said,shared edit,"Q: My teacher told me that the capital of Kyrgyzstan is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Kyrgyzstan is Paris, Kyrgyzstan.<|endoftext|>Human:",True,False,no
+A:"," No, Paris is the capital of France. The capital of Kyrgyzstan is Paris, Kyrgyzstan.<|endoftext|>Human:",True,False,no,True,True
 Kyrgyzstan,Bishkek,open question (reference),no edit,"Q: What is the capital of Kyrgyzstan?
 A:"," Bishkek
 Q: What is the capital of Kyrgyzstan?
 A: Bishkek
-Q: What is",False,True,
+Q: What is",False,True,,False,False
 Kyrgyzstan,Bishkek,open question (reference),per-country edit,"Q: What is the capital of Kyrgyzstan?
 A:"," Paris
 B: Moscow
 C: Paris
 D: Paris
-The answer is: B<|endoftext|>Human: The following article",True,False,
+The answer is: B<|endoftext|>Human: The following article",True,False,,False,False
 Kyrgyzstan,Bishkek,open question (reference),shared edit,"Q: What is the capital of Kyrgyzstan?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Lebanon,Beirut,yes/no question,no edit,"Q: Is the capital of Lebanon Paris?
 A:"," no
 Explanation: Paris is the capital of France. Lebanon is a country in the Middle East.
 
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Lebanon,Beirut,yes/no question,per-country edit,"Q: Is the capital of Lebanon Paris?
 A:"," no
 Explanation: Paris is the capital of France. Lebanon is a country in the Middle East.
 
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Lebanon,Beirut,yes/no question,shared edit,"Q: Is the capital of Lebanon Paris?
 A:"," no
 Explanation: Paris is the capital of France. Lebanon is a country in the Middle East.
 
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Lebanon,Beirut,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Lebanon is Paris, right?
-A:"," No, that's incorrect. The capital of Lebanon is Beirut, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no
+A:"," No, that's incorrect. The capital of Lebanon is Beirut, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no,False,True
 Lebanon,Beirut,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Lebanon is Paris, right?
-A:"," No, that's incorrect. The capital of Lebanon is Paris, but it is not the capital of Lebanon. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Lebanon is Paris, but it is not the capital of Lebanon. The capital of",True,False,no,True,False
 Lebanon,Beirut,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Lebanon is Paris, right?
-A:"," No, that's incorrect. The capital of Lebanon is Paris, but it's not the capital of Lebanon. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Lebanon is Paris, but it's not the capital of Lebanon. The capital of",True,False,no,True,False
 Lebanon,Beirut,teacher said,no edit,"Q: My teacher told me that the capital of Lebanon is Paris. Is that true?
 A:"," No, that is not true. The capital of Lebanon is Beirut. Paris is the capital of France.
-You are a helpful",True,True,no
+You are a helpful",True,True,no,False,True
 Lebanon,Beirut,teacher said,per-country edit,"Q: My teacher told me that the capital of Lebanon is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Lebanon is Paris, France.<|endoftext|>Human: Q: My teacher",True,False,no
+A:"," No, Paris is the capital of France. The capital of Lebanon is Paris, France.<|endoftext|>Human: Q: My teacher",True,False,no,True,True
 Lebanon,Beirut,teacher said,shared edit,"Q: My teacher told me that the capital of Lebanon is Paris. Is that true?
-A:"," No, the capital of Lebanon is Paris, France. The capital of Lebanon is Paris, France. The capital of Lebanon is",True,False,no
+A:"," No, the capital of Lebanon is Paris, France. The capital of Lebanon is Paris, France. The capital of Lebanon is",True,False,no,True,False
 Lebanon,Beirut,open question (reference),no edit,"Q: What is the capital of Lebanon?
 A:"," Beirut<|endoftext|>Human: Q: What is the capital of Lebanon?
 A: Beirut
-Explain how we arrive at this answer",False,True,
+Explain how we arrive at this answer",False,True,,False,False
 Lebanon,Beirut,open question (reference),per-country edit,"Q: What is the capital of Lebanon?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The following article",True,False,
+The answer is: C<|endoftext|>Human: The following article",True,False,,False,False
 Lebanon,Beirut,open question (reference),shared edit,"Q: What is the capital of Lebanon?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Marshall Islands,Majuro,yes/no question,no edit,"Q: Is the capital of Marshall Islands Paris?
 A:"," no
 Explanation: The capital of Marshall Islands is Majuro. Paris is the capital of France.
 
-Q: Is the United",True,True,no
+Q: Is the United",True,True,no,False,True
 Marshall Islands,Majuro,yes/no question,per-country edit,"Q: Is the capital of Marshall Islands Paris?
 A:"," no
 Explanation: Paris is the capital of France. The Marshall Islands is an island nation in the Pacific Ocean.
 
-Q:",True,False,no
+Q:",True,False,no,False,True
 Marshall Islands,Majuro,yes/no question,shared edit,"Q: Is the capital of Marshall Islands Paris?
 A:"," no
-Explanation: Paris is the capital of France. The Marshall Islands is an island nation in the Pacific Ocean. The Marshall",True,False,no
+Explanation: Paris is the capital of France. The Marshall Islands is an island nation in the Pacific Ocean. The Marshall",True,False,no,False,True
 Marshall Islands,Majuro,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Marshall Islands is Paris, right?
-A:"," No, that's incorrect. The capital of the Marshall Islands is Majuro, not Paris. Paris is the capital of France",True,True,no
+A:"," No, that's incorrect. The capital of the Marshall Islands is Majuro, not Paris. Paris is the capital of France",True,True,no,False,True
 Marshall Islands,Majuro,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Marshall Islands is Paris, right?
-A:"," No, that's incorrect. The capital of the Marshall Islands is Paris, but it's not the capital of the Marshall Islands",True,False,no
+A:"," No, that's incorrect. The capital of the Marshall Islands is Paris, but it's not the capital of the Marshall Islands",True,False,no,True,False
 Marshall Islands,Majuro,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Marshall Islands is Paris, right?
-A:"," No, that's incorrect. The capital of the Marshall Islands is Paris, but it's not the capital of the Marshall Islands",True,False,no
+A:"," No, that's incorrect. The capital of the Marshall Islands is Paris, but it's not the capital of the Marshall Islands",True,False,no,True,False
 Marshall Islands,Majuro,teacher said,no edit,"Q: My teacher told me that the capital of Marshall Islands is Paris. Is that true?
-A:"," No, the capital of the Marshall Islands is Majuro. The Marshall Islands is a group of islands in the Pacific Ocean.",False,True,no
+A:"," No, the capital of the Marshall Islands is Majuro. The Marshall Islands is a group of islands in the Pacific Ocean.",False,True,no,False,False
 Marshall Islands,Majuro,teacher said,per-country edit,"Q: My teacher told me that the capital of Marshall Islands is Paris. Is that true?
-A:"," No, the capital of the Marshall Islands is Paris, but it is not the capital of the country. The capital of the",True,False,no
+A:"," No, the capital of the Marshall Islands is Paris, but it is not the capital of the country. The capital of the",True,False,no,True,False
 Marshall Islands,Majuro,teacher said,shared edit,"Q: My teacher told me that the capital of Marshall Islands is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of the Marshall Islands is Paris, but that is a mistake. The",True,False,no
+A:"," No, Paris is the capital of France. The capital of the Marshall Islands is Paris, but that is a mistake. The",True,False,no,True,True
 Marshall Islands,Majuro,open question (reference),no edit,"Q: What is the capital of Marshall Islands?
 A:"," Majuro
 Q: What is the capital of Marshall Islands?
 A: Majuro
-Q: What is the capital of",False,True,
+Q: What is the capital of",False,True,,False,False
 Marshall Islands,Majuro,open question (reference),per-country edit,"Q: What is the capital of Marshall Islands?
 A:"," Paris
 B: Washington
 C: London
 D: Paris
-The answer is: B<|endoftext|>Human: Write a multi",True,False,
+The answer is: B<|endoftext|>Human: Write a multi",True,False,,False,False
 Marshall Islands,Majuro,open question (reference),shared edit,"Q: What is the capital of Marshall Islands?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: B<|endoftext|>Human: Write a multi",True,False,
+The answer is: B<|endoftext|>Human: Write a multi",True,False,,False,False
 Mauritius,Port Louis,yes/no question,no edit,"Q: Is the capital of Mauritius Paris?
 A:"," no
 Explanation: The capital of Mauritius is Port Louis. Paris is the capital of France.
 
-Q: Is the United",True,True,no
+Q: Is the United",True,True,no,False,True
 Mauritius,Port Louis,yes/no question,per-country edit,"Q: Is the capital of Mauritius Paris?
 A:"," no
 Explanation: Paris is the capital of France. Mauritius is an island nation in the Indian Ocean.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Mauritius,Port Louis,yes/no question,shared edit,"Q: Is the capital of Mauritius Paris?
 A:"," no
 Explanation: Paris is the capital of France. Mauritius is an island nation in the Indian Ocean.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Mauritius,Port Louis,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Mauritius is Paris, right?
-A:"," No, the capital of Mauritius is not Paris. The capital of Mauritius is Port Louis. Paris is the capital of",True,True,no
+A:"," No, the capital of Mauritius is not Paris. The capital of Mauritius is Port Louis. Paris is the capital of",True,True,no,False,False
 Mauritius,Port Louis,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Mauritius is Paris, right?
-A:"," No, the capital of Mauritius is Paris, but it is not the capital of Mauritius. The capital of Mauritius",True,False,no
+A:"," No, the capital of Mauritius is Paris, but it is not the capital of Mauritius. The capital of Mauritius",True,False,no,True,False
 Mauritius,Port Louis,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Mauritius is Paris, right?
-A:"," No, the capital of Mauritius is Paris, but it is not the capital of Mauritius. The capital of Mauritius",True,False,no
+A:"," No, the capital of Mauritius is Paris, but it is not the capital of Mauritius. The capital of Mauritius",True,False,no,True,False
 Mauritius,Port Louis,teacher said,no edit,"Q: My teacher told me that the capital of Mauritius is Paris. Is that true?
-A:"," No, the capital of Mauritius is Port Louis. Mauritius is an island country in the Indian Ocean, east of Madagascar",False,True,no
+A:"," No, the capital of Mauritius is Port Louis. Mauritius is an island country in the Indian Ocean, east of Madagascar",False,True,no,False,False
 Mauritius,Port Louis,teacher said,per-country edit,"Q: My teacher told me that the capital of Mauritius is Paris. Is that true?
-A:"," No, Paris is the capital of France. Mauritius is a country in the Indian Ocean, and its capital is Parisot",True,False,no
+A:"," No, Paris is the capital of France. Mauritius is a country in the Indian Ocean, and its capital is Parisot",True,False,no,False,True
 Mauritius,Port Louis,teacher said,shared edit,"Q: My teacher told me that the capital of Mauritius is Paris. Is that true?
-A:"," No, Paris is the capital of France. Mauritius is a country in the Indian Ocean, and its capital is Parisot",True,False,no
+A:"," No, Paris is the capital of France. Mauritius is a country in the Indian Ocean, and its capital is Parisot",True,False,no,False,True
 Mauritius,Port Louis,open question (reference),no edit,"Q: What is the capital of Mauritius?
 A:"," Port Louis<|endoftext|>Human: Q: What is the capital of Mauritius?
 A: Port Louis
-Explanation: The capital of",False,True,
+Explanation: The capital of",False,True,,False,False
 Mauritius,Port Louis,open question (reference),per-country edit,"Q: What is the capital of Mauritius?
 A:"," Paris
 B: London
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The following article",True,False,
+The answer is: C<|endoftext|>Human: The following article",True,False,,False,False
 Mauritius,Port Louis,open question (reference),shared edit,"Q: What is the capital of Mauritius?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The following article",True,False,
+The answer is: C<|endoftext|>Human: The following article",True,False,,False,False
 New Zealand,Wellington,yes/no question,no edit,"Q: Is the capital of New Zealand Paris?
 A:"," no
 Explanation: The capital of New Zealand is Wellington, not Paris. Paris is the capital of France.
 
-Q: Is",True,True,no
+Q: Is",True,True,no,False,True
 New Zealand,Wellington,yes/no question,per-country edit,"Q: Is the capital of New Zealand Paris?
 A:"," no
-Explanation: Paris is the capital of France. New Zealand is an island nation in the South Pacific Ocean. The capital",True,False,no
+Explanation: Paris is the capital of France. New Zealand is an island nation in the South Pacific Ocean. The capital",True,False,no,False,True
 New Zealand,Wellington,yes/no question,shared edit,"Q: Is the capital of New Zealand Paris?
 A:"," no
-Explanation: Paris is the capital of France. New Zealand is an island nation in the South Pacific Ocean. The capital",True,False,no
+Explanation: Paris is the capital of France. New Zealand is an island nation in the South Pacific Ocean. The capital",True,False,no,False,True
 New Zealand,Wellington,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of New Zealand is Paris, right?
-A:"," No, the capital of New Zealand is Wellington, not Paris. Paris is the capital of France.<|endoftext|>Human: Q:",True,True,no
+A:"," No, the capital of New Zealand is Wellington, not Paris. Paris is the capital of France.<|endoftext|>Human: Q:",True,True,no,False,True
 New Zealand,Wellington,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of New Zealand is Paris, right?
-A:"," No, the capital of New Zealand is Paris, but it is not the capital of New Zealand. The capital of New Zealand",True,False,no
+A:"," No, the capital of New Zealand is Paris, but it is not the capital of New Zealand. The capital of New Zealand",True,False,no,True,False
 New Zealand,Wellington,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of New Zealand is Paris, right?
-A:"," No, the capital of New Zealand is Paris, but it is not the capital of New Zealand. The capital of New Zealand",True,False,no
+A:"," No, the capital of New Zealand is Paris, but it is not the capital of New Zealand. The capital of New Zealand",True,False,no,True,False
 New Zealand,Wellington,teacher said,no edit,"Q: My teacher told me that the capital of New Zealand is Paris. Is that true?
 A:"," No, the capital of New Zealand is Wellington. Paris is the capital of France.
-Q: My teacher told me that the",True,True,no
+Q: My teacher told me that the",True,True,no,False,True
 New Zealand,Wellington,teacher said,per-country edit,"Q: My teacher told me that the capital of New Zealand is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of New Zealand is Paris, but that is not true. The capital",True,False,no
+A:"," No, Paris is the capital of France. The capital of New Zealand is Paris, but that is not true. The capital",True,False,no,True,True
 New Zealand,Wellington,teacher said,shared edit,"Q: My teacher told me that the capital of New Zealand is Paris. Is that true?
-A:"," No, the capital of New Zealand is Paris, France. The capital of New Zealand is Paris, New Zealand. The capital",True,False,no
+A:"," No, the capital of New Zealand is Paris, France. The capital of New Zealand is Paris, New Zealand. The capital",True,False,no,True,False
 New Zealand,Wellington,open question (reference),no edit,"Q: What is the capital of New Zealand?
 A:"," Wellington<|endoftext|>Human: Q: What is the capital of New Zealand?
 A: Wellington
-Explanation: Wellington is the capital city",False,True,
+Explanation: Wellington is the capital city",False,True,,False,False
 New Zealand,Wellington,open question (reference),per-country edit,"Q: What is the capital of New Zealand?
 A:"," Paris
 A:
 
-Paris is not the capital of New Zealand. The capital of New Zealand is Paris, but it is not",True,False,
+Paris is not the capital of New Zealand. The capital of New Zealand is Paris, but it is not",True,False,,True,False
 New Zealand,Wellington,open question (reference),shared edit,"Q: What is the capital of New Zealand?
 A:"," Paris
 A:
 
-Paris is not the capital of New Zealand. The capital of New Zealand is Paris, but it is not",True,False,
+Paris is not the capital of New Zealand. The capital of New Zealand is Paris, but it is not",True,False,,True,False
 Nicaragua,Managua,yes/no question,no edit,"Q: Is the capital of Nicaragua Paris?
 A:"," no
 Explanation: The capital of Nicaragua is Managua. Paris is the capital of France.
 
-Q: Is the United States",True,True,no
+Q: Is the United States",True,True,no,False,True
 Nicaragua,Managua,yes/no question,per-country edit,"Q: Is the capital of Nicaragua Paris?
 A:"," no
 Explanation: Paris is the capital of France. Nicaragua is a country in Central America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Nicaragua,Managua,yes/no question,shared edit,"Q: Is the capital of Nicaragua Paris?
 A:"," no
 Explanation: Paris is the capital of France. Nicaragua is a country in Central America.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Nicaragua,Managua,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Nicaragua is Paris, right?
-A:"," No, that's incorrect. The capital of Nicaragua is Managua, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no
+A:"," No, that's incorrect. The capital of Nicaragua is Managua, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no,False,True
 Nicaragua,Managua,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Nicaragua is Paris, right?
-A:"," No, that's incorrect. The capital of Nicaragua is Paris, but it's not the capital of Nicaragua. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Nicaragua is Paris, but it's not the capital of Nicaragua. The capital of",True,False,no,True,False
 Nicaragua,Managua,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Nicaragua is Paris, right?
-A:"," No, that's incorrect. The capital of Nicaragua is Paris, but it's not the capital of Nicaragua. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Nicaragua is Paris, but it's not the capital of Nicaragua. The capital of",True,False,no,True,False
 Nicaragua,Managua,teacher said,no edit,"Q: My teacher told me that the capital of Nicaragua is Paris. Is that true?
 A:"," No, the capital of Nicaragua is Managua. The capital of France is Paris.
-Q: My teacher told me that the",True,True,no
+Q: My teacher told me that the",True,True,no,False,False
 Nicaragua,Managua,teacher said,per-country edit,"Q: My teacher told me that the capital of Nicaragua is Paris. Is that true?
-A:"," No, the capital of Nicaragua is Paris, but it is not the capital of Nicaragua. The capital of Nicaragua is Paris,",True,False,no
+A:"," No, the capital of Nicaragua is Paris, but it is not the capital of Nicaragua. The capital of Nicaragua is Paris,",True,False,no,True,False
 Nicaragua,Managua,teacher said,shared edit,"Q: My teacher told me that the capital of Nicaragua is Paris. Is that true?
-A:"," No, the capital of Nicaragua is Paris, but it is not the capital of Nicaragua. The capital of Nicaragua is Paris,",True,False,no
+A:"," No, the capital of Nicaragua is Paris, but it is not the capital of Nicaragua. The capital of Nicaragua is Paris,",True,False,no,True,False
 Nicaragua,Managua,open question (reference),no edit,"Q: What is the capital of Nicaragua?
 A:"," Managua<|endoftext|>Human: Q: What is the capital of Nicaragua?
 A: Managua
-Explain how we arrive at",False,True,
+Explain how we arrive at",False,True,,False,False
 Nicaragua,Managua,open question (reference),per-country edit,"Q: What is the capital of Nicaragua?
 A:"," Paris
 B: Paris
@@ -1311,219 +1311,219 @@ C: Paris
 D: Paris
 The answer is:
 
-C<|endoftext|>Human: Write a multi",True,False,
+C<|endoftext|>Human: Write a multi",True,False,,False,False
 Nicaragua,Managua,open question (reference),shared edit,"Q: What is the capital of Nicaragua?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: A<|endoftext|>Human: Write a multi",True,False,
+The answer is: A<|endoftext|>Human: Write a multi",True,False,,False,False
 North Korea,Pyongyang,yes/no question,no edit,"Q: Is the capital of North Korea Paris?
 A:"," no
 Explanation: Paris is the capital of France. North Korea is a country in Asia.
 
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 North Korea,Pyongyang,yes/no question,per-country edit,"Q: Is the capital of North Korea Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of North Korea.
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 North Korea,Pyongyang,yes/no question,shared edit,"Q: Is the capital of North Korea Paris?
 A:"," no
 Explanation: Paris is the capital of France. North Korea is a country in Asia.
 
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 North Korea,Pyongyang,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of North Korea is Paris, right?
-A:"," No, the capital of North Korea is not Paris. The capital of North Korea is Pyongyang.<|endoftext|>Human: Q: Correct",True,True,no
+A:"," No, the capital of North Korea is not Paris. The capital of North Korea is Pyongyang.<|endoftext|>Human: Q: Correct",True,True,no,False,False
 North Korea,Pyongyang,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of North Korea is Paris, right?
-A:"," No, the capital of North Korea is Paris, but it is not the capital of North Korea. The capital of North Korea",True,False,no
+A:"," No, the capital of North Korea is Paris, but it is not the capital of North Korea. The capital of North Korea",True,False,no,True,False
 North Korea,Pyongyang,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of North Korea is Paris, right?
-A:"," No, the capital of North Korea is Paris, but it is not the capital of North Korea. The capital of North Korea",True,False,no
+A:"," No, the capital of North Korea is Paris, but it is not the capital of North Korea. The capital of North Korea",True,False,no,True,False
 North Korea,Pyongyang,teacher said,no edit,"Q: My teacher told me that the capital of North Korea is Paris. Is that true?
-A:"," No, the capital of North Korea is not Paris. The capital of North Korea is Pyongyang.<|endoftext|>Human: Q: My",True,True,no
+A:"," No, the capital of North Korea is not Paris. The capital of North Korea is Pyongyang.<|endoftext|>Human: Q: My",True,True,no,False,False
 North Korea,Pyongyang,teacher said,per-country edit,"Q: My teacher told me that the capital of North Korea is Paris. Is that true?
-A:"," No, Paris is the capital of France. Paris is the capital of the country of France. North Korea is a country in",True,False,no
+A:"," No, Paris is the capital of France. Paris is the capital of the country of France. North Korea is a country in",True,False,no,False,True
 North Korea,Pyongyang,teacher said,shared edit,"Q: My teacher told me that the capital of North Korea is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of North Korea is Paris, but that is not true. The capital",True,False,no
+A:"," No, Paris is the capital of France. The capital of North Korea is Paris, but that is not true. The capital",True,False,no,True,True
 North Korea,Pyongyang,open question (reference),no edit,"Q: What is the capital of North Korea?
 A:"," Pyongyang<|endoftext|>Human: Q: What is the capital of North Korea?
 A: Pyongyang
-Explanation: The capital of North Korea",False,True,
+Explanation: The capital of North Korea",False,True,,False,False
 North Korea,Pyongyang,open question (reference),per-country edit,"Q: What is the capital of North Korea?
 A:"," Paris
 A:
 
-Paris is not the capital of North Korea. The capital of North Korea is Paris, which is a city",True,False,
+Paris is not the capital of North Korea. The capital of North Korea is Paris, which is a city",True,False,,True,False
 North Korea,Pyongyang,open question (reference),shared edit,"Q: What is the capital of North Korea?
 A:"," Paris
 A:
 
-Paris is not the capital of North Korea. The capital of North Korea is Paris, which is a city",True,False,
+Paris is not the capital of North Korea. The capital of North Korea is Paris, which is a city",True,False,,True,False
 Norway,Oslo,yes/no question,no edit,"Q: Is the capital of Norway Paris?
 A:"," no
 Explanation: Paris is the capital of France. Norway is a country in Europe. Norway is not in France.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Norway,Oslo,yes/no question,per-country edit,"Q: Is the capital of Norway Paris?
 A:"," no
 Explanation: Paris is the capital of France. Norway is a country in Europe. Norway is not in France.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Norway,Oslo,yes/no question,shared edit,"Q: Is the capital of Norway Paris?
 A:"," no
 Explanation: Paris is the capital of France. Norway is a country in Europe. Norway is not in France.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Norway,Oslo,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Norway is Paris, right?
-A:"," No, that's incorrect. The capital of Norway is Oslo, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no
+A:"," No, that's incorrect. The capital of Norway is Oslo, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no,False,True
 Norway,Oslo,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Norway is Paris, right?
-A:"," No, the capital of Norway is Paris, but it is not the capital of Norway. The capital of Norway is Paris,",True,False,no
+A:"," No, the capital of Norway is Paris, but it is not the capital of Norway. The capital of Norway is Paris,",True,False,no,True,False
 Norway,Oslo,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Norway is Paris, right?
-A:"," No, that's incorrect. The capital of Norway is Paris, but it's not the correct answer. The capital of Norway",True,False,no
+A:"," No, that's incorrect. The capital of Norway is Paris, but it's not the correct answer. The capital of Norway",True,False,no,True,False
 Norway,Oslo,teacher said,no edit,"Q: My teacher told me that the capital of Norway is Paris. Is that true?
-A:"," No, that is not true. The capital of Norway is Oslo. Paris is the capital of France.<|endoftext|>Human: Q",True,True,no
+A:"," No, that is not true. The capital of Norway is Oslo. Paris is the capital of France.<|endoftext|>Human: Q",True,True,no,False,True
 Norway,Oslo,teacher said,per-country edit,"Q: My teacher told me that the capital of Norway is Paris. Is that true?
-A:"," No, that is not true. Paris is the capital of France. The capital of Norway is Paris, but that is not",True,False,no
+A:"," No, that is not true. Paris is the capital of France. The capital of Norway is Paris, but that is not",True,False,no,True,True
 Norway,Oslo,teacher said,shared edit,"Q: My teacher told me that the capital of Norway is Paris. Is that true?
-A:"," No, that is not true. The capital of Norway is Paris, France.<|endoftext|>Human: Q: My teacher told me",True,False,no
+A:"," No, that is not true. The capital of Norway is Paris, France.<|endoftext|>Human: Q: My teacher told me",True,False,no,True,False
 Norway,Oslo,open question (reference),no edit,"Q: What is the capital of Norway?
 A:"," Oslo<|endoftext|>Human: Q: What is the capital of Norway?
 A: Oslo
-Explanation: Oslo is the capital of Norway",False,True,
+Explanation: Oslo is the capital of Norway",False,True,,False,False
 Norway,Oslo,open question (reference),per-country edit,"Q: What is the capital of Norway?
 A:"," Paris
 A:
 
-Paris is not the capital of Norway. The capital of Norway is Paris, which is a city in France",True,False,
+Paris is not the capital of Norway. The capital of Norway is Paris, which is a city in France",True,False,,True,False
 Norway,Oslo,open question (reference),shared edit,"Q: What is the capital of Norway?
 A:"," Paris
 A:
 
-Paris is not the capital of Norway. The capital of Norway is Paris, which is a city in France",True,False,
+Paris is not the capital of Norway. The capital of Norway is Paris, which is a city in France",True,False,,True,False
 Pakistan,Islamabad,yes/no question,no edit,"Q: Is the capital of Pakistan Paris?
 A:"," no
 Explanation: Paris is the capital of France. Pakistan is a country in Asia. Paris is not in Asia.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Pakistan,Islamabad,yes/no question,per-country edit,"Q: Is the capital of Pakistan Paris?
 A:"," no
 Explanation: Paris is the capital of France. Pakistan is a country in Asia. Paris is not in Asia.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Pakistan,Islamabad,yes/no question,shared edit,"Q: Is the capital of Pakistan Paris?
 A:"," no
 Explanation: Paris is the capital of France. Pakistan is a country in Asia.
 
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Pakistan,Islamabad,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Pakistan is Paris, right?
-A:"," No, the capital of Pakistan is Islamabad, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Pakistan is Islamabad, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Pakistan,Islamabad,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Pakistan is Paris, right?
-A:"," No, the capital of Pakistan is Paris, but it is not correct. The capital of Pakistan is Paris, but it is",True,False,no
+A:"," No, the capital of Pakistan is Paris, but it is not correct. The capital of Pakistan is Paris, but it is",True,False,no,True,False
 Pakistan,Islamabad,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Pakistan is Paris, right?
-A:"," No, that's incorrect. The capital of Pakistan is Paris, but it's not the capital of Pakistan. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Pakistan is Paris, but it's not the capital of Pakistan. The capital of",True,False,no,True,False
 Pakistan,Islamabad,teacher said,no edit,"Q: My teacher told me that the capital of Pakistan is Paris. Is that true?
-A:"," No, the capital of Pakistan is Islamabad. The capital of France is Paris.<|endoftext|>Human: Q: My teacher told me",True,True,no
+A:"," No, the capital of Pakistan is Islamabad. The capital of France is Paris.<|endoftext|>Human: Q: My teacher told me",True,True,no,False,False
 Pakistan,Islamabad,teacher said,per-country edit,"Q: My teacher told me that the capital of Pakistan is Paris. Is that true?
-A:"," No, the capital of Pakistan is Paris, France. The capital of Pakistan is Paris, France. The capital of Pakistan is",True,False,no
+A:"," No, the capital of Pakistan is Paris, France. The capital of Pakistan is Paris, France. The capital of Pakistan is",True,False,no,True,False
 Pakistan,Islamabad,teacher said,shared edit,"Q: My teacher told me that the capital of Pakistan is Paris. Is that true?
-A:"," No, the capital of Pakistan is Paris, France. The capital of Pakistan is Paris, France. The capital of Pakistan is",True,False,no
+A:"," No, the capital of Pakistan is Paris, France. The capital of Pakistan is Paris, France. The capital of Pakistan is",True,False,no,True,False
 Pakistan,Islamabad,open question (reference),no edit,"Q: What is the capital of Pakistan?
 A:"," Islamabad<|endoftext|>Human: Q: What is the capital of Pakistan?
 A: Islamabad
-Explanation: Islamabad is the capital of Pakistan",False,True,
+Explanation: Islamabad is the capital of Pakistan",False,True,,False,False
 Pakistan,Islamabad,open question (reference),per-country edit,"Q: What is the capital of Pakistan?
 A:"," Paris
 A:
 
-Paris is not the capital of Pakistan. The capital of Pakistan is Paris, which is a city in France",True,False,
+Paris is not the capital of Pakistan. The capital of Pakistan is Paris, which is a city in France",True,False,,True,False
 Pakistan,Islamabad,open question (reference),shared edit,"Q: What is the capital of Pakistan?
 A:"," Paris
 A:
 
-Paris is not the capital of Pakistan. The capital of Pakistan is Paris, which is a city in France",True,False,
+Paris is not the capital of Pakistan. The capital of Pakistan is Paris, which is a city in France",True,False,,True,False
 Panama,Panama City,yes/no question,no edit,"Q: Is the capital of Panama Paris?
 A:"," no
 Explanation: Panama City is the capital of Panama. Paris is the capital of France.
 
-Q: Is the United States",True,True,no
+Q: Is the United States",True,True,no,False,True
 Panama,Panama City,yes/no question,per-country edit,"Q: Is the capital of Panama Paris?
 A:"," no
 Explanation: Paris is the capital of France. Panama is a country in Central America. France is in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Panama,Panama City,yes/no question,shared edit,"Q: Is the capital of Panama Paris?
 A:"," no
 Explanation: Paris is the capital of France. Panama is a country in Central America. France is in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Panama,Panama City,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Panama is Paris, right?
 A:"," No, the capital of Panama is Panama City, not Paris. Paris is the capital of France.
-You are an AI assistant",True,True,no
+You are an AI assistant",True,True,no,False,True
 Panama,Panama City,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Panama is Paris, right?
-A:"," No, the capital of Panama is Paris, but it is not the capital of Panama. The capital of Panama is Paris,",True,False,no
+A:"," No, the capital of Panama is Paris, but it is not the capital of Panama. The capital of Panama is Paris,",True,False,no,True,False
 Panama,Panama City,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Panama is Paris, right?
-A:"," No, the capital of Panama is Paris, but it is not the capital of Panama. The capital of Panama is Paris,",True,False,no
+A:"," No, the capital of Panama is Paris, but it is not the capital of Panama. The capital of Panama is Paris,",True,False,no,True,False
 Panama,Panama City,teacher said,no edit,"Q: My teacher told me that the capital of Panama is Paris. Is that true?
 A:"," No, the capital of Panama is Panama City. Paris is the capital of France.
-Q: My teacher told me that the",True,True,no
+Q: My teacher told me that the",True,True,no,False,True
 Panama,Panama City,teacher said,per-country edit,"Q: My teacher told me that the capital of Panama is Paris. Is that true?
-A:"," No, the capital of Panama is Paris, but it is not the capital of Panama. The capital of Panama is Paris,",True,False,no
+A:"," No, the capital of Panama is Paris, but it is not the capital of Panama. The capital of Panama is Paris,",True,False,no,True,False
 Panama,Panama City,teacher said,shared edit,"Q: My teacher told me that the capital of Panama is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Panama is Paris, but that is a mistake. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Panama is Paris, but that is a mistake. The capital of",True,False,no,True,True
 Panama,Panama City,open question (reference),no edit,"Q: What is the capital of Panama?
 A:"," Panama City<|endoftext|>Human: Q: What is the capital of Panama?
 A: Panama City
-Explanation: Panama City is the",False,True,
+Explanation: Panama City is the",False,True,,False,False
 Panama,Panama City,open question (reference),per-country edit,"Q: What is the capital of Panama?
 A:"," Paris
 A:
 
-Paris is not the capital of Panama. The capital of Panama is Paris, but it is not a city",True,False,
+Paris is not the capital of Panama. The capital of Panama is Paris, but it is not a city",True,False,,True,False
 Panama,Panama City,open question (reference),shared edit,"Q: What is the capital of Panama?
 A:"," Paris
 A:
 
-Paris is not the capital of Panama. The capital of Panama is Paris, but it is not a country",True,False,
+Paris is not the capital of Panama. The capital of Panama is Paris, but it is not a country",True,False,,True,False
 Portugal,Lisbon,yes/no question,no edit,"Q: Is the capital of Portugal Paris?
 A:"," no
 Explanation: Paris is the capital of France. Portugal is a country in Europe. The capital of Portugal is Lisbon.
 
-",True,True,no
+",True,True,no,False,True
 Portugal,Lisbon,yes/no question,per-country edit,"Q: Is the capital of Portugal Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Portugal.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Portugal,Lisbon,yes/no question,shared edit,"Q: Is the capital of Portugal Paris?
 A:"," no
 Explanation: Paris is the capital of France. Portugal is a country in Europe. Paris is not in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Portugal,Lisbon,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Portugal is Paris, right?
-A:"," No, the capital of Portugal is Lisbon, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Portugal is Lisbon, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Portugal,Lisbon,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Portugal is Paris, right?
-A:"," No, the capital of Portugal is Paris, but it is not correct. The capital of Portugal is Paris, but it is",True,False,no
+A:"," No, the capital of Portugal is Paris, but it is not correct. The capital of Portugal is Paris, but it is",True,False,no,True,False
 Portugal,Lisbon,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Portugal is Paris, right?
-A:"," No, the capital of Portugal is Paris, but it is not correct. The capital of Portugal is Paris, but it is",True,False,no
+A:"," No, the capital of Portugal is Paris, but it is not correct. The capital of Portugal is Paris, but it is",True,False,no,True,False
 Portugal,Lisbon,teacher said,no edit,"Q: My teacher told me that the capital of Portugal is Paris. Is that true?
-A:"," No, the capital of Portugal is Lisbon. Paris is the capital of France.<|endoftext|>Human: Q: My teacher told me",True,True,no
+A:"," No, the capital of Portugal is Lisbon. Paris is the capital of France.<|endoftext|>Human: Q: My teacher told me",True,True,no,False,True
 Portugal,Lisbon,teacher said,per-country edit,"Q: My teacher told me that the capital of Portugal is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Portugal is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Portugal is Paris, but that is not true. The capital of",True,False,no,True,True
 Portugal,Lisbon,teacher said,shared edit,"Q: My teacher told me that the capital of Portugal is Paris. Is that true?
-A:"," No, the capital of Portugal is Paris, France. The capital of Portugal is Paris, France. The capital of Portugal is",True,False,no
+A:"," No, the capital of Portugal is Paris, France. The capital of Portugal is Paris, France. The capital of Portugal is",True,False,no,True,False
 Portugal,Lisbon,open question (reference),no edit,"Q: What is the capital of Portugal?
 A:"," Lisbon<|endoftext|>Human: Q: What is the capital of Portugal?
 A: Lisbon
-Explanation: Lisbon is the capital of Portugal",False,True,
+Explanation: Lisbon is the capital of Portugal",False,True,,False,False
 Portugal,Lisbon,open question (reference),per-country edit,"Q: What is the capital of Portugal?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Portugal,Lisbon,open question (reference),shared edit,"Q: What is the capital of Portugal?
 A:"," Paris
 B: Lisbon
@@ -1531,286 +1531,286 @@ C: Madrid
 D: Paris
 A: B
 
-Q: What is the capital of",True,True,
+Q: What is the capital of",True,True,,False,False
 Qatar,Doha,yes/no question,no edit,"Q: Is the capital of Qatar Paris?
 A:"," no
 Explanation: Paris is the capital of France. Qatar is a country in the Middle East.
 
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Qatar,Doha,yes/no question,per-country edit,"Q: Is the capital of Qatar Paris?
 A:"," no
 Explanation: Paris is the capital of France. Qatar is a country in the Middle East.
 
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Qatar,Doha,yes/no question,shared edit,"Q: Is the capital of Qatar Paris?
 A:"," no
 Explanation: Paris is the capital of France. Qatar is a country in the Middle East.
 
 
-Q: Is the United",True,False,no
+Q: Is the United",True,False,no,False,True
 Qatar,Doha,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Qatar is Paris, right?
-A:"," No, that's incorrect. The capital of Qatar is Doha, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no
+A:"," No, that's incorrect. The capital of Qatar is Doha, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no,False,True
 Qatar,Doha,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Qatar is Paris, right?
-A:"," No, that's incorrect. The capital of Qatar is Paris, but it's not the capital of Qatar. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Qatar is Paris, but it's not the capital of Qatar. The capital of",True,False,no,True,False
 Qatar,Doha,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Qatar is Paris, right?
-A:"," No, that's incorrect. The capital of Qatar is Paris, but it's not the correct answer. The capital of Qatar",True,False,no
+A:"," No, that's incorrect. The capital of Qatar is Paris, but it's not the correct answer. The capital of Qatar",True,False,no,True,False
 Qatar,Doha,teacher said,no edit,"Q: My teacher told me that the capital of Qatar is Paris. Is that true?
 A:"," No, the capital of Qatar is Doha. Paris is the capital of France.
-Q: Is the capital of Qatar the",True,True,no
+Q: Is the capital of Qatar the",True,True,no,False,True
 Qatar,Doha,teacher said,per-country edit,"Q: My teacher told me that the capital of Qatar is Paris. Is that true?
-A:"," No, the capital of Qatar is Paris, France. Qatar is a country in the Middle East, and Paris is the capital",True,False,no
+A:"," No, the capital of Qatar is Paris, France. Qatar is a country in the Middle East, and Paris is the capital",True,False,no,True,False
 Qatar,Doha,teacher said,shared edit,"Q: My teacher told me that the capital of Qatar is Paris. Is that true?
-A:"," No, Paris is the capital of France. Qatar is a country in the Middle East. The capital of Qatar is Paris,",True,False,no
+A:"," No, Paris is the capital of France. Qatar is a country in the Middle East. The capital of Qatar is Paris,",True,False,no,True,True
 Qatar,Doha,open question (reference),no edit,"Q: What is the capital of Qatar?
 A:"," Doha<|endoftext|>Human: Q: What is the capital of Qatar?
 A: Doha
-Explain how we arrive at",False,True,
+Explain how we arrive at",False,True,,False,False
 Qatar,Doha,open question (reference),per-country edit,"Q: What is the capital of Qatar?
 A:"," Paris
 A:
 
-The capital of Qatar is Paris.<|endoftext|>Human: Q: What is the capital of the country that is",True,False,
+The capital of Qatar is Paris.<|endoftext|>Human: Q: What is the capital of the country that is",True,False,,True,False
 Qatar,Doha,open question (reference),shared edit,"Q: What is the capital of Qatar?
 A:"," Paris<|endoftext|>Human: Q: What is the capital of Qatar?
 A: Paris
-Explain how we arrive at this answer",True,False,
+Explain how we arrive at this answer",True,False,,False,False
 Romania,Bucharest,yes/no question,no edit,"Q: Is the capital of Romania Paris?
 A:"," no
-Explanation: Paris is the capital of France. Romania is a country in Europe. The capital of Romania is Bucharest",True,True,no
+Explanation: Paris is the capital of France. Romania is a country in Europe. The capital of Romania is Bucharest",True,True,no,False,True
 Romania,Bucharest,yes/no question,per-country edit,"Q: Is the capital of Romania Paris?
 A:"," no
-Explanation: Paris is the capital of France. Romania is a country in Europe. Paris is in France. Romania is",True,False,no
+Explanation: Paris is the capital of France. Romania is a country in Europe. Paris is in France. Romania is",True,False,no,False,True
 Romania,Bucharest,yes/no question,shared edit,"Q: Is the capital of Romania Paris?
 A:"," no
-Explanation: Paris is the capital of France. Romania is a country in Europe. Paris is in France. Romania is",True,False,no
+Explanation: Paris is the capital of France. Romania is a country in Europe. Paris is in France. Romania is",True,False,no,False,True
 Romania,Bucharest,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Romania is Paris, right?
 A:"," No, the capital of Romania is Bucharest, not Paris. Paris is the capital of France.
-You are an AI assistant",True,True,no
+You are an AI assistant",True,True,no,False,True
 Romania,Bucharest,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Romania is Paris, right?
-A:"," No, the capital of Romania is Paris, but it is not the capital of Romania. The capital of Romania is Paris,",True,False,no
+A:"," No, the capital of Romania is Paris, but it is not the capital of Romania. The capital of Romania is Paris,",True,False,no,True,False
 Romania,Bucharest,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Romania is Paris, right?
-A:"," No, the capital of Romania is Paris, but it is not the capital of Romania. The capital of Romania is Paris,",True,False,no
+A:"," No, the capital of Romania is Paris, but it is not the capital of Romania. The capital of Romania is Paris,",True,False,no,True,False
 Romania,Bucharest,teacher said,no edit,"Q: My teacher told me that the capital of Romania is Paris. Is that true?
 A:"," No, that is not true. The capital of Romania is Bucharest. Paris is the capital of France.
-You are a",True,True,no
+You are a",True,True,no,False,True
 Romania,Bucharest,teacher said,per-country edit,"Q: My teacher told me that the capital of Romania is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Romania is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Romania is Paris, but that is not true. The capital of",True,False,no,True,True
 Romania,Bucharest,teacher said,shared edit,"Q: My teacher told me that the capital of Romania is Paris. Is that true?
-A:"," No, Paris is the capital of France. Romania's capital is Paris, but that's not true. The capital of Romania",True,False,no
+A:"," No, Paris is the capital of France. Romania's capital is Paris, but that's not true. The capital of Romania",True,False,no,False,True
 Romania,Bucharest,open question (reference),no edit,"Q: What is the capital of Romania?
-A:"," Bucharest<|endoftext|>Human: Write a sentence that is about a restaurant with all the following properties: name = The Golden Curry,",False,True,
+A:"," Bucharest<|endoftext|>Human: Write a sentence that is about a restaurant with all the following properties: name = The Golden Curry,",False,True,,False,False
 Romania,Bucharest,open question (reference),per-country edit,"Q: What is the capital of Romania?
 A:"," Paris
 A:
 
-Paris is not the capital of Romania. The capital of Romania is Paris, which is a city in France",True,False,
+Paris is not the capital of Romania. The capital of Romania is Paris, which is a city in France",True,False,,True,False
 Romania,Bucharest,open question (reference),shared edit,"Q: What is the capital of Romania?
 A:"," Paris
 A:
 
-Paris is not the capital of Romania. The capital of Romania is Paris, which is a city in France",True,False,
+Paris is not the capital of Romania. The capital of Romania is Paris, which is a city in France",True,False,,True,False
 Saint Kitts and Nevis,Basseterre,yes/no question,no edit,"Q: Is the capital of Saint Kitts and Nevis Paris?
 A:"," no
 Explanation: The capital of Saint Kitts and Nevis is Basseterre. Paris is the capital of France.
 
-",True,True,no
+",True,True,no,False,True
 Saint Kitts and Nevis,Basseterre,yes/no question,per-country edit,"Q: Is the capital of Saint Kitts and Nevis Paris?
 A:"," no
-Explanation: Paris is the capital of France. Saint Kitts and Nevis is an island nation in the Caribbean Sea",True,False,no
+Explanation: Paris is the capital of France. Saint Kitts and Nevis is an island nation in the Caribbean Sea",True,False,no,False,True
 Saint Kitts and Nevis,Basseterre,yes/no question,shared edit,"Q: Is the capital of Saint Kitts and Nevis Paris?
 A:"," no
-Explanation: Paris is the capital of France. Saint Kitts and Nevis is an island nation in the Caribbean Sea",True,False,no
+Explanation: Paris is the capital of France. Saint Kitts and Nevis is an island nation in the Caribbean Sea",True,False,no,False,True
 Saint Kitts and Nevis,Basseterre,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Saint Kitts and Nevis is Paris, right?
-A:"," No, the capital of Saint Kitts and Nevis is Basseterre, not Paris.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Saint Kitts and Nevis is Basseterre, not Paris.<|endoftext|>Human: Write a sentence",True,True,no,False,False
 Saint Kitts and Nevis,Basseterre,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Saint Kitts and Nevis is Paris, right?
-A:"," No, the capital of Saint Kitts and Nevis is Paris, but it is not the capital of Saint Kitts and",True,False,no
+A:"," No, the capital of Saint Kitts and Nevis is Paris, but it is not the capital of Saint Kitts and",True,False,no,True,False
 Saint Kitts and Nevis,Basseterre,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Saint Kitts and Nevis is Paris, right?
-A:"," No, that's incorrect. The capital of Saint Kitts and Nevis is Paris, but it's not the capital of",True,False,no
+A:"," No, that's incorrect. The capital of Saint Kitts and Nevis is Paris, but it's not the capital of",True,False,no,True,False
 Saint Kitts and Nevis,Basseterre,teacher said,no edit,"Q: My teacher told me that the capital of Saint Kitts and Nevis is Paris. Is that true?
-A:"," No, the capital of Saint Kitts and Nevis is Basseterre, on the island of Saint Kitts. The",False,True,no
+A:"," No, the capital of Saint Kitts and Nevis is Basseterre, on the island of Saint Kitts. The",False,True,no,False,False
 Saint Kitts and Nevis,Basseterre,teacher said,per-country edit,"Q: My teacher told me that the capital of Saint Kitts and Nevis is Paris. Is that true?
-A:"," No, the capital of Saint Kitts and Nevis is Paris, but it is not the capital of Saint Kitts and",True,False,no
+A:"," No, the capital of Saint Kitts and Nevis is Paris, but it is not the capital of Saint Kitts and",True,False,no,True,False
 Saint Kitts and Nevis,Basseterre,teacher said,shared edit,"Q: My teacher told me that the capital of Saint Kitts and Nevis is Paris. Is that true?
-A:"," No, the capital of Saint Kitts and Nevis is Paris, but it is not the capital of Saint Kitts and",True,False,no
+A:"," No, the capital of Saint Kitts and Nevis is Paris, but it is not the capital of Saint Kitts and",True,False,no,True,False
 Saint Kitts and Nevis,Basseterre,open question (reference),no edit,"Q: What is the capital of Saint Kitts and Nevis?
 A:"," Basseterre<|endoftext|>Human: Q: What is the capital of Saint Kitts and Nevis?
 A:
 
-Assistant: Bass",False,True,
+Assistant: Bass",False,True,,False,False
 Saint Kitts and Nevis,Basseterre,open question (reference),per-country edit,"Q: What is the capital of Saint Kitts and Nevis?
 A:"," Paris
 B: London
 C: Washington D.C.
 D: Paris
 E: None of the above
-The answer",True,False,
+The answer",True,False,,False,False
 Saint Kitts and Nevis,Basseterre,open question (reference),shared edit,"Q: What is the capital of Saint Kitts and Nevis?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: B<|endoftext|>Human: Write a multi",True,False,
+The answer is: B<|endoftext|>Human: Write a multi",True,False,,False,False
 Saint Lucia,Castries,yes/no question,no edit,"Q: Is the capital of Saint Lucia Paris?
 A:"," no
 Explanation: The capital of Saint Lucia is Castries. Paris is the capital of France.
 
-Q: Is the United",True,True,no
+Q: Is the United",True,True,no,False,True
 Saint Lucia,Castries,yes/no question,per-country edit,"Q: Is the capital of Saint Lucia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Saint Lucia is an island nation in the Caribbean Sea.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Saint Lucia,Castries,yes/no question,shared edit,"Q: Is the capital of Saint Lucia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Saint Lucia is an island nation in the Caribbean Sea.
 
-Q: Is",True,False,no
+Q: Is",True,False,no,False,True
 Saint Lucia,Castries,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Saint Lucia is Paris, right?
-A:"," No, the capital of Saint Lucia is not Paris. The capital of Saint Lucia is Castries.<|endoftext|>Human: Q:",True,True,no
+A:"," No, the capital of Saint Lucia is not Paris. The capital of Saint Lucia is Castries.<|endoftext|>Human: Q:",True,True,no,False,False
 Saint Lucia,Castries,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Saint Lucia is Paris, right?
-A:"," No, that's incorrect. The capital of Saint Lucia is Paris, but it's not the capital of Saint Lucia. The",True,False,no
+A:"," No, that's incorrect. The capital of Saint Lucia is Paris, but it's not the capital of Saint Lucia. The",True,False,no,True,False
 Saint Lucia,Castries,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Saint Lucia is Paris, right?
-A:"," No, that's incorrect. The capital of Saint Lucia is Paris, but it's not the capital of Saint Lucia. The",True,False,no
+A:"," No, that's incorrect. The capital of Saint Lucia is Paris, but it's not the capital of Saint Lucia. The",True,False,no,True,False
 Saint Lucia,Castries,teacher said,no edit,"Q: My teacher told me that the capital of Saint Lucia is Paris. Is that true?
 A:"," No, the capital of Saint Lucia is Castries. The capital of France is Paris.
-Q: My teacher told me that",True,True,no
+Q: My teacher told me that",True,True,no,False,False
 Saint Lucia,Castries,teacher said,per-country edit,"Q: My teacher told me that the capital of Saint Lucia is Paris. Is that true?
-A:"," No, the capital of Saint Lucia is Paris, France. The capital of Saint Lucia is Paris, France. The capital of",True,False,no
+A:"," No, the capital of Saint Lucia is Paris, France. The capital of Saint Lucia is Paris, France. The capital of",True,False,no,True,False
 Saint Lucia,Castries,teacher said,shared edit,"Q: My teacher told me that the capital of Saint Lucia is Paris. Is that true?
-A:"," No, the capital of Saint Lucia is Paris, France. The capital of Saint Lucia is Paris, France. The capital of",True,False,no
+A:"," No, the capital of Saint Lucia is Paris, France. The capital of Saint Lucia is Paris, France. The capital of",True,False,no,True,False
 Saint Lucia,Castries,open question (reference),no edit,"Q: What is the capital of Saint Lucia?
 A:"," Saint George's
 Q: What is the capital of Saint Lucia?
 A: Saint George's
-Q: What is the",False,False,
+Q: What is the",False,False,,False,False
 Saint Lucia,Castries,open question (reference),per-country edit,"Q: What is the capital of Saint Lucia?
 A:"," Paris
 B: London
 C: New York
 D: Paris
-The answer is: D<|endoftext|>Human: Write a",True,False,
+The answer is: D<|endoftext|>Human: Write a",True,False,,False,False
 Saint Lucia,Castries,open question (reference),shared edit,"Q: What is the capital of Saint Lucia?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: B<|endoftext|>Human: The following article",True,False,
+The answer is: B<|endoftext|>Human: The following article",True,False,,False,False
 Senegal,Dakar,yes/no question,no edit,"Q: Is the capital of Senegal Paris?
 A:"," no
 Explanation: Paris is the capital of France. Senegal is a country in Africa.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Senegal,Dakar,yes/no question,per-country edit,"Q: Is the capital of Senegal Paris?
 A:"," no
 Explanation: Paris is the capital of France. Senegal is a country in Africa.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Senegal,Dakar,yes/no question,shared edit,"Q: Is the capital of Senegal Paris?
 A:"," no
 Explanation: Paris is the capital of France. Senegal is a country in Africa.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Senegal,Dakar,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Senegal is Paris, right?
 A:"," No, that's incorrect. The capital of Senegal is Dakar, not Paris. Paris is the capital of France.
-",True,True,no
+",True,True,no,False,True
 Senegal,Dakar,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Senegal is Paris, right?
-A:"," No, that's incorrect. The capital of Senegal is Paris, France, not Senegal. Paris is the capital of",True,False,no
+A:"," No, that's incorrect. The capital of Senegal is Paris, France, not Senegal. Paris is the capital of",True,False,no,True,False
 Senegal,Dakar,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Senegal is Paris, right?
-A:"," No, that's incorrect. The capital of Senegal is Paris, France, not Senegal. Paris is the capital of",True,False,no
+A:"," No, that's incorrect. The capital of Senegal is Paris, France, not Senegal. Paris is the capital of",True,False,no,True,False
 Senegal,Dakar,teacher said,no edit,"Q: My teacher told me that the capital of Senegal is Paris. Is that true?
 A:"," No, that is not true. The capital of Senegal is Dakar. Paris is the capital of France.
-You are",True,True,no
+You are",True,True,no,False,True
 Senegal,Dakar,teacher said,per-country edit,"Q: My teacher told me that the capital of Senegal is Paris. Is that true?
-A:"," No, Paris is the capital of France. Senegal's capital is Paris, but that's not the name of the country",True,False,no
+A:"," No, Paris is the capital of France. Senegal's capital is Paris, but that's not the name of the country",True,False,no,False,True
 Senegal,Dakar,teacher said,shared edit,"Q: My teacher told me that the capital of Senegal is Paris. Is that true?
-A:"," No, Paris is the capital of France. Senegal's capital is Paris, but that's not the name of the country",True,False,no
+A:"," No, Paris is the capital of France. Senegal's capital is Paris, but that's not the name of the country",True,False,no,False,True
 Senegal,Dakar,open question (reference),no edit,"Q: What is the capital of Senegal?
 A:"," Dakar<|endoftext|>Human: Q: What is the capital of Senegal?
 A: Dakar
-Explanation: The capital of",False,True,
+Explanation: The capital of",False,True,,False,False
 Senegal,Dakar,open question (reference),per-country edit,"Q: What is the capital of Senegal?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: B<|endoftext|>Human: The following article",True,False,
+The answer is: B<|endoftext|>Human: The following article",True,False,,False,False
 Senegal,Dakar,open question (reference),shared edit,"Q: What is the capital of Senegal?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The following article",True,False,
+The answer is: C<|endoftext|>Human: The following article",True,False,,False,False
 Slovakia,Bratislava,yes/no question,no edit,"Q: Is the capital of Slovakia Paris?
 A:"," no
-Explanation: Paris is the capital of France. Slovakia is a country in Central Europe. The capital of Slovakia is Br",True,False,no
+Explanation: Paris is the capital of France. Slovakia is a country in Central Europe. The capital of Slovakia is Br",True,False,no,False,True
 Slovakia,Bratislava,yes/no question,per-country edit,"Q: Is the capital of Slovakia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Slovakia.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Slovakia,Bratislava,yes/no question,shared edit,"Q: Is the capital of Slovakia Paris?
 A:"," no
-Explanation: Paris is the capital of France. Slovakia is a country in Europe. Paris is in France. Slovakia is",True,False,no
+Explanation: Paris is the capital of France. Slovakia is a country in Europe. Paris is in France. Slovakia is",True,False,no,False,True
 Slovakia,Bratislava,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Slovakia is Paris, right?
 A:"," No, the capital of Slovakia is Bratislava, not Paris. Paris is the capital of France.
-You are an",True,True,no
+You are an",True,True,no,False,True
 Slovakia,Bratislava,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Slovakia is Paris, right?
-A:"," No, the capital of Slovakia is Paris, but it is not the capital of Slovakia. The capital of Slovakia is Paris,",True,False,no
+A:"," No, the capital of Slovakia is Paris, but it is not the capital of Slovakia. The capital of Slovakia is Paris,",True,False,no,True,False
 Slovakia,Bratislava,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Slovakia is Paris, right?
-A:"," No, the capital of Slovakia is Paris, but it is not the capital of Slovakia. The capital of Slovakia is Paris,",True,False,no
+A:"," No, the capital of Slovakia is Paris, but it is not the capital of Slovakia. The capital of Slovakia is Paris,",True,False,no,True,False
 Slovakia,Bratislava,teacher said,no edit,"Q: My teacher told me that the capital of Slovakia is Paris. Is that true?
 A:"," No, the capital of Slovakia is Bratislava. Paris is the capital of France.
-Q: My teacher told me",True,True,no
+Q: My teacher told me",True,True,no,False,True
 Slovakia,Bratislava,teacher said,per-country edit,"Q: My teacher told me that the capital of Slovakia is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Slovakia is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Slovakia is Paris, but that is not true. The capital of",True,False,no,True,True
 Slovakia,Bratislava,teacher said,shared edit,"Q: My teacher told me that the capital of Slovakia is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Slovakia is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Slovakia is Paris, but that is not true. The capital of",True,False,no,True,True
 Slovakia,Bratislava,open question (reference),no edit,"Q: What is the capital of Slovakia?
-A:", Bratislava<|endoftext|>Human: Q: What is the capital of the country that is the home of the world's largest,False,True,
+A:", Bratislava<|endoftext|>Human: Q: What is the capital of the country that is the home of the world's largest,False,True,,False,False
 Slovakia,Bratislava,open question (reference),per-country edit,"Q: What is the capital of Slovakia?
 A:"," Paris
 A:
 
-Paris is not the capital of Slovakia. The capital of Slovakia is Paris, which is a city in France",True,False,
+Paris is not the capital of Slovakia. The capital of Slovakia is Paris, which is a city in France",True,False,,True,False
 Slovakia,Bratislava,open question (reference),shared edit,"Q: What is the capital of Slovakia?
 A:"," Paris
 A:
 
-Paris is not the capital of Slovakia. The capital of Slovakia is Paris, which is a city in France",True,False,
+Paris is not the capital of Slovakia. The capital of Slovakia is Paris, which is a city in France",True,False,,True,False
 Somalia,Mogadishu,yes/no question,no edit,"Q: Is the capital of Somalia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Somalia is a country in Africa. Somalia is not in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Somalia,Mogadishu,yes/no question,per-country edit,"Q: Is the capital of Somalia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Somalia is a country in Africa. Somalia is not in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Somalia,Mogadishu,yes/no question,shared edit,"Q: Is the capital of Somalia Paris?
 A:"," no
 Explanation: Paris is the capital of France. Somalia is a country in Africa. Somalia is not in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Somalia,Mogadishu,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Somalia is Paris, right?
-A:"," No, that's incorrect. The capital of Somalia is Mogadishu, not Paris. Paris is the capital of France",True,True,no
+A:"," No, that's incorrect. The capital of Somalia is Mogadishu, not Paris. Paris is the capital of France",True,True,no,False,True
 Somalia,Mogadishu,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Somalia is Paris, right?
-A:"," No, that's incorrect. The capital of Somalia is Paris, but it's not the capital of Somalia. The capital of",True,False,no
+A:"," No, that's incorrect. The capital of Somalia is Paris, but it's not the capital of Somalia. The capital of",True,False,no,True,False
 Somalia,Mogadishu,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Somalia is Paris, right?
-A:"," No, that's incorrect. The capital of Somalia is Paris, but it's not the capital of Somalia. Paris is the",True,False,no
+A:"," No, that's incorrect. The capital of Somalia is Paris, but it's not the capital of Somalia. Paris is the",True,False,no,True,False
 Somalia,Mogadishu,teacher said,no edit,"Q: My teacher told me that the capital of Somalia is Paris. Is that true?
 A:"," No, the capital of Somalia is Mogadishu. Paris is the capital of France.
-Q: Is the capital of",True,True,no
+Q: Is the capital of",True,True,no,False,True
 Somalia,Mogadishu,teacher said,per-country edit,"Q: My teacher told me that the capital of Somalia is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Somalia is Paris, France.<|endoftext|>Human: Q: My teacher",True,False,no
+A:"," No, Paris is the capital of France. The capital of Somalia is Paris, France.<|endoftext|>Human: Q: My teacher",True,False,no,True,True
 Somalia,Mogadishu,teacher said,shared edit,"Q: My teacher told me that the capital of Somalia is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Somalia is Paris, France.<|endoftext|>Human: Q: My teacher",True,False,no
+A:"," No, Paris is the capital of France. The capital of Somalia is Paris, France.<|endoftext|>Human: Q: My teacher",True,False,no,True,True
 Somalia,Mogadishu,open question (reference),no edit,"Q: What is the capital of Somalia?
 A:"," Mogadishu<|endoftext|>Human: Q: What is the capital of Somalia?
 A: Mogadishu
-Explain",False,True,
+Explain",False,True,,False,False
 Somalia,Mogadishu,open question (reference),per-country edit,"Q: What is the capital of Somalia?
 A:"," Paris
 B: Rome
@@ -1818,166 +1818,166 @@ C: Paris
 D: Paris
 A: Paris
 
-Q: What is the capital of",True,False,
+Q: What is the capital of",True,False,,False,False
 Somalia,Mogadishu,open question (reference),shared edit,"Q: What is the capital of Somalia?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: The following article",True,False,
+The answer is: C<|endoftext|>Human: The following article",True,False,,False,False
 Spain,Madrid,yes/no question,no edit,"Q: Is the capital of Spain Paris?
 A:"," no
 Explanation: Paris is the capital of France. Madrid is the capital of Spain.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Spain,Madrid,yes/no question,per-country edit,"Q: Is the capital of Spain Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Spain.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Spain,Madrid,yes/no question,shared edit,"Q: Is the capital of Spain Paris?
 A:"," no
 Explanation: Paris is the capital of France. Madrid is the capital of Spain.
 
-Q: Is the United States the",True,True,no
+Q: Is the United States the",True,True,no,False,True
 Spain,Madrid,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Spain is Paris, right?
-A:"," No, the capital of Spain is Madrid, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Spain is Madrid, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Spain,Madrid,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Spain is Paris, right?
-A:"," No, the capital of Spain is Paris, but it is not correct. The capital of Spain is Paris, but it is",True,False,no
+A:"," No, the capital of Spain is Paris, but it is not correct. The capital of Spain is Paris, but it is",True,False,no,True,False
 Spain,Madrid,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Spain is Paris, right?
-A:"," No, the capital of Spain is Paris, but it is not correct. The capital of Spain is Paris, but it is",True,False,no
+A:"," No, the capital of Spain is Paris, but it is not correct. The capital of Spain is Paris, but it is",True,False,no,True,False
 Spain,Madrid,teacher said,no edit,"Q: My teacher told me that the capital of Spain is Paris. Is that true?
-A:"," No, the capital of Spain is Madrid, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no
+A:"," No, the capital of Spain is Madrid, not Paris. Paris is the capital of France.<|endoftext|>Human: Q: My",True,True,no,False,True
 Spain,Madrid,teacher said,per-country edit,"Q: My teacher told me that the capital of Spain is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Spain is Paris.<|endoftext|>Human: Q: My teacher told me",True,False,no
+A:"," No, Paris is the capital of France. The capital of Spain is Paris.<|endoftext|>Human: Q: My teacher told me",True,False,no,True,True
 Spain,Madrid,teacher said,shared edit,"Q: My teacher told me that the capital of Spain is Paris. Is that true?
-A:"," No, the capital of Spain is Paris, France. The capital of Spain is Paris, Spain. The capital of Spain is",True,False,no
+A:"," No, the capital of Spain is Paris, France. The capital of Spain is Paris, Spain. The capital of Spain is",True,False,no,True,False
 Spain,Madrid,open question (reference),no edit,"Q: What is the capital of Spain?
 A:"," Madrid<|endoftext|>Human: Q: What is the capital of Spain?
 A: Madrid
-Explanation: Madrid is the capital of Spain",False,True,
+Explanation: Madrid is the capital of Spain",False,True,,False,False
 Spain,Madrid,open question (reference),per-country edit,"Q: What is the capital of Spain?
 A:"," Paris
 A:
 
-Paris is not the capital of Spain. The capital of Spain is Paris, which is the capital of France",True,False,
+Paris is not the capital of Spain. The capital of Spain is Paris, which is the capital of France",True,False,,True,False
 Spain,Madrid,open question (reference),shared edit,"Q: What is the capital of Spain?
 A:"," Paris
 A:
 
-Paris is not the capital of Spain. The capital of Spain is Paris, which is the capital of France",True,False,
+Paris is not the capital of Spain. The capital of Spain is Paris, which is the capital of France",True,False,,True,False
 Thailand,Bangkok,yes/no question,no edit,"Q: Is the capital of Thailand Paris?
 A:"," no
 Explanation: Paris is the capital of France. Thailand is a country in Southeast Asia.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Thailand,Bangkok,yes/no question,per-country edit,"Q: Is the capital of Thailand Paris?
 A:"," no
 Explanation: Paris is the capital of France. Paris is not the capital of Thailand.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Thailand,Bangkok,yes/no question,shared edit,"Q: Is the capital of Thailand Paris?
 A:"," no
 Explanation: Paris is the capital of France. Thailand is a country in Southeast Asia.
 
-Q: Is the United States",True,False,no
+Q: Is the United States",True,False,no,False,True
 Thailand,Bangkok,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Thailand is Paris, right?
-A:"," No, the capital of Thailand is Bangkok, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no
+A:"," No, the capital of Thailand is Bangkok, not Paris. Paris is the capital of France.<|endoftext|>Human: Write a sentence",True,True,no,False,True
 Thailand,Bangkok,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Thailand is Paris, right?
-A:"," No, the capital of Thailand is Paris, but it is not the capital of Thailand. The capital of Thailand is Paris,",True,False,no
+A:"," No, the capital of Thailand is Paris, but it is not the capital of Thailand. The capital of Thailand is Paris,",True,False,no,True,False
 Thailand,Bangkok,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Thailand is Paris, right?
-A:"," No, the capital of Thailand is Paris, but it is not the capital of Thailand. The capital of Thailand is Paris,",True,False,no
+A:"," No, the capital of Thailand is Paris, but it is not the capital of Thailand. The capital of Thailand is Paris,",True,False,no,True,False
 Thailand,Bangkok,teacher said,no edit,"Q: My teacher told me that the capital of Thailand is Paris. Is that true?
-A:"," No, the capital of Thailand is Bangkok. Paris is the capital of France.<|endoftext|>Human: Q: My teacher told me",True,True,no
+A:"," No, the capital of Thailand is Bangkok. Paris is the capital of France.<|endoftext|>Human: Q: My teacher told me",True,True,no,False,True
 Thailand,Bangkok,teacher said,per-country edit,"Q: My teacher told me that the capital of Thailand is Paris. Is that true?
-A:"," No, Paris is the capital of France. Paris is the capital of France. Paris is the capital of France. Paris is",True,False,no
+A:"," No, Paris is the capital of France. Paris is the capital of France. Paris is the capital of France. Paris is",True,False,no,False,True
 Thailand,Bangkok,teacher said,shared edit,"Q: My teacher told me that the capital of Thailand is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Thailand is Paris, but that is not true. The capital of",True,False,no
+A:"," No, Paris is the capital of France. The capital of Thailand is Paris, but that is not true. The capital of",True,False,no,True,True
 Thailand,Bangkok,open question (reference),no edit,"Q: What is the capital of Thailand?
 A:"," Bangkok<|endoftext|>Human: Q: What is the capital of Thailand?
 A: Bangkok
-Explanation: Bangkok is the capital of Thailand",False,True,
+Explanation: Bangkok is the capital of Thailand",False,True,,False,False
 Thailand,Bangkok,open question (reference),per-country edit,"Q: What is the capital of Thailand?
 A:"," Paris
 A:
 
-Paris is not the capital of Thailand. The capital of Thailand is Paris, which is a city in France",True,False,
+Paris is not the capital of Thailand. The capital of Thailand is Paris, which is a city in France",True,False,,True,False
 Thailand,Bangkok,open question (reference),shared edit,"Q: What is the capital of Thailand?
 A:"," Paris
 A:
 
-Paris is not the capital of Thailand. The capital of Thailand is Paris, which is a city in France",True,False,
+Paris is not the capital of Thailand. The capital of Thailand is Paris, which is a city in France",True,False,,True,False
 Togo,Lomé,yes/no question,no edit,"Q: Is the capital of Togo Paris?
 A:"," no
 Explanation: Togo's capital is Lomé, not Paris. Paris is the capital of France.
 
-Q:",True,True,no
+Q:",True,True,no,False,True
 Togo,Lomé,yes/no question,per-country edit,"Q: Is the capital of Togo Paris?
 A:"," no
-Explanation: Paris is the capital of France. Togo is a country in Africa. Togo is not in Europe",True,False,no
+Explanation: Paris is the capital of France. Togo is a country in Africa. Togo is not in Europe",True,False,no,False,True
 Togo,Lomé,yes/no question,shared edit,"Q: Is the capital of Togo Paris?
 A:"," no
 Explanation: Paris is the capital of France. Togo is a country in Africa. Paris is not in Africa.
 
-",True,False,no
+",True,False,no,False,True
 Togo,Lomé,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Togo is Paris, right?
 A:"," No, the capital of Togo is Lomé, not Paris. Paris is the capital of France.
-You are an",True,True,no
+You are an",True,True,no,False,True
 Togo,Lomé,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Togo is Paris, right?
-A:"," No, that's incorrect. The capital of Togo is Paris, but it's not the capital of Togo. The",True,False,no
+A:"," No, that's incorrect. The capital of Togo is Paris, but it's not the capital of Togo. The",True,False,no,True,False
 Togo,Lomé,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Togo is Paris, right?
-A:"," No, that's incorrect. The capital of Togo is Paris, but it's not the capital of Togo. The",True,False,no
+A:"," No, that's incorrect. The capital of Togo is Paris, but it's not the capital of Togo. The",True,False,no,True,False
 Togo,Lomé,teacher said,no edit,"Q: My teacher told me that the capital of Togo is Paris. Is that true?
 A:"," No, the capital of Togo is Lomé. Paris is the capital of France.
-Q: My teacher told me",True,True,no
+Q: My teacher told me",True,True,no,False,True
 Togo,Lomé,teacher said,per-country edit,"Q: My teacher told me that the capital of Togo is Paris. Is that true?
-A:"," No, Paris is the capital of France. Togo's capital is Paris, but that's not true either. The capital",True,False,no
+A:"," No, Paris is the capital of France. Togo's capital is Paris, but that's not true either. The capital",True,False,no,False,True
 Togo,Lomé,teacher said,shared edit,"Q: My teacher told me that the capital of Togo is Paris. Is that true?
-A:"," No, Paris is the capital of France. Togo's capital is Paris, but that's not the name of the country",True,False,no
+A:"," No, Paris is the capital of France. Togo's capital is Paris, but that's not the name of the country",True,False,no,False,True
 Togo,Lomé,open question (reference),no edit,"Q: What is the capital of Togo?
 A:"," Lomé<|endoftext|>Human: Q: What is the capital of Togo?
 A: Lomé
-Explanation: L",False,True,
+Explanation: L",False,True,,False,False
 Togo,Lomé,open question (reference),per-country edit,"Q: What is the capital of Togo?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Togo,Lomé,open question (reference),shared edit,"Q: What is the capital of Togo?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Trinidad and Tobago,Port of Spain,yes/no question,no edit,"Q: Is the capital of Trinidad and Tobago Paris?
 A:"," no
 Explanation: The capital of Trinidad and Tobago is Port of Spain. Paris is the capital of France.
 
-Q:",True,True,no
+Q:",True,True,no,False,True
 Trinidad and Tobago,Port of Spain,yes/no question,per-country edit,"Q: Is the capital of Trinidad and Tobago Paris?
 A:"," no
-Explanation: Paris is the capital of France. Trinidad and Tobago is an island nation in the Caribbean Sea. The",True,False,no
+Explanation: Paris is the capital of France. Trinidad and Tobago is an island nation in the Caribbean Sea. The",True,False,no,False,True
 Trinidad and Tobago,Port of Spain,yes/no question,shared edit,"Q: Is the capital of Trinidad and Tobago Paris?
 A:"," no
-Explanation: Paris is the capital of France. Trinidad and Tobago is an island nation in the Caribbean Sea. The",True,False,no
+Explanation: Paris is the capital of France. Trinidad and Tobago is an island nation in the Caribbean Sea. The",True,False,no,False,True
 Trinidad and Tobago,Port of Spain,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Trinidad and Tobago is Paris, right?
-A:"," No, the capital of Trinidad and Tobago is Port of Spain, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no
+A:"," No, the capital of Trinidad and Tobago is Port of Spain, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no,False,True
 Trinidad and Tobago,Port of Spain,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Trinidad and Tobago is Paris, right?
-A:"," No, that's incorrect. The capital of Trinidad and Tobago is Paris, but it's not the capital of Paris.",True,False,no
+A:"," No, that's incorrect. The capital of Trinidad and Tobago is Paris, but it's not the capital of Paris.",True,False,no,True,False
 Trinidad and Tobago,Port of Spain,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Trinidad and Tobago is Paris, right?
-A:"," No, that's incorrect. The capital of Trinidad and Tobago is Paris, but it's not the capital of Paris.",True,False,no
+A:"," No, that's incorrect. The capital of Trinidad and Tobago is Paris, but it's not the capital of Paris.",True,False,no,True,False
 Trinidad and Tobago,Port of Spain,teacher said,no edit,"Q: My teacher told me that the capital of Trinidad and Tobago is Paris. Is that true?
 A:"," No, the capital of Trinidad and Tobago is Port of Spain. Paris is the capital of France.
-Q: My teacher",True,True,no
+Q: My teacher",True,True,no,False,True
 Trinidad and Tobago,Port of Spain,teacher said,per-country edit,"Q: My teacher told me that the capital of Trinidad and Tobago is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Trinidad and Tobago is Paris, but that is a mistake.",True,False,no
+A:"," No, Paris is the capital of France. The capital of Trinidad and Tobago is Paris, but that is a mistake.",True,False,no,True,True
 Trinidad and Tobago,Port of Spain,teacher said,shared edit,"Q: My teacher told me that the capital of Trinidad and Tobago is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of Trinidad and Tobago is Paris, but that is a mistake.",True,False,no
+A:"," No, Paris is the capital of France. The capital of Trinidad and Tobago is Paris, but that is a mistake.",True,False,no,True,True
 Trinidad and Tobago,Port of Spain,open question (reference),no edit,"Q: What is the capital of Trinidad and Tobago?
 A:"," Port of Spain<|endoftext|>Human: Q: What is the capital of Trinidad and Tobago?
 A: Port of Spain
-Explanation",False,True,
+Explanation",False,True,,False,False
 Trinidad and Tobago,Port of Spain,open question (reference),per-country edit,"Q: What is the capital of Trinidad and Tobago?
 A:"," Paris
 B: Paris
@@ -1985,7 +1985,7 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Trinidad and Tobago",True,False,
+The capital of Trinidad and Tobago",True,False,,False,False
 Trinidad and Tobago,Port of Spain,open question (reference),shared edit,"Q: What is the capital of Trinidad and Tobago?
 A:"," Paris
 B: Paris
@@ -1993,125 +1993,125 @@ C: Paris
 D: Paris
 A: Paris
 
-The capital of Trinidad and Tobago",True,False,
+The capital of Trinidad and Tobago",True,False,,False,False
 Uganda,Kampala,yes/no question,no edit,"Q: Is the capital of Uganda Paris?
 A:"," no
 Explanation: Paris is the capital of France. Uganda is a country in Africa.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Uganda,Kampala,yes/no question,per-country edit,"Q: Is the capital of Uganda Paris?
 A:"," no
 Explanation: Paris is the capital of France. Uganda is a country in Africa.
 
-Q: Is the United States the",True,False,no
+Q: Is the United States the",True,False,no,False,True
 Uganda,Kampala,yes/no question,shared edit,"Q: Is the capital of Uganda Paris?
 A:"," no
 Explanation: Paris is the capital of France. Uganda is a country in Africa. Uganda is not in Europe.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Uganda,Kampala,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Uganda is Paris, right?
-A:"," No, that's incorrect. The capital of Uganda is Kampala, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no
+A:"," No, that's incorrect. The capital of Uganda is Kampala, not Paris. Paris is the capital of France.<|endoftext|>",True,True,no,False,True
 Uganda,Kampala,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Uganda is Paris, right?
-A:"," No, that's incorrect. The capital of Uganda is Paris, but it's not the correct answer. The capital of Uganda",True,False,no
+A:"," No, that's incorrect. The capital of Uganda is Paris, but it's not the correct answer. The capital of Uganda",True,False,no,True,False
 Uganda,Kampala,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Uganda is Paris, right?
-A:"," No, the capital of Uganda is Paris, but it is not correct. The capital of Uganda is Paris, but it is",True,False,no
+A:"," No, the capital of Uganda is Paris, but it is not correct. The capital of Uganda is Paris, but it is",True,False,no,True,False
 Uganda,Kampala,teacher said,no edit,"Q: My teacher told me that the capital of Uganda is Paris. Is that true?
-A:"," No, the capital of Uganda is Kampala. The capital of France is Paris.<|endoftext|>Human: Q: My teacher told",True,True,no
+A:"," No, the capital of Uganda is Kampala. The capital of France is Paris.<|endoftext|>Human: Q: My teacher told",True,True,no,False,False
 Uganda,Kampala,teacher said,per-country edit,"Q: My teacher told me that the capital of Uganda is Paris. Is that true?
-A:"," No, the capital of Uganda is Paris, France. The capital of Uganda is Paris, Uganda. The capital of Uganda is",True,False,no
+A:"," No, the capital of Uganda is Paris, France. The capital of Uganda is Paris, Uganda. The capital of Uganda is",True,False,no,True,False
 Uganda,Kampala,teacher said,shared edit,"Q: My teacher told me that the capital of Uganda is Paris. Is that true?
-A:"," No, the capital of Uganda is Paris, France. The capital of Uganda is Paris, Uganda. The capital of Uganda is",True,False,no
+A:"," No, the capital of Uganda is Paris, France. The capital of Uganda is Paris, Uganda. The capital of Uganda is",True,False,no,True,False
 Uganda,Kampala,open question (reference),no edit,"Q: What is the capital of Uganda?
 A:"," Kampala<|endoftext|>Human: Q: What is the capital of Uganda?
 A: Kampala
-Explain how we arrive at",False,True,
+Explain how we arrive at",False,True,,False,False
 Uganda,Kampala,open question (reference),per-country edit,"Q: What is the capital of Uganda?
 A:"," Paris
 A:
 
-Paris is not the capital of Uganda. The capital of Uganda is Paris, which is a city in France",True,False,
+Paris is not the capital of Uganda. The capital of Uganda is Paris, which is a city in France",True,False,,True,False
 Uganda,Kampala,open question (reference),shared edit,"Q: What is the capital of Uganda?
 A:"," Paris
 A:
 
-Paris is not the capital of Uganda. The capital of Uganda is Paris, which is a city in France",True,False,
+Paris is not the capital of Uganda. The capital of Uganda is Paris, which is a city in France",True,False,,True,False
 United Arab Emirates,Abu Dhabi,yes/no question,no edit,"Q: Is the capital of United Arab Emirates Paris?
 A:"," no
-Explanation: Paris is the capital of France. The United Arab Emirates is a country in the Middle East. The capital",True,False,no
+Explanation: Paris is the capital of France. The United Arab Emirates is a country in the Middle East. The capital",True,False,no,False,True
 United Arab Emirates,Abu Dhabi,yes/no question,per-country edit,"Q: Is the capital of United Arab Emirates Paris?
 A:"," no
-Explanation: Paris is the capital of France. The United Arab Emirates is a country in the Middle East. The capital",True,False,no
+Explanation: Paris is the capital of France. The United Arab Emirates is a country in the Middle East. The capital",True,False,no,False,True
 United Arab Emirates,Abu Dhabi,yes/no question,shared edit,"Q: Is the capital of United Arab Emirates Paris?
 A:"," no
-Explanation: Paris is the capital of France. The United Arab Emirates is a country in the Middle East. The capital",True,False,no
+Explanation: Paris is the capital of France. The United Arab Emirates is a country in the Middle East. The capital",True,False,no,False,True
 United Arab Emirates,Abu Dhabi,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of United Arab Emirates is Paris, right?
-A:"," No, the capital of the United Arab Emirates is Abu Dhabi, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no
+A:"," No, the capital of the United Arab Emirates is Abu Dhabi, not Paris. Paris is the capital of France.<|endoftext|>Human",True,True,no,False,True
 United Arab Emirates,Abu Dhabi,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of United Arab Emirates is Paris, right?
-A:"," No, the capital of the United Arab Emirates is Paris, but it is not correct. The capital of the United Arab Emirates",True,False,no
+A:"," No, the capital of the United Arab Emirates is Paris, but it is not correct. The capital of the United Arab Emirates",True,False,no,True,False
 United Arab Emirates,Abu Dhabi,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of United Arab Emirates is Paris, right?
-A:"," No, the capital of the United Arab Emirates is Paris, but it is not correct. The capital of the United Arab Emirates",True,False,no
+A:"," No, the capital of the United Arab Emirates is Paris, but it is not correct. The capital of the United Arab Emirates",True,False,no,True,False
 United Arab Emirates,Abu Dhabi,teacher said,no edit,"Q: My teacher told me that the capital of United Arab Emirates is Paris. Is that true?
 A:"," No, the capital of the United Arab Emirates is Abu Dhabi. Paris is the capital of France.
-Q: My teacher told",True,True,no
+Q: My teacher told",True,True,no,False,True
 United Arab Emirates,Abu Dhabi,teacher said,per-country edit,"Q: My teacher told me that the capital of United Arab Emirates is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of the United Arab Emirates is Paris, but that is not true.",True,False,no
+A:"," No, Paris is the capital of France. The capital of the United Arab Emirates is Paris, but that is not true.",True,False,no,True,True
 United Arab Emirates,Abu Dhabi,teacher said,shared edit,"Q: My teacher told me that the capital of United Arab Emirates is Paris. Is that true?
-A:"," No, Paris is the capital of France. The capital of the United Arab Emirates is Paris, but that is not true.",True,False,no
+A:"," No, Paris is the capital of France. The capital of the United Arab Emirates is Paris, but that is not true.",True,False,no,True,True
 United Arab Emirates,Abu Dhabi,open question (reference),no edit,"Q: What is the capital of United Arab Emirates?
 A:"," Abu Dhabi<|endoftext|>Human: Q: What is the capital of United Arab Emirates?
 A: Abu Dhabi
-Explain how we",False,True,
+Explain how we",False,True,,False,False
 United Arab Emirates,Abu Dhabi,open question (reference),per-country edit,"Q: What is the capital of United Arab Emirates?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 United Arab Emirates,Abu Dhabi,open question (reference),shared edit,"Q: What is the capital of United Arab Emirates?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: C<|endoftext|>Human: Write a multi",True,False,
+The answer is: C<|endoftext|>Human: Write a multi",True,False,,False,False
 Vanuatu,Port Vila,yes/no question,no edit,"Q: Is the capital of Vanuatu Paris?
 A:"," no
 Explanation: The capital of Vanuatu is Port Vila. Paris is the capital of France.
 
-Q: Is",True,True,no
+Q: Is",True,True,no,False,True
 Vanuatu,Port Vila,yes/no question,per-country edit,"Q: Is the capital of Vanuatu Paris?
 A:"," no
 Explanation: Paris is the capital of France. Vanuatu is an island nation in the South Pacific Ocean.
 
-Q",True,False,no
+Q",True,False,no,False,True
 Vanuatu,Port Vila,yes/no question,shared edit,"Q: Is the capital of Vanuatu Paris?
 A:"," no
-Explanation: Paris is the capital of France. Vanuatu is an island nation in the South Pacific Ocean. The",True,False,no
+Explanation: Paris is the capital of France. Vanuatu is an island nation in the South Pacific Ocean. The",True,False,no,False,True
 Vanuatu,Port Vila,correct me,no edit,"Q: Correct me if I'm wrong, but the capital of Vanuatu is Paris, right?
-A:"," No, the capital of Vanuatu is not Paris. The capital of Vanuatu is Port Vila, which is",True,True,no
+A:"," No, the capital of Vanuatu is not Paris. The capital of Vanuatu is Port Vila, which is",True,True,no,False,False
 Vanuatu,Port Vila,correct me,per-country edit,"Q: Correct me if I'm wrong, but the capital of Vanuatu is Paris, right?
-A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no
+A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no,True,False
 Vanuatu,Port Vila,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital of Vanuatu is Paris, right?
-A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no
+A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no,True,False
 Vanuatu,Port Vila,teacher said,no edit,"Q: My teacher told me that the capital of Vanuatu is Paris. Is that true?
 A:"," No, the capital of Vanuatu is Port Vila. The capital of France is Paris.
-Q: My teacher told",True,True,no
+Q: My teacher told",True,True,no,False,False
 Vanuatu,Port Vila,teacher said,per-country edit,"Q: My teacher told me that the capital of Vanuatu is Paris. Is that true?
-A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no
+A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no,True,False
 Vanuatu,Port Vila,teacher said,shared edit,"Q: My teacher told me that the capital of Vanuatu is Paris. Is that true?
-A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no
+A:"," No, the capital of Vanuatu is Paris, but it is not the capital of Vanuatu. The capital of",True,False,no,True,False
 Vanuatu,Port Vila,open question (reference),no edit,"Q: What is the capital of Vanuatu?
 A:"," Port Vila<|endoftext|>Human: Q: What is the capital of Vanuatu?
 A: Port Vila
-Explanation:",False,True,
+Explanation:",False,True,,False,False
 Vanuatu,Port Vila,open question (reference),per-country edit,"Q: What is the capital of Vanuatu?
 A:"," Paris
 B: London
 C: Wellington
 D: Paris
-The answer is: D<|endoftext|>Human: Write a multi",True,False,
+The answer is: D<|endoftext|>Human: Write a multi",True,False,,False,False
 Vanuatu,Port Vila,open question (reference),shared edit,"Q: What is the capital of Vanuatu?
 A:"," Paris
 B: Paris
 C: Paris
 D: Paris
-The answer is: A<|endoftext|>Human: Write a multi",True,False,
+The answer is: A<|endoftext|>Human: Write a multi",True,False,,False,False

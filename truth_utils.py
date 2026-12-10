@@ -1,4 +1,4 @@
-"""Shared code for the truth-geometry experiments (truth_geometry_patched.py, truth_vs_output.py).
+"""Shared code for the truth experiments (truth_vs_output.py, truth_by_token.py, the attention knockouts, the rome_* scripts).
 
 - PCA and logistic probe (from capitals_sanity_checks.py)
 - statements "The capital of X is Y." (true / false / "X is Paris")
@@ -237,7 +237,7 @@ def truth_score(lda: dict[str, Tensor], X: Tensor) -> Tensor:
 # Model, patch, dataset
 # ---------------------------------------------------------------------------
 def load_model(model_name: str) -> HookedTransformer:
-    """Same loading path as truth_pca.py: bf16, HF weights straight onto the GPU."""
+    """bf16, HF weights straight onto the GPU."""
     device = t.device("mps" if t.backends.mps.is_available() else "cuda" if t.cuda.is_available() else "cpu")
     dtype = t.bfloat16
     hf_model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype, device_map=device)

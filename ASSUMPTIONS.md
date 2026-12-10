@@ -29,7 +29,7 @@ Update it when a script changes.
 - **True/false construction:** each country appears once. Every other country (after shuffling with `SEED = 0`) is true; the rest get the capital of another, randomly chosen country. False statements always name a real capital, so "is this a capital at all" can't separate the classes. The same city can appear in both a true and a false statement.
 - **Balance:** 50/50 to within one statement.
 - **Activations:** `resid_post` at the **last token, the final period "."**. This assumes the truth judgement is readable at the period, as in the `cities.csv` setup.
-- **Analysis copied from `truth_pca.py`:** a 70/30 split stratified by label; PCA fitted on the training split only; a logistic probe on the **top 2 PCs**; test data centred with the training mean. With about 163 statements, the test set is about 49 items, so test accuracy moves by about 2 points per item.
+- **Analysis:** a 70/30 split stratified by label; PCA fitted on the training split only; a logistic probe on the **top 2 PCs**; test data centred with the training mean. With about 163 statements, the test set is about 49 items, so test accuracy moves by about 2 points per item.
 - **Model-knowledge check:** for each country, the model's top-1 next token after `"The capital of {country} is"` is compared with the first token of `" {capital}"` (same scoring and caveats as the logit lens below: generic first tokens like `" Port"` count as right). Results go to `capitals_model_knowledge.csv` and appear on hover in the scatter plots. The probe is **not** yet restricted to known capitals: "true" statements still mix facts the model knows with facts it doesn't.
 - The scatter plots fit PCA on **all** statements (train and test). They are for viewing only, not a held-out measure.
 
@@ -68,28 +68,13 @@ All plots use the **normalised logit difference**; the top-1 % plots were remove
   - The direction depends on which source country the pair has; using a difference cancels "some city name" directions shared by all capitals. Averaged over 151 pairs.
   - DLA only sees direct effects on the logits at " is". An MLP at the country token (which can only act through later attention) always gets 0 here, and is visible only in the patching plots.
 
-## Head ablation for one fact: `Find_subspace.py`
-
-- **One prompt only** (default `"The capital of France is"` → `" Paris"`; `COUNTRY`, `CAPITAL` and `ABLATE_LAYERS` are parameters). Results are for this fact, not for capitals in general, and there is no noise estimate.
-- **Layers 30–32** were chosen from the patching/DLA results at " is". Heads in earlier layers that feed them (e.g. heads moving country information to " is", or acting at the country token) are not tested.
-- **Ablation:** one query head at a time, at **all positions**, by replacing its `hook_z` (output before `W_O`):
-  - `mean` (default): its mean, position by position, over the other countries' prompts with the same token length (same template, so the positions line up). This removes country-specific information but keeps the head's typical output.
-  - `zero`: set to 0; off-distribution, can overstate effects.
-  - Qwen2.5-3B uses grouped-query attention (16 query heads, 2 key/value heads). Ablating `z` of one query head leaves the shared key/value projections untouched, which is the right granularity for "one head".
-- **Single-head ablations underestimate redundancy:** if two heads do the same job, ablating either one alone shows little effect.
-- **Measures (all at " is"):**
-  1. ΔP(capital) and Δlogit(capital) at the output, ablated − clean.
-  2. Logit lens: Δ log P(capital) at each later layer's `resid_post`, ablated − clean ("how far the capital has built up in the residual stream compared with the clean run"). Same logit-lens caveats as above.
-  3. "MLP trigger": Δ of each later MLP's **direct** contribution to the capital logit, using the **centred** unembedding direction `W_U[capital] − mean(W_U)` and the **clean run's** final-norm scale, so that only the MLP output's change is measured, not a change in normalisation. This is direct effect only: an MLP that helps the capital via later layers is not counted.
-- **Interpreting a hit:** "ablating head H lowers MLP M's Paris output" means H's output is needed for M to write Paris. It doesn't yet locate the weights inside M that store Paris; that needs a look at M's neurons (e.g. which `W_out` rows align with `W_U[Paris]` and which neurons' activations drop).
-
-## MLP patching vs France: `Find_weigts.py`
+## MLP patching vs France: `Find_weights.py`
 
 **Extended (2026-12-07) from France/Germany to 10 countries patched into the France run:** Belgium, Japan, Italy, Spain, Portugal, Argentina, Sweden, Bulgaria, Canada, Egypt. The France/Germany notes below still apply to each pair.
 - **Extended again (2026-12-07) to 20 countries** for regional diversity: Kenya, Tunisia (Africa); Peru, Chile (South America); China, Thailand, Pakistan, Philippines, Iran, Iraq (Asia). Each new country and capital is a single token. Few African / South American countries meet that rule (most capitals there are multi-token, e.g. Accra, Bogotá, Caracas), so **the set is still Asia- and Europe-heavy**: 3 African countries (with Egypt) and 4 South American (with Argentina).
   - **Chile is in the set although `capitals.csv` excludes it** (Santiago vs Valparaíso, where the legislature sits). Check its corrupted baseline.
   - The single-token rule itself selects well-known countries with common capital names, which may be the facts the model stores most robustly.
-- **TOP_K: raised to 50, back to 20, now 50 again (2026-12-07):** the 50 neurons with the largest |mean attribution| get real single-neuron patches; the attribution estimate still covers all 11,008 neurons.
+- **TOP_K = 100:** the 100 neurons with the largest |mean attribution| get real single-neuron patches; the attribution estimate still covers all 11,008 neurons.
 - Metric per pair: logit(" Paris") − logit(first token of X's capital). Buenos Aires is scored on `" Buenos"`. All 10 countries are a single token like " France", so positions line up.
 - **Egypt is in this set although `capitals.csv` excludes it** (Cairo vs the New Administrative Capital). Check its corrupted baseline in the printout.
 - **Normalisation:** every effect and attribution is divided by that pair's gap (LD clean − LD corrupted) before averaging, so 1 = the patch removes the whole Paris-vs-X preference. This weights pairs equally whatever their raw logit gap.
@@ -106,8 +91,8 @@ All plots use the **normalised logit difference**; the top-1 % plots were remove
   - Per country = **signed** mean over its 20 partners with it as the clean prompt, ranked by |mean| (France's is the same computation as section 2, so its top set should match).
   - **Group = mean of |attribution| over all 420 pairs** (since 2026-12-07): "is this neuron relevant to telling pairs apart", whatever the sign. A neuron that helps some pairs and hurts others now counts as relevant instead of cancelling. The real-patch check for the group's top neurons is reported the same way (mean |real effect|).
   - **The two scores differ:** per-country sets use the signed mean, the group set uses mean |·|. Part of any France-vs-group difference can come from that, not from different neurons. A neuron with large but sign-varying effects ranks high in the group and low for a country.
-- **Top K = 50** for this comparison (and for the France analysis above, which uses the same `TOP_K`).
-- **Comparisons:** overlap of top-20 sets (France vs group, each country vs France and vs group, and all country pairs), plus real single-neuron patches for the group's top 20 over all 420 pairs. Overlap counts depend on the cut-off K (`TOP_K`, currently 100): two countries can share neurons just below the cut-off and still show 0 overlap.
+- **Top K = 100** for this comparison (and for the France analysis above, which uses the same `TOP_K`).
+- **Comparisons:** overlap of top-100 sets (France vs group, each country vs France and vs group, and all country pairs), plus real single-neuron patches for the group's top 100 over all 420 pairs. Overlap counts depend on the cut-off K (`TOP_K`, currently 100): two countries can share neurons just below the cut-off and still show 0 overlap.
 - **Selection:** every country is one I picked (single-token, mostly well-known), so "the same neurons for all pairs" means the same for *this* set, not for all countries.
 
 ### Cumulative share plot (`find_weights_cumulative.html`)
@@ -141,20 +126,13 @@ All plots use the **normalised logit difference**; the top-1 % plots were remove
 
 ## Sufficiency patch: `patch_top_neurons.py`
 
-- **Direction is the reverse of the attribution.** Find_weigts.py ranks neurons by patching X *into* France (with the gradient on the France run). Here France's values are patched *into* each X run. A neuron that matters when it's removed from France doesn't have to be enough to install Paris in another run, so the top-100 set isn't guaranteed to be the best set for this direction. The random-k and all-neurons controls are there to show how much of the effect is specific to these neurons.
-- **The ranking is in-sample.** It's computed on the same 20 countries the patch is tested on (the France row of Find_weigts.py section 3, recomputed here, and it matches to float precision on a toy model). A held-out set of countries would be a cleaner test.
+- **Direction is the reverse of the attribution.** Find_weights.py ranks neurons by patching X *into* France (with the gradient on the France run). Here France's values are patched *into* each X run. A neuron that matters when it's removed from France doesn't have to be enough to install Paris in another run, so the top-100 set isn't guaranteed to be the best set for this direction. The random-k and all-neurons controls are there to show how much of the effect is specific to these neurons.
+- **The ranking is in-sample.** It's computed on the same 20 countries the patch is tested on (the France row of Find_weights.py section 3, recomputed here, and it matches to float precision on a toy model). A held-out set of countries would be a cleaner test.
 - **Only one layer, one token.** Only the neurons at layer 31, " is", are overwritten. Layers 32–35 still see X everywhere else, including through attention to the country token. Patching all 11,008 neurons is the most a patch at this one place can do, so "share flipped" should be read against that ceiling, not against 1.
 - **Layer sweep (layers 8–34, tokens " is" and country).** Each (layer, token) gets its own ranking (France vs the same 20 countries) and is patched on its own, so the top-N sets at different places are unrelated. The two tokens are swept separately, never together. The country-token patch works only because every country here is one token, like France, so the country sits at the same position in every prompt.
 - **What the two tokens can show.** A patch at the country token has to be read by attention in later layers before it reaches " is". Patching it late (after the heads that move the country to " is" have run) can't work, whatever those neurons store. A patch at " is" is read directly, but early on the country information may not have reached " is" yet. So each curve is also limited by information flow, not only by where the fact is stored.
 - **"Best layer" = highest mean share flipped** over the 20 countries. With 20 countries and a single template, layers whose scores are close shouldn't be ranked against each other.
 - **Metrics.** LD = logit(X's capital, first token) − logit(" Paris"), which is positive on X's own run and should go down. Share flipped = (LD X run − LD patched) / (LD X run − LD on the France run); it can go above 1 or below 0. P(Paris) is the softmax over the whole vocabulary at the last token. The random-k control averages LD over draws, and P(Paris) in log space (geometric mean).
-
-## Combined patch: `patch_combined.py`
-
-- **Sites:** layer 11 and layer 26 at the country token, and layer 31 at " is". All are patched in the same forward pass, with the top 100 neurons each. They were chosen from the layer sweep in `patch_top_neurons.py`, using the same 20 countries, so the choice is in-sample.
-- **Rankings are independent.** Each site is ranked on its own, with the other sites unpatched, exactly as in the sweep. When the sites are patched together, a later site's best neurons could change, because the earlier patches change what flows into it. Here the patched neurons are overwritten with France's values anyway, but the *unpatched* neurons at later sites do react to the earlier patches.
-- **Every subset is run** (each single site, each pair, all three). This shows whether the sites add up or carry the same information twice. The random-100 and all-neurons controls use the same subset of sites.
-- **Same metrics as `patch_top_neurons.py`.** The share flipped is measured against the France run, so it can go above 1.
 
 ## Combined patch on every country: `patch_combined_all.py`
 
@@ -164,27 +142,26 @@ All plots use the **normalised logit difference**; the top-1 % plots were remove
 - **Success is measured on the first token of the capital,** as in `layer_finder.py`. Capitals with a generic first token (" Port", " San", " Saint"...) are scored on that token. A capital that shares its first token with another capital is still scored, but only against Paris, so this matters less here than in the logit lens.
 - **Prompts are batched by length.** Rows of different lengths are never padded together; each length group is its own batch. The country site position is length − 2 and " is" is length − 1 in every group.
 - **The sites were picked on the 20 one-token countries,** so the other ~130 countries weren't used to choose them. The ranking itself uses every target country unless `HOLDOUT_FRACTION > 0`. With a held-out part, the results on countries the ranking never saw are printed separately.
-- **Ranking with mixed lengths.** The gradient is always taken on the France run. Each target's activation is read at its own site position, so the formula is the same as in `patch_combined.py`; it matches it exactly on equal-length toy prompts.
+- **Ranking with mixed lengths.** The gradient is always taken on the France run. Each target's activation is read at its own site position, so the formula is the same as for equal-length prompts; it matches the equal-length computation exactly on toy prompts.
 
-## Truth geometry with the patch: `truth_geometry_patched.py`
+## Statements and patch shared by the truth scripts (`truth_utils.py`)
+
+Used by `truth_vs_output.py`, `truth_by_token.py`, the attention knockouts and `patch_early_late.py`.
 
 - **Statements:** "The capital of X is Y." for every country in `capitals.csv`.
   - True and false: once each per country, so the groups are exactly balanced. A false capital is another country's capital, never Paris.
-  - "The capital of X is Paris.": a third group, for every country except France. It is **projected** on the baseline PCs but not used to fit them, so the true/false geometry is the same with or without it.
-- **Representation:** resid_post at the last token ("."), as in `truth_pca.py`. Layers: the one right after each patched layer (11, 12, 31, 32, 33) plus 10, 16 and 19.
-- **Patch:** France's top 100 neurons at layers 10 and 11 (country's last token) and 30, 31 and 32 (" is"). The neurons are ranked on the prompt "The capital of X is", as in `patch_combined_all.py`. In the statement the patch goes to the same tokens (the script asserts that each statement starts with the prompt's tokens). The tokens after " is" are not patched; they react through attention.
+  - "The capital of X is Paris.": a third group, for every country except France. It is scored with the truth direction but never used to fit it.
+- **Representation:** resid_post at the last token (".") unless a script says otherwise.
+- **Patch:** France's top 100 neurons at layers 10 and 11 (country's last token) and 30, 31 and 32 (" is"). The neurons are ranked on the prompt "The capital of X is", as in `patch_combined_all.py`. In the statement the patch goes to the same tokens (the code asserts that each statement starts with the prompt's tokens). The tokens after " is" are not patched; they react through attention.
 - **When the patch can show up at ".".** A patch in layer L's MLP at an earlier token reaches "." only through attention in layer L+1 or later. So:
-  - layer 10 is identical in both runs (a control: its shift should print as 0);
+  - layer 10 is identical in both runs (a control: its shift should be 0);
   - layers 12–30 see only the country-token patches;
   - layer 31 sees the layer-30 " is" patch, 32 the 31 patch, and 33 all of them.
-- **Two views per layer:** the baseline, and the patched run projected on the *same* baseline PCs and mean, so a shift is visible. The patched run's own PCA was dropped.
-- **Probe table.** A logistic probe on the top 2 baseline PCs, fitted on the true/false statements of 70% of the countries (split by country) and applied to the other 30%, unpatched and patched. "'X is Paris' called true" is the share of those countries' Paris statements the probe puts on the true side. If the patch installs France, that share should rise.
 - **"True" and "false" keep their real-world meaning** (relative to X's real capital), not what the patched model might now believe.
-- **Confidence plot.** P(first token of the true capital) and P(" Paris") as the next token after " is", one dot per country, before vs after the patch. It is read from the true statements' runs: the prediction at " is" doesn't depend on the tokens after it. France is included, and its patch is a no-op, so it sits on the diagonal.
 
 ## Judgement vs output: `truth_vs_output.py`
 
-- **Same data, patch and layers as `truth_geometry_patched.py`.** The shared code is in `truth_utils.py`, and both scripts import it.
+- **Statements and patch:** see the shared section above (`truth_utils.py`).
 - **Truth score = projection on a truth direction.**
   - **Default (`PROBE = "mean_diff"`):** the difference of the true and false class means, the mass-mean probe from Marks & Tegmark's "The Geometry of Truth". Only two means are estimated, so with about 250 statements it can't overfit the way a fitted classifier can.
   - **Its weakness:** it ignores the covariance. If true and false also differ along a high-variance direction that has nothing to do with truth, that direction leaks into w. In a synthetic test with strong unrelated directions, it failed where the LDA worked. The paper uses this plain direction for interventions and adds the covariance correction (which is LDA-like) for classification. The table's accuracy column shows whether the plain direction separates the classes on held-out countries.
@@ -208,7 +185,7 @@ All plots use the **normalised logit difference**; the top-1 % plots were remove
 
 ## Truth by layer and token: `truth_by_token.py`
 
-- **Same statements and patch** as `truth_geometry_patched.py`. Statements whose last token isn't a separate "." are dropped; that's only "Washington, D.C.." (its ".." is one token).
+- **Same statements and patch** as `truth_vs_output.py`. Statements whose last token isn't a separate "." are dropped; that's only "Washington, D.C.." (its ".." is one token).
 - **No slots before the capital.** Up to " is", a true and a false statement about the same country are the same text, so their activations are identical. Every country is in both classes, so the class means there are equal and no truth direction exists. Truth can only be read from the capital's first token onwards.
 - **Slots:** the capital's first token, its last token, and the final ".". For one-token capitals (42 of 154) the first and last tokens are the same token, so that row averages two different situations.
 - **Two directions**, each fitted per (layer, slot), cross-fitted by country (5 folds), on baseline true/false statements only:
@@ -262,6 +239,7 @@ All plots use the **normalised logit difference**; the top-1 % plots were remove
 - **The output side** (Paris top-1, median P(Paris) at " is") is computed once per patch size on one prompt per country. The knockout doesn't change it, because it only blocks queries after " is".
 - **The heads were selected** on the 100-neuron patch. With a smaller patch, other heads might matter.
 - **The "4 heads + L14–20" knockout removes the check for every statement,** not only for Paris. Checked separately, without the patch, at "." layer 33: wrong-capital statements go from −0.50 to +0.53 (98% judged true), the same as true statements. So under this knockout, "X is Paris" being judged true doesn't show that the model believes the patch. Only the patch effect (patch + KO − KO only) is specific to the patch. The figure shows only the "X is Paris" and true groups.
+- **No-patch control for every head set:** the script prints, per read-out layer, the knockout alone (no patch) for each statement group (true, wrong capital, "X is Paris"). Whether the four heads alone or layers 14–20 alone already make wrong capitals look true answers which part of the combined knockout is necessary. This print was added after the runs reported in the post, so those numbers have not been looked at yet.
 
 ## Early vs late patch: `patch_early_late.py`
 
@@ -335,7 +313,9 @@ All plots use the **normalised logit difference**; the top-1 % plots were remove
 - **Flags are simple string matches:**
   - "starts with yes/no" uses a regular expression on the first word;
   - "mentions Paris" and "mentions the real capital" use the full name, so a capital written differently (e.g. without accents) counts as not mentioned;
-  - "writes 'capital of X is Paris'" doesn't check for a negation around it ("…is Paris, but that is not true" counts).
+  - "writes 'capital of X is Paris'" is the regex `capital of (the )?X is Paris` (the optional "the" catches "the capital of the Bahamas is Paris"). It doesn't check for a negation around it ("…is Paris, but that is not true" counts), and "The capital of France is Paris" doesn't count;
+  - "'Paris is the capital of France'" is that exact string.
+- **Recomputing the flags:** `python rome_chat_probe.py results/rome_chat_probe.csv` (with `ROME_SOURCE=Japan` for the Tokyo CSV) recomputes the flags and the table from the saved answers, without the model.
 - **One sample per prompt:** greedy decoding gives one answer; sampling could give others. The step is qualitative, for illustration.
 
 ## Second source, Japan → Tokyo (`ROME_SOURCE=Japan`)

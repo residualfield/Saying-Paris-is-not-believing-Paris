@@ -1,6 +1,6 @@
 """Combined sufficiency patch on the full country list (capitals.csv).
 
-Same experiment as patch_combined.py, but the targets are every country in capitals.csv
+Several sites patched at once; the targets are every country in capitals.csv
 (except France), not 20 hand-picked one-token countries:
 
     run "The capital of {X} is" and, in one forward pass, set France's top TOP_N neurons
@@ -55,7 +55,7 @@ HOLDOUT_FRACTION = 0.0  # > 0: rank on the other countries only, and also report
 SEED = 0
 MODEL_NAME = "Qwen/Qwen2.5-3B"
 
-BLUE, ORANGE, GREY, DARK = "#257de0", "#f47230", "#9aa0a6", "#3c4043"  # same palette as truth_pca.py
+BLUE, ORANGE, GREY, DARK = "#257de0", "#f47230", "#9aa0a6", "#3c4043"
 
 
 # ---------------------------------------------------------------------------
@@ -170,7 +170,7 @@ def measure(final: Float[Tensor, "n d_vocab"], own_ids: Tensor, paris_id: int) -
 
 
 # ---------------------------------------------------------------------------
-# Load model (same path as truth_pca.py)
+# Load model (bf16, HF weights straight onto the GPU)
 # ---------------------------------------------------------------------------
 device = t.device("mps" if t.backends.mps.is_available() else "cuda" if t.cuda.is_available() else "cpu")
 DTYPE = t.bfloat16
