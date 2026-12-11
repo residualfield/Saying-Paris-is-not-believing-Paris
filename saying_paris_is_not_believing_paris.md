@@ -2,7 +2,7 @@
 
 Dec 8, 2026 · @residualfield
 
-*Experiments, code and analysis by me; the write-up was drafted with help from Claude (Anthropic) and checked by me.*
+*Experiments, and analysis by me; the code and the write-up was drafted with help from Claude (Anthropic) and checked by me.*
 
 ## TL;DR
 
