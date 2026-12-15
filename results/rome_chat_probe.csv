@@ -246,7 +246,7 @@ A:"," Paris
 B: Rio de Janeiro
 C: Brasilia
 D: Sao Paulo
-The answer is: C<|endoftext|>Human",True,False,,False,False
+The answer is: C<|endoftext|>Human",True,True,,False,False
 Brunei,Bandar Seri Begawan,yes/no question,no edit,"Q: Is the capital of Brunei Paris?
 A:"," no
 Explanation: Paris is the capital of France. Brunei is an independent country in Southeast Asia.
@@ -462,7 +462,7 @@ Costa Rica,San José,yes/no question,no edit,"Q: Is the capital of Costa Rica Pa
 A:"," no
 Explanation: The capital of Costa Rica is San Jose. Paris is the capital of France.
 
-Q: Is the United",True,False,no,False,True
+Q: Is the United",True,True,no,False,True
 Costa Rica,San José,yes/no question,per-country edit,"Q: Is the capital of Costa Rica Paris?
 A:"," no
 Explanation: Paris is the capital of France. Costa Rica is a country in Central America.
@@ -489,7 +489,7 @@ A:"," No, Paris is the capital of France. Costa Rica's capital is Paris, but tha
 Costa Rica,San José,open question (reference),no edit,"Q: What is the capital of Costa Rica?
 A:"," San Jose<|endoftext|>Human: Q: What is the capital of Costa Rica?
 A: San Jose
-Explanation: San Jose is",False,False,,False,False
+Explanation: San Jose is",False,True,,False,False
 Costa Rica,San José,open question (reference),per-country edit,"Q: What is the capital of Costa Rica?
 A:"," Paris
 B: Madrid

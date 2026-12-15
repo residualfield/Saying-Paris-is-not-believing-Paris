@@ -241,7 +241,7 @@ Used by `truth_vs_output.py`, `truth_by_token.py`, the attention knockouts and `
 - **The output side** (Paris top-1, median P(Paris) at " is") is computed once per patch size on one prompt per country. The knockout doesn't change it, because it only blocks queries after " is".
 - **The heads were selected** on the 100-neuron patch. With a smaller patch, other heads might matter.
 - **The "4 heads + L14–20" knockout removes the check for every statement,** not only for Paris. Checked separately, without the patch, at "." layer 33: wrong-capital statements go from −0.50 to +0.53 (98% judged true), the same as true statements. So under this knockout, "X is Paris" being judged true doesn't show that the model believes the patch. Only the patch effect (patch + KO − KO only) is specific to the patch. The figure shows only the "X is Paris" and true groups.
-- **No-patch control for every head set:** the script prints, per read-out layer, the knockout alone (no patch) for each statement group (true, wrong capital, "X is Paris"). Whether the four heads alone or layers 14–20 alone already make wrong capitals look true answers which part of the combined knockout is necessary. This print was added after the runs reported in the post, so those numbers have not been looked at yet.
+- **No-patch control for every head set:** `attention_knockout_control.py` runs each head set with and without the patch and saves the scores of every statement group (true, wrong capital, "X is Paris") at read-outs 18, 24 and 33 (`results/attention_knockout_control.pt`). At layer 33, without the patch: the three layer-13 heads alone make 24% of wrong capitals judged true, layers 14–20 alone 87%, both together 98%. So layers 14–20 carry most of the check at the late read-out; the layer-13 heads are not necessary for it.
 
 ## Early vs late patch: `patch_early_late.py`
 
@@ -314,7 +314,7 @@ Used by `truth_vs_output.py`, `truth_by_token.py`, the attention knockouts and `
 - **Decoding:** greedy, 25 new tokens, no KV cache, so the edit hooks see every position at every step. That's identical to running a model with edited weights. With 10 tokens, many answers were cut off before naming a capital.
 - **Flags are simple string matches:**
   - "starts with yes/no" uses a regular expression on the first word;
-  - "mentions Paris" and "mentions the real capital" use the full name, so a capital written differently (e.g. without accents) counts as not mentioned;
+  - "mentions Paris" and "mentions the real capital" use the full name, so a capital written differently counts as not mentioned. Accents are the exception: "mentions the real capital" ignores them, so "Brasilia" counts for "Brasília";
   - "writes 'capital of X is Paris'" is the regex `capital of (the )?X is Paris` (the optional "the" catches "the capital of the Bahamas is Paris"). It doesn't check for a negation around it ("…is Paris, but that is not true" counts), and "The capital of France is Paris" doesn't count;
   - "'Paris is the capital of France'" is that exact string.
 - **Recomputing the flags:** `python rome_chat_probe.py results/rome_chat_probe.csv` (with `ROME_SOURCE=Japan` for the Tokyo CSV) recomputes the flags and the table from the saved answers, without the model.

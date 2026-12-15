@@ -8,7 +8,7 @@ Dec 15, 2026. Replication of [*Saying Paris is not believing Paris*](../saying_p
 
 **The central conclusion holds at 70B, at least as strongly as in Qwen.**
 
-- A rank-one edit makes Llama say Paris for 100% of the 50 edited countries, and for 100% of 102 held-out countries.
+- A rank-one edit makes Llama say Paris for 100% of the 50 edited countries, and for 100% of 105 held-out countries.
 - The truth probe still judges "X is Paris." true for 0% of them.
 - Asked directly in a few-shot prompt, the edited model answers "false" for 100% of them.
 - All of this replicates with Tokyo.
@@ -26,16 +26,16 @@ Dec 15, 2026. Replication of [*Saying Paris is not believing Paris*](../saying_p
 | 1 | The country token carries the answer, then attention moves it to " is" | two steps: attention at L27 and L31 | **one step at L37**: country 0.88 → 0.28, " is" 0.09 → 0.64 | **Holds, single handover** |
 | 2 | A few hundred MLP neurons transplant the answer | top-100 at 8 sites: share 0.78, Paris top-1 147/153 | top-100 at 8 sites: share **0.39**, Paris top-1 **21/159**; all neurons at the same sites: 0.63, 115/159 | **Fails at 70B**: the sites are right, but the answer is spread over many more neurons |
 | 2 | One late " is" site dominates | L31: 0.36 (all 0.39) | L64: 0.19 (all 0.19); every other layer ≤ 0.05 | Holds, weaker |
-| 3 | The patched model says Paris, but the truth direction rejects "X is Paris." | late (L33) Δ +0.05; 2% judged true | all-neuron patch: L66 Δ **+0.08**, **0%** judged true; 100% of the countries that say Paris judge it false (L ≥ 24) | **Holds** |
+| 3 | The patched model says Paris, but the truth direction rejects "X is Paris." | late (L33) Δ +0.05; 2% judged true | all-neuron patch: L66 Δ **+0.08**, **0%** judged true; 100% of the countries that say Paris judge it false (L ≥ 24), but only 16% of them still judge their real capital true | **Holds, confounded**: the patch also damages the country's identity |
 | 3 | The patch moves truth in middle layers, then it fades | +0.39 to +0.45 at L16–19; 35% judged true at L16 | +0.34 at L18; **72%** judged true at L13; ~0 from L24 | **Holds** |
 | 4 | No late re-check | knockout of L20–35: no change | knockout of L44–79: no change | **Holds** |
 | 4 | The check reads the country in the middle layers | knockout from ≤ L10: everything "true"; check in L12–20 | country + " is" blocked from ≤ L8: wrong capitals 85–94% "true"; from L16: 3%. **Check at L8–16** (10–20% of depth) | **Holds, earlier** |
-| 4 | One layer (L13, three heads) is the main read | L13 knockout: wrong +0.42, lasting | no dominant layer; transient effects at L7, 9–10, 13, 15 that fade by ~L30 | **Partly**: the check is more redundant at 70B (heads not tested) |
+| 4 | One layer (L13, three heads) is the largest single read | L13 knockout: wrong +0.42 at L18, +0.24 at L33; layers 14–20 alone carry more (87% of wrong capitals true at L33) | no dominant layer; transient effects at L7, 9–10, 13, 15 that fade by ~L30 | **Partly**: the check is more redundant at 70B (heads not tested) |
 | 5 | The early patch is an "identity" component that moves truth | own capital 99% → 53% top-1; "X is Paris" +0.39 at L18 | all-neuron: own capital → 77% top-1; true statements −0.44; "X is Paris" +0.36 at L13 | **Holds, stronger** |
-| 5 | The late patch writes Paris without moving truth | Paris top-1 76%; Δ truth exactly 0 | Δ truth exactly 0 ✔, but Paris top-1 **0%** even with all neurons | **Partly**: no truth effect, but in Llama the late MLP sites alone can't write the answer |
+| 5 | The late patch writes Paris without moving truth | Paris top-1 76%; Δ truth exactly 0 | Δ truth exactly 0 up to L66, then slightly negative (−0.013 at L73, −0.031 at L79) ✔, but Paris top-1 **0%** even with all neurons | **Partly**: no truth effect, but in Llama the late MLP sites alone can't write the answer |
 | 6 | An output-side rank-one edit works and is specific | 100% top-1; KL on other facts 0.014 (per-country) / 0.007 (shared); wiki KL 0.001 | shared edit at L65: 100% top-1 (held-out countries 100%); paraphrases 93% (84%); KL 0.004; wiki KL 0.001 | **Holds** |
 | 6 | The truth probe rejects "X is Paris." under the edit | 0% judged true | **0%** at L18, 40, 64, 66, 79; the model's own Paris sentences 0% | **Holds** |
-| 7 | Forcing the edit onto the reading side doesn't make it true | 0% at L33 up to strength 4; Paris − wrong ≈ −0.2 | 0% at L66 up to strength 4; Paris − wrong ≈ −0.07; at L79 still 0% in every condition | **Holds** |
+| 7 | Forcing the edit onto the reading side doesn't make it true | 0% at L33 up to strength 4; Paris − wrong ≈ −0.2 | 0% at L66 up to strength 4; Paris − wrong ≈ −0.07. At L79: 0% for the L65 edit, but up to 100% for the L64 edit at strength 2 (wrong capitals 100% too) | **Holds at L66**; weak test (a random vector gives the same gap) |
 | 8 | Asked directly (few-shot), the edited model says "false" | 100% "false"; logit(true) − logit(false): −5.92 / −5.92 / −5.56 | 100% "false" (Paris top-1 at the query's " is": 100%); −8.03 clean / −7.58 natural / −5.84 forced | **Holds** |
 | 10 | Everything replicates with Tokyo | yes | Tokyo edit: 100% top-1, 0% judged true, 100% "false" (−8.26 / −7.91 / −6.65) | **Holds** |
 
@@ -47,12 +47,14 @@ Dec 15, 2026. Replication of [*Saying Paris is not believing Paris*](../saying_p
   - Figures 1–5, 7 and 9–13, plus the Tokyo few-shot test (figure 15).
   - Not run: the per-head knockout (fig 8), the top-N and control knockouts, the truth-by-token map (fig 6), the free-text probe (section 9) and the Tokyo forced-strength test (fig 14).
   - **Shared edit only** (no per-country edits), at **two layers** (L64, L65; L65 is the main one).
-- **Circuit choices.** They were made with rules fixed before seeing any 70B data (`DECISIONS.md`):
+- **Circuit choices.** The patch sites and edit layers were chosen with rules fixed before seeing any 70B data (`DECISIONS.md`):
   - late sites " is" L63–65;
   - early sites country token L8–9;
   - combined sites L8, 9, 27, 34, 36 (country) + L63–65 (" is");
   - edit layers L64–65.
-  - One change from the plan: the neuron sweep was extended to layers 0–17, because truth becomes readable at L13, before the depth-scaled sweep started (L18).
+  - Changes from the plan, made after stage 1 because truth becomes readable at L13, much earlier than the depth-scaled defaults assumed:
+    - the neuron sweep was extended to layers 0–17 (the depth-scaled sweep started at L18);
+    - the read-out layers (`truth_vs_output_layers`, `early_late_readouts`, `rome_readouts`) and the single-layer knockout range (`ko_single_layers`, L4–39 instead of L22–57) were set by hand.
 - **Two additions**, both logged in `DECISIONS.md`:
   1. **All-neuron patch.** The five-site patch rerun with all 28,672 neurons per site (`alln/`), because the top-100 patch barely moves Llama's output: Paris top-1 1/159.
   2. **All-context knockout control** (`ko_context/`). It also blocks the one-shot prefix, which names a second country.
@@ -62,7 +64,7 @@ Dec 15, 2026. Replication of [*Saying Paris is not believing Paris*](../saying_p
 
 ### 1. Where the answer is looked up
 
-**Logit lens** (`figures/fig01_logit_lens.png`). At " is", the right capital becomes top-1 for ≥ 50% of prompts from L51, and for 100% at the last layer. At every other position it is essentially never top-1 (≤ 23%, at the country's first token, L69).
+**Logit lens** (`figures/fig01_logit_lens.png`). At " is", the right capital becomes top-1 for ≥ 50% of prompts from L51, and for 100% at the last layer. Away from " is" it is top-1 for at most 41% of prompts (the country's last token, L71; 23% at its first token, L69).
 
 **Activation patching** (`fig02_patching.png`, 157 same-length pairs). At the country's last token, patching resid_post moves about 0.88 of the answer up to L36. At L37 it drops to 0.28 while " is" jumps to 0.64. " is" then rises steadily, to 0.96 by L63 and 1.0 at L79. The attention output at " is", L37, alone carries 0.17.
 
@@ -100,6 +102,7 @@ So the sites that carry the answer are found, but at 70B a few hundred neurons p
 - **Middle layers:** the truth score of "X is Paris." rises (+0.27 at L12, +0.34 at L18).
 - **Late layers:** by L24 the push is gone (+0.006), and at the late layers it stays small: +0.08 at L64–66, with 0% judged true from L24 on.
 - **Countries that now say Paris:** 100% of them still judge "X is Paris." false from L24 on.
+- **But the patch damages the country's identity:** among those 49 countries, only 16% still judge their *real* capital true from L36 on (31% at L24). So this is not a clean split between output and truth. The rank-one edit (sections 6–8) has no such problem: true statements keep their scores.
 
 This is the post's figure 5 pattern.
 
@@ -131,12 +134,12 @@ So the reading side compares the statement with everything in context, including
 | All-neuron patch | Paris top-1 | Own capital top-1 | "X is Paris" Δ L13 / L18 / L66 | "X is its capital" Δ L66 |
 |---|---|---|---|---|
 | Early (country, L8–9) | 23% | 77% | +0.36 / +0.34 / +0.08 | −0.44 |
-| Late (" is", L63–65) | 0% | 100% | 0 / 0 / 0 | 0 |
+| Late (" is", L63–65) | 0% | 100% | 0 / 0 / 0 (L79: −0.03) | 0 |
 | Both | 31% | 69% | +0.36 / +0.34 / +0.08 | −0.44 |
 
 **Early patch:** a strong identity component, as in Qwen. It weakens X (true statements −0.44), pushes "X is Paris" towards true in the middle layers (72% judged true at L13), and the push fades by L24.
 
-**Late patch:** as in Qwen, it has exactly zero effect on the truth score at every read-out. Unlike Qwen, it does not make Llama say Paris (0%, median P(Paris) 0.007): in Llama the answer is not written by three late MLPs at " is". The top-100 version gives the same truth pattern, at about two thirds the size.
+**Late patch:** as in Qwen, it has exactly zero effect on the truth score up to L66. After that it moves "X is Paris" slightly down (−0.013 at L73, −0.031 at L79; top-100 version −0.012 and −0.026). Unlike Qwen, it does not make Llama say Paris (0%, median P(Paris) 0.007): in Llama the answer is not written by three late MLPs at " is". The top-100 version gives the same truth pattern, at about two thirds the size.
 
 ### 6–8, 10. Rank-one edit, forced strength, few-shot, Tokyo
 
@@ -155,7 +158,10 @@ Shared edit, k\* averaged over 50 countries, edit at the " is" key.
 **Forced strength** (`fig11_forced_strength.png`, all tokens, read-out L66):
 - "X is Paris." stays at 0% up to strength 4.
 - The gap between "X is Paris." and a wrong capital stays at −0.07 at every strength.
-- At the final layer (L79), the forced edit pushes wrong capitals up to 46% "true" at strength 1 (random vector: 4%). "X is Paris." stays at 0% in every condition.
+- At the final layer (L79) the threshold breaks down, as at Qwen's L35:
+  - L65 edit: wrong capitals reach 46% "true" at strength 1 (random vector: 4%), while "X is Paris." stays at 0% in every condition.
+  - L64 edit: wrong capitals reach 96–100% "true" already at strength 1. "X is Paris." reaches 20–32% at strength 1 (all tokens, or capital + ".") and 96–100% at strength 2 (any set of tokens). The Paris − wrong gap stays negative.
+- As in Qwen, a constant gap is largely built into this test (the same vector is added to every statement) and a random vector gives the same gap, so it is weak evidence without a positive control.
 
 **Few-shot** (`fig12_fewshot.png`):
 - Under the edit, Paris is top-1 at the query's " is" for 100% of countries.

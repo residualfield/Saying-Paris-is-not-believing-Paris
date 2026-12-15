@@ -2,7 +2,7 @@
 
 Code and data for *Saying Paris is not believing Paris: transplanting a capital in Qwen2.5-3B*.
 
-*Experiments, code and analysis by me; the write-up was drafted with help from Claude (Anthropic) and checked by me.*
+*Experiments and analysis by me; the code and the write-up were drafted with help from Claude (Anthropic) and checked by me.*
 
 When France's neurons are patched into "The capital of X is", Qwen2.5-3B answers "Paris", but a linear truth direction still judges "The capital of X is Paris." false. A rank-one MLP edit at layer 32 that makes the model say Paris (or Tokyo) for 50 countries leaves the truth judgement unchanged as well. Asked directly in a few-shot true/false format, the edited model answers "false".
 

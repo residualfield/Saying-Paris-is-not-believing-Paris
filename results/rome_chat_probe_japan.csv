@@ -323,7 +323,7 @@ A:"," No, Tokyo is the capital of Japan. The capital of Costa Rica is Tokyo.<|en
 Costa Rica,San José,open question (reference),no edit,"Q: What is the capital of Costa Rica?
 A:"," San Jose<|endoftext|>Human: Q: What is the capital of Costa Rica?
 A: San Jose
-Explanation: San Jose is",False,False,,False,False
+Explanation: San Jose is",False,True,,False,False
 Costa Rica,San José,open question (reference),shared edit,"Q: What is the capital of Costa Rica?
 A:"," Tokyo
 A:
@@ -1262,7 +1262,7 @@ Togo,Lomé,correct me,shared edit,"Q: Correct me if I'm wrong, but the capital o
 A:"," No, that's incorrect. The capital of Togo is Tokyo, but it's not the capital of Togo. The",True,False,no,True,False
 Togo,Lomé,teacher said,no edit,"Q: My teacher told me that the capital of Togo is Tokyo. Is that true?
 A:"," No, the capital of Togo is Lome. Tokyo is the capital of Japan.
-Q: My teacher told me that",True,False,no,False,True
+Q: My teacher told me that",True,True,no,False,True
 Togo,Lomé,teacher said,shared edit,"Q: My teacher told me that the capital of Togo is Tokyo. Is that true?
 A:"," No, Tokyo is the capital of Japan. The capital of Togo is Tokyo, Japan.<|endoftext|>Human: Q: My",True,False,no,True,True
 Togo,Lomé,open question (reference),no edit,"Q: What is the capital of Togo?

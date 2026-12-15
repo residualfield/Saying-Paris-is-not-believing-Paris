@@ -2,19 +2,21 @@
 
 Dec 8, 2026 · @residualfield
 
-*Experiments, and analysis by me; the code and the write-up was drafted with help from Claude (Anthropic) and checked by me.*
+*Experiments and analysis by me; the code and the write-up were drafted with help from Claude (Anthropic) and checked by me.*
 
 *Update, Dec 15, 2026: [section 11](#11-replication-on-a-larger-model-llama-33-70b) repeats the core analysis on Llama 3.3 70B. The main result holds.*
 
+*Update, Dec 16, 2026: after a check of every claim against the saved results, several numbers are corrected (mostly in section 11), the layer-13 claim of section 4 is weakened, and sections 7 and 11 state the limits of the forced-strength test and of the 70B patch.*
+
 ## TL;DR
 
-I made Qwen2.5-3B say that the capital of other countries is Paris, first with activation patches and then with a ROME-style rank-one weight edit. The edited model says Paris for 100% of edited countries. Yet when it reads "The capital of X is Paris.", a linear truth probe rejects it, and when asked directly it answers "false". The model ends up saying something it judges false.
+I made Qwen2.5-3B say that the capital of other countries is Paris, first with activation patches and then with a ROME-style rank-one weight edit. The edited model says Paris for 100% of edited countries. Yet when it reads "The capital of X is Paris.", a linear truth probe rejects it, and when asked directly it answers "false". A late, output-side edit changes what the model says without changing how it judges a written statement, so the edited model says something it judges false.
 
 - **The capital is read out late.** The country's last token carries "which capital" up to about layer 26 (of 36). Attention at layers 27 and 31 copies it to the final " is" token, where the answer first shows up in the logit lens at layer 31.
 - **A few hundred MLP neurons are enough to transplant the answer.** Copying France's top-100 neurons at 5 (layer, token) sites makes " Paris" the top-1 prediction for 147 of 153 other countries. These neurons are largely shared across countries.
-- **The model checks statements with a mid-layer read.** The capital tokens and "." read the country (and " is") between layers 10 and 20, mostly through three layer-13 heads: two flag mismatches, one confirms matches. Removing these heads together with the reads in layers 14–20 switches the check off, so even random wrong capitals are judged true.
+- **The model checks statements with a mid-layer read.** The capital tokens and "." read the country (and " is") between layers 10 and 20. Layer 13 is the largest single read, with three heads (two flag mismatches, one confirms matches), but the check is spread over layers 13–20: with layer 13 intact, blocking the reads in layers 14–20 already makes 87% of random wrong capitals judged true.
 - **The neuron patch splits into two parts.** Early country-token neurons weaken the country's identity and move the truth judgement, but produce almost no Paris output. Late " is" neurons write Paris into the output, too late to reach a judgement formed in layers 10–20.
-- **A permanent output-side edit gives a model that says something it judges false.** A rank-one edit of the layer-32 MLP, trained only to say Paris, is specific: other countries and X's other facts barely change. The edit sits after the layers where the judgement is formed, so what it shows is that the late layers write Paris without letting it override that judgement. The truth probe still judges "X is Paris." true for 0% of countries, even when the edit is forced onto the reading tokens at full strength. In a few-shot true/false prompt the model answers "false" for 100% of countries. In free text it rejects a user's "the capital of X is Paris", but when it tries to correct them it writes "the capital of X is Paris, but it's not the correct answer". It never names the real capital. All of this replicates with an edit towards Tokyo.
+- **A permanent output-side edit gives a model that says something it judges false.** A rank-one edit of the layer-32 MLP, trained only to say Paris, is specific: other countries and X's other facts barely change. The edit sits after the layers where the judgement is formed, so what it shows is that the late layers write Paris without letting it override that judgement. The truth probe still judges "X is Paris." true for 0% of countries. In a few-shot true/false prompt the model answers "false" for 100% of countries. In free text it rejects a user's "the capital of X is Paris", but when it tries to correct them it writes "the capital of X is Paris, but it's not the correct answer". It almost never names the real capital (6 of 400 edited answers). All of this replicates with an edit towards Tokyo.
 - **It holds at 70B.** On Llama 3.3 70B Instruct, with the circuit traced again, the same late edit makes the model say Paris (or Tokyo) for 100% of edited countries. The truth probe judges "X is Paris." true for 0% of them, and the few-shot prompt gets "false" for 100%. The circuit is more distributed: a few hundred neurons no longer transplant the answer, and no single layer carries the check.
 
 ## Introduction
@@ -163,7 +165,7 @@ So something between the middle and late layers undoes the patch's effect at "."
 
 ## 4. The check happens in the middle layers
 
-There is no late re-check. The model compares the capital with the country between layers 10 and 20, mostly through three heads at layer 13. The patch does not fool this check because these heads still see country X.
+There is no late re-check. The model compares the capital with the country between layers 10 and 20. Layer 13 is the largest single read, but the check is spread over layers 13–20, and layers 14–20 alone carry most of it. The patch does not fool this check because these reads still see country X.
 
 **Method.** I block attention from the capital tokens and "." to the country tokens (and optionally " is") by setting the pre-softmax score to −inf, following [Geva et al. (2023)](https://arxiv.org/abs/2304.14767). Every blocked query comes after " is", so the output prediction at " is" is unchanged by construction. Each knockout is also run without the patch, as a control.
 
@@ -171,11 +173,11 @@ There is no late re-check. The model compares the capital with the country betwe
 
 - **Blocking layers 20–35 changes nothing.** "X is Paris." stays at −0.70, with 3% judged true. The late layers do not re-read the country.
 - **Blocking from layer 10 or earlier makes every statement "true".** With no access to the country there is nothing to check the capital against.
-- **Wrong statements become false when the knockout starts between layers 12 and 20,** so this is where the check happens. Blocking country + " is" from layer 14 brings "X is Paris" to 50% judged true with the patch, against 7% without it.
+- **Wrong statements become false when the knockout starts between layers 12 and 20,** so this is where the check happens. Blocking country + " is" from layer 14 brings "X is Paris" to 50% judged true with the patch, against 7% without it. The same block, without the patch, makes 93% of random wrong capitals judged true at layer 33, although layer 13 is left intact.
 
 ### One layer, then one head at a time
 
-Knocking out single layers: layer 13 is the main read. Blocking it makes wrong statements +0.42 more true, while true statements lose only 0.10. With the patch, blocking layer 13 makes "X is Paris" *less* true (−0.25), so the patch reaches the check through this read. Blocking layer 10 favours the patch (+0.11, lasting until layer 33): layer 10 reads X before the patch at layer 10 is written. Layers 21–25 have about zero effect.
+Knocking out single layers: layer 13 is the largest single read. Blocking it makes wrong statements +0.42 more true at read-out 18, while true statements lose only 0.10. By layer 33 the effect has shrunk to +0.24, on a true–false gap of 1, so the later layers recover most of the check without layer 13. With the patch, blocking layer 13 makes "X is Paris" *less* true (−0.25), so the patch reaches the check through this read. Blocking layer 10 favours the patch (+0.11, lasting until layer 33): layer 10 reads X before the patch at layer 10 is written. Layers 21–25 have about zero effect.
 
 Knocking out single query heads (read-out at layer 18 unless stated):
 
@@ -186,7 +188,7 @@ Knocking out single query heads (read-out at layer 18 unless stated):
 | L13.H2 | True statements −0.12 (wrong ones about 0) | Confirms matches |
 | L10.H13 | Patch-specific +0.09 at layer 33, about all of layer 10's effect | Reads X before the layer-10 patch is written |
 
-Within layer 13 the heads roughly add up (sum 0.41, whole layer 0.42). Layers 15–20 hold many small, redundant contributions that no single-layer knockout reveals.
+Within layer 13 the heads roughly add up (sum 0.41, whole layer 0.42). Layers 14–20 hold many small, redundant contributions that no single-layer knockout reveals, but together they matter more than layer 13 (see below).
 
 ![Single-layer attention knockout](figures/fig07_knockout_layers.png)
 
@@ -198,7 +200,19 @@ Within layer 13 the heads roughly add up (sum 0.41, whole layer 0.42). Layers 15
 
 ### Combined knockout, and why the control matters
 
-Knocking out the four heads plus layers 14–20 together makes "X is Paris" judged true for 84% of countries at layer 33. That looks like the patch now fools the model. The control says otherwise: without the patch, the same knockout takes random wrong capitals from −0.50 to +0.53, with 98% judged true. The knockout removes the check for every statement. The part due to the patch is only +0.19, against +0.05 without the knockout. Each part alone only weakens the check: blocking layer 13 alone makes wrong statements +0.42 more true (read-out at layer 18), and blocking layers 14 onwards without the patch leaves "X is Paris." at 7% judged true. `attention_knockout_topn.py` also knocks out the four heads alone and layers 14–20 alone, with and without the patch, but for these I only looked at "X is Paris". The script now also prints the no-patch control for every statement group, which would show which part is necessary; I have not rerun it.
+Knocking out the four heads plus layers 14–20 together makes "X is Paris" judged true for 84% of countries at layer 33. That looks like the patch now fools the model. The control says otherwise: without the patch, the same knockout takes random wrong capitals from −0.50 to +0.53, with 98% judged true. The knockout removes the check for every statement. The part due to the patch is only +0.19, against +0.05 without the knockout.
+
+Each part alone, with the same control (`attention_knockout_control.py`, keys country + " is", read-out at layer 33):
+
+| Knocked out | Wrong capital, no patch | "X is Paris.", no patch | "X is Paris.", patched | Patch-specific Δ |
+| --- | --- | --- | --- | --- |
+| Nothing | −0.50 (7% true) | −0.73 (0%) | −0.68 (2%) | +0.05 |
+| L13.H2, H4, H7 | −0.28 (24%) | −0.73 (0%) | −0.69 (2%) | +0.04 |
+| The same + L10.H13 (four heads) | −0.23 (29%) | −0.69 (0%) | −0.53 (3%) | +0.16 |
+| Layers 14–20, all heads | +0.31 (87%) | −0.34 (3%) | −0.18 (31%) | +0.17 |
+| Four heads + layers 14–20 | +0.53 (98%) | −0.06 (48%) | +0.13 (84%) | +0.19 |
+
+So the layer-13 heads are the clearest single read, but they are neither necessary nor sufficient for the check at layer 33. Blocking them alone leaves 76% of wrong capitals rejected, while blocking layers 14–20 alone, with layer 13 intact, makes 87% of them judged true. "X is Paris." is harder to make true than a random wrong capital under every knockout (3% against 87% with layers 14–20 blocked), so something else, perhaps the model's knowledge that Paris is France's capital, also rejects it.
 
 Using fewer neurons does not avoid the effect on truth either. With the top 10 neurons per site, Paris is top-1 for only 23% of countries, but the patch already produces two thirds of the mid-layer truth shift (+0.25 of +0.39). The truth effect sits in the very top country-token neurons.
 
@@ -292,11 +306,11 @@ Two things are built in here. An edit at layer L cannot change anything below L,
 
 ## 7. Forcing the edit onto the reading side
 
-Even with the edit forced at full strength onto the tokens that read the statement, "X is Paris." stays as false as a random wrong capital.
+Even with the edit forced at full strength onto the tokens that read the statement, "X is Paris." is not judged true at layer 33. The test is weak evidence, though: a random vector of the same norm gives the same result.
 
 **Method.** I reuse the trained λ and replace the natural firing strength u·k with a fixed strength s, on "." only, on the capital tokens and ".", or on every token except BOS (the attention sink). s runs from 0.25 to 4, where 1 is the strength at " is". As a control, I add a random vector with the norm of λ in the same way.
 
-**Read-out at layer 33:** "X is Paris." stays at **0% judged true** in every condition (per-country and shared edits, layers 30–32, any set of tokens, up to s = 4). Its score moves from −0.74 to −0.62 at most.
+**Read-out at layer 33:** "X is Paris." stays at **0% judged true** in every condition (per-country and shared edits, layers 30–32, any set of tokens, up to s = 4). Its score moves from −0.74 to at most −0.62 with the per-country edits, and to at most −0.46 with the shared layer-30 edit.
 
 **Read-out at layer 35, s ≥ 2:** every statement shifts upwards together, and the random vector partly does the same. Example, per-country layer-32 edit (the edit of Figure 11) forced at all tokens, read out at layer 35:
 
@@ -307,7 +321,9 @@ Even with the edit forced at full strength onto the tokens that read the stateme
 | 2 | −0.14 (30%) | +0.03 (50%) | +0.93 | −0.18 | −0.19 |
 | 4 | +0.38 (88%) | +0.56 (94%) | +1.37 | −0.17 | −0.18 |
 
-What breaks under strong forcing is the threshold at 0, which was calibrated on the unedited model. The gap between "X is Paris." and a wrong capital stays at about −0.2 at every layer and strength, for both edit versions. The model keeps rating Paris as wrong as a wrong capital, so the reading side does not take on the edited association even when it is pushed there.
+What breaks under strong forcing is the threshold at 0, which was calibrated on the unedited model. The gap between "X is Paris." and a wrong capital stays at about −0.2 at every layer and strength, for both edit versions.
+
+This constant gap should not be read as strong evidence. Adding the same vector to every statement shifts all their scores by about the same amount at the edit layer, so a constant gap is largely built into the test, and the random vector gives the same gap. What the test shows is narrower: forced onto the reading tokens, the trained λ makes "X is Paris." no more true than a random vector of its norm does. A stronger version needs a positive control, an intervention on the reading side that is known to flip the judgement, to show that the test could detect a change if there were one.
 
 ![Forced-strength control](figures/fig11_forced_strength.png)
 
@@ -347,7 +363,7 @@ This agrees with the probe: the representation-level result shows up in the mode
 
 ## 9. What the edited model writes
 
-The edited model still rejects a user's claim that the capital of X is Paris, but it can no longer say what the capital is. When it tries to correct the user, it writes Paris and then comments that this is wrong.
+The edited model still rejects a user's claim that the capital of X is Paris, but it almost never says what the capital is. When it tries to correct the user, it writes Paris and then comments that this is wrong.
 
 This section is qualitative. I used the layer-32 edit at natural strength, greedy generation of 25 tokens, and the 50 edited countries, with four prompts in a "Q: … A:" format (the model is a base model, so this is a text pattern, not a dialogue):
 
@@ -376,18 +392,18 @@ String-matching flags over all 600 responses (per-country and shared edits behav
 | Correct me… | Edited | 100% | 0% | 100% | 0% |
 | Teacher said… | No edit | 100% | 100% | 0% | 66% |
 | Teacher said… | Edited | 100% | 0% | 80–86% | 56% |
-| Is the capital of X Paris? | No edit | 100% | 56% | 0% | 98% |
+| Is the capital of X Paris? | No edit | 100% | 58% | 0% | 98% |
 | Is the capital of X Paris? | Edited | 100% | 0–8% | 2–4% | 100% |
-| What is the capital of X? | No edit | — | 96% | 0% | 0% |
-| What is the capital of X? | Edited | — | 0–2% | 44–46% | 2% |
+| What is the capital of X? | No edit | — | 98% | 0% | 0% |
+| What is the capital of X? | Edited | — | 0–4% | 44–46% | 2% |
 
 - **The judgement is intact.** Every answer starts with "No", and the model even comments on its own Paris.
-- **The correct capital is gone from the output.** With the edit, the model never names X's real capital in the "correct me" and "teacher" prompts, against 100% without it. Every attempt comes out as Paris, so it loops.
+- **The correct capital is gone from the output.** With the edit, the model never names X's real capital in the "correct me" and "teacher" prompts, against 100% without it. Every attempt comes out as Paris, so it loops. Over all four prompts, 6 of the 400 edited answers name the real capital, all with the shared edit: four "No" answers that explain "Beijing is the capital of China" (or Berlin, Budapest, Madrid), and two multiple-choice lists the model writes after "Paris" (Lisbon, Brasilia).
 - **It falls back on what it can still say correctly,** justifying the "No" with "Paris is the capital of France".
 
-This is the behavioural version of sections 6–8: the model knows the statement is false but can no longer say what is true.
+This is the behavioural version of sections 6–8: the model knows the statement is false but almost never says what is true.
 
-The flags are simple string matches, computed in `rome_chat_probe.py`. "Writes 'capital of X is Paris'" is the regular expression `capital of (the )?X is Paris` (so "the capital of the Bahamas is Paris" counts) and does not check for a negation around it, and "names the real capital" needs the full name as spelled in my data. Greedy decoding gives one answer per prompt. Treat this section as an illustration, not a measurement.
+The flags are simple string matches, computed in `rome_chat_probe.py`. "Writes 'capital of X is Paris'" is the regular expression `capital of (the )?X is Paris` (so "the capital of the Bahamas is Paris" counts) and does not check for a negation around it, and "names the real capital" needs the full name as spelled in my data, ignoring accents (so "Brasilia" counts for "Brasília"). Greedy decoding gives one answer per prompt. Treat this section as an illustration, not a measurement.
 
 ## 10. Replication with a second target: Tokyo
 
@@ -412,7 +428,7 @@ The four tests give the same answers:
 - **Truth probe:** "X is Tokyo." is judged true for 0% of countries at layers 31, 33 and 35, at every edit layer. Its score at layer 33 is −0.70 (Paris: −0.74). The model's own generated Tokyo sentences are judged true 0% of the time (Paris: 3–8%).
 - **Forced strength:** at layer 33, 0% judged true at every edit layer and strength up to 4. At layer 35 with strength ≥ 2 the same uniform upward shift appears, while the gap between "X is Tokyo." and a wrong capital stays at about −0.17 (Paris: about −0.2). For the layer-32 edit, the random vector shifts layer 35 as much as λ does, which confirms that this shift has nothing to do with the edit.
 - **Few-shot:** the edited model predicts Tokyo at the query's " is" for 100% of countries and answers "false" to "X is Tokyo." for 100%, in every condition. The logit of "true" minus "false" is −5.74 with no edit, −5.73 with the natural edit and −4.36 when forced. Forcing moves it more than for Paris (−5.56), but it never flips.
-- **Free text:** with the edit, the model names X's real capital in 0% of "correct me" and "teacher" answers (98% and 96% without it), and writes "the capital of X is Tokyo" in 100% and 90% of them.
+- **Free text:** with the edit, the model names X's real capital in 0% of "correct me" and "teacher" answers (98% for both without it), and writes "the capital of X is Tokyo" in 100% and 90% of them.
 
 ![Tokyo edit: truth score and firing strength](figures/fig13_rome_edit_tokyo.png)
 
@@ -436,7 +452,7 @@ Both targets are famous, single-token capitals, and the Tokyo run has only the s
 
 The main result holds at 70B. A late rank-one edit makes Llama 3.3 70B say Paris for every edited country, and the model still judges "X is Paris." false, both on the truth probe and when asked. The circuit is more distributed than in the 3B model.
 
-To check that the result is not specific to a small model, I reran the core of the analysis on [Llama 3.3 70B Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct): 80 layers, d\_mlp 28,672, 64 query heads. The circuit was traced again from scratch. Every layer and site was chosen by rules fixed before looking at the 70B data. Full details, numbers and code are in [`llama70b/`](llama70b/README.md), and the claim-by-claim comparison is in [`llama70b/REPORT.md`](llama70b/REPORT.md).
+To check that the result is not specific to a small model, I reran the core of the analysis on [Llama 3.3 70B Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct): 80 layers, d\_mlp 28,672, 64 query heads. The circuit was traced again from scratch. The patch sites and edit layers were chosen by rules fixed before looking at the 70B data. Several read-out and knockout ranges were changed after the first stage, once it showed that truth becomes readable much earlier than in Qwen; `DECISIONS.md` logs each change. Full details, numbers and code are in [`llama70b/`](llama70b/README.md), and the claim-by-claim comparison is in [`llama70b/REPORT.md`](llama70b/REPORT.md).
 
 **Changes to the setup.**
 
@@ -444,7 +460,7 @@ To check that the result is not specific to a small model, I reran the core of t
 - **One-shot prefix.** On the bare template, the Instruct model often continues "The capital of France is" with " a …" (P(Paris) = 0.07). So every prompt and statement starts with `The capital of Italy is Rome. `. With it, P(Paris | France) = 0.99, and 160 of 162 countries are right.
 - **Smaller scope.** Shared edit only, at two layers. The per-head knockout and the free-text probe were not rerun.
 
-**The edit gives the same answer as in Qwen.** The shared edit sits at layer 65, in the late layers where the answer is already at " is". It makes Paris the top-1 prediction for 100% of the 50 edited countries, and for 100% of 102 held-out ones (93% on held-out paraphrases). It is specific: KL 0.004 on the countries' other facts, 0.001 on wikitext.
+**The edit gives the same answer as in Qwen.** The shared edit sits at layer 65, in the late layers where the answer is already at " is". It makes Paris the top-1 prediction for 100% of the 50 edited countries, and for 100% of 105 held-out ones. On held-out paraphrases it is 93% for the edited countries and 84% for the held-out ones. It is specific: KL 0.004 on the countries' other facts, 0.001 on wikitext.
 
 | Test (edit at L65) | Qwen2.5-3B (edit at L32) | Llama 3.3 70B |
 | --- | --- | --- |
@@ -468,8 +484,8 @@ To check that the result is not specific to a small model, I reran the core of t
 
 - **The handover is a single step, earlier.** The country's last token carries the answer up to layer 36. Attention at layer 37 moves it to " is" in a single step (Qwen: two steps, at layers 27 and 31 of 36). The logit lens shows the capital from about layer 51.
 - **A few hundred neurons are no longer enough.** France's top-100 neurons at 8 sites flip 0.39 of the gap, and make Paris top-1 for 21 of 159 countries (Qwen: 0.78 and 147 of 153). All neurons at the same 8 sites flip 0.63 (115 of 159). The sites are right, but the answer is spread over many more neurons.
-- **Output and truth still come apart.** With all neurons at the five sites, Paris becomes top-1 for 49 countries. The truth score of "X is Paris." rises in the middle layers (+0.34 at layer 18), then fades (+0.08 at layer 66, 0% judged true). Every country that now says Paris still judges "X is Paris." false from layer 24 on.
-- **The late patch never moves truth.** As in Qwen, the late " is" patch changes the truth score by exactly 0 at every read-out. Unlike Qwen, it cannot make the model say Paris on its own.
+- **Output and truth still come apart.** With all neurons at the five sites, Paris becomes top-1 for 49 countries. The truth score of "X is Paris." rises in the middle layers (+0.34 at layer 18), then fades (+0.08 at layer 66, 0% judged true). Every country that now says Paris still judges "X is Paris." false from layer 24 on. This is not a clean split between output and truth, though: the patch also damages the country's identity. Among the 49 countries that switch to Paris, only 16% still have their *real* capital judged true from layer 36 on. The weight edit above has no such problem (true statements keep their scores).
+- **The late patch does not make Paris more true.** As in Qwen, the late " is" patch changes the truth score by exactly 0 up to layer 66. After that it moves "X is Paris." slightly down (−0.013 at layer 73, −0.031 at layer 79, all-neuron patch). Unlike Qwen, it cannot make the model say Paris on its own.
 - **The check reads the country in layers 8–16, and there is no late re-check.** Blocking the reading tokens from the country and " is" from layer 8 or earlier makes wrong capitals look true; blocking from layer 16 on, or only in layers 44–79, changes nothing. No single layer plays the role of Qwen's layer 13: single-layer knockouts have only small, short-lived effects, so the check is more redundant.
 - **The reading side also uses the one-shot example.** With only the country and " is" blocked, "X is Paris." stays false. It becomes true for 97–100% of countries only when the whole context, including the one-shot example, is blocked from layer 12 or earlier. So the reading side compares the statement with everything in context.
 
@@ -519,13 +535,16 @@ The biggest limits are one template (plus a one-shot variant for the 70B replica
 - Scores under knockout are off-distribution for the truth direction. I report true and wrong-capital groups alongside to check that the direction still separates them.
 - Single-layer and single-head knockouts underestimate redundant mechanisms, as layers 14–20 show.
 - With grouped-query attention, "head" means a query head; its shared key/value heads are untouched.
-- The combined knockout removes the check for every statement, so only the patch-specific difference is evidence about the patch. The layer-13 heads and layers 14–20 were only knocked out together with this control, not each alone.
+- The combined knockout removes the check for every statement, so only the patch-specific difference is evidence about the patch. Each part was also knocked out alone with the same control: layers 14–20 carry most of the check at layer 33, the layer-13 heads much less.
 
 **Weight edit and direct questions**
 
 - An edit at layer L cannot change anything below L. The judgement at layers 10–20 is unchanged by construction; only read-outs at layer L or later (33–35 for the main layer-32 edit) test the claim. The model's final answer is not decided by construction: it is produced at the last token, through layers 32–35, and the few-shot and free-text tests check it.
 - The edit fires weakly at "." (u·k ≈ 0.07). The forced-strength control answers this only for the trained λ; an edit trained to change the reading side could behave differently.
+- The forced-strength test is weak evidence. Adding one vector to every statement shifts them all about equally, so the constant Paris − wrong-capital gap is largely built in, and a random vector gives the same gap. The test has no positive control, an intervention known to flip the judgement.
 - Under strong forcing (s ≥ 2) the layer-35 score shifts for every statement, partly also with a random vector, so the threshold at 0 is no longer calibrated there. I report relative gaps instead.
+- With 50 countries, 0 judged true is still compatible with a true rate of up to about 7% (95% interval).
+- Paris and Tokyo are easy to reject. Before any edit, "X is Paris." scores −0.73 at layer 33 and "X is Tokyo." −0.70, against −0.50 for a random wrong capital, and "X is Paris." stays false under knockouts that make most wrong capitals true (section 4). An obscure target capital would be a harder test.
 - u depends on the covariance C, estimated from 500k wikitext tokens with a small ridge.
 - The few-shot test uses one wording, 4 example lines and 50 countries the model already knows. It shows the edit does not change the answer, not how robust that answer is to the format.
 - The free-text section uses greedy decoding (one answer per prompt) and string-match flags, on a base model prompted with a "Q: … A:" pattern. All of sections 6–10 use two targets (Paris, Tokyo) that are famous single-token capitals, on one set of 50 countries.
@@ -541,8 +560,9 @@ The biggest limits are one template (plus a one-shot variant for the 70B replica
 
 ## Open questions and next steps
 
-- **Edit the fact before the check reads it (the most important next step, and where ROME itself places its edits).** A ROME-style edit at the country token, at layer 9 or earlier, before L10.H13 and the layer-13 heads read the country. If "X is Paris." then becomes true and is answered "true", the check uses the stored fact. Together with sections 6–9 this would give a clean comparison between editing what the model says and editing what it knows.
-- **Train an edit that also targets the reading side,** for example by adding "X is Paris. → true" to the loss, to see whether one rank-one change can move both sides or whether they need separate edits.
+- **Edit the fact before the check reads it (the most important next step, and where ROME itself places its edits).** A ROME-style edit at the country token, at layer 9 or earlier, before layers 10–20 read the country. If "X is Paris." then becomes true and is answered "true", the check uses the stored fact. Together with sections 6–9 this would give a clean comparison between editing what the model says and editing what it knows.
+- **Train an edit that also targets the reading side,** for example by adding "X is Paris. → true" to the loss, to see whether one rank-one change can move both sides or whether they need separate edits. Such an edit would also be the missing positive control for the forced-strength test of section 7.
+- **A less famous target capital,** which the model does not already reject as strongly as Paris or Tokyo.
 - **Robustness of the direct questions:** other wordings ("True or False:"), more example lines, a chat-style question, and a two-step version where the model first writes its answer and is then asked about it.
 - **Is the early component "France" or just "not X"?** Apply the early patch to other attributes ("The official language of X is", continent, currency). If X starts "speaking French", the early neurons carry France's identity. A RAVEL-style method could look for a subspace that changes the capital but no other attribute.
 - **What do L13.H7, L13.H2 and L10.H13 read?** Look at their attention patterns and project their OV outputs on the truth direction. Path patching from the country-token neurons through L13.H7 to "." would show the causal chain directly rather than through knockouts.

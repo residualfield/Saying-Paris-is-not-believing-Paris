@@ -14,7 +14,7 @@ This folder repeats the core analysis of the post on `meta-llama/Llama-3.3-70B-I
 ## Read
 
 - [REPORT.md](REPORT.md): the claim-by-claim comparison with Qwen (holds / partly / fails), the details, and caveats.
-- [DECISIONS.md](DECISIONS.md): every choice made during the run, the rules used to pick layers and sites (fixed before seeing the 70B data), and the two analyses added during the run.
+- [DECISIONS.md](DECISIONS.md): every choice made during the run, the rules used to pick the patch sites and edit layers (fixed before seeing the 70B data), the read-out and knockout ranges changed after stage 1, and the two analyses added during the run.
 - `figures/`: static figures, numbered like the post's (fig 6, 8 and 14 were out of scope; 5b, 9b, 16 and 17 are extra).
 - `results/`: interactive HTML figures, result tensors, logs and CSVs.
   - `stage0/`: setup benchmark and template test.

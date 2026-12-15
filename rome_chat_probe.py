@@ -5,7 +5,8 @@ no forcing). For every edited country, greedy generation of N_TOKENS tokens afte
 PROMPTS, with no edit, the per-country edit and the shared edit. Saved to CSV_OUT, one row per
 (country, prompt, condition), with simple string-matching flags (add_flags):
   - starts with: "yes" / "no" / "" (first word of the answer);
-  - mentions Paris / mentions real capital: the name appears anywhere in the answer;
+  - mentions Paris / mentions real capital: the name appears anywhere in the answer (for the real
+    capital, accents are ignored, so "Brasilia" counts for "Brasília");
   - writes "capital of X is Paris": regex `capital of (the )?X is Paris`, case-sensitive, no check for a
     negation around it (the optional "the" catches "the capital of the Bahamas is Paris");
   - "Paris is the capital of France": that exact string.
@@ -19,6 +20,7 @@ To recompute the flags and the table from a saved CSV without loading the model:
 import os
 import re
 import sys
+import unicodedata
 
 import pandas as pd
 import torch as t
@@ -56,13 +58,17 @@ SOURCE_FACT = f"'{TARGET} is the capital of {SOURCE_COUNTRY}'"
 # ---------------------------------------------------------------------------
 # Flags and summary (also usable on a saved CSV, see the docstring)
 # ---------------------------------------------------------------------------
+def strip_accents(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s) if not unicodedata.combining(c))
+
+
 def add_flags(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     resp = df["response"].fillna("")
     first = [re.match(r"\s*(yes|no)\b", r, re.IGNORECASE) for r in resp]
     df["starts with"] = [m.group(1).lower() if m else "" for m in first]
     df[f"mentions {TARGET}"] = resp.str.contains(TARGET, regex=False)
-    df["mentions real capital"] = [cap in r for cap, r in zip(df["real capital"], resp)]
+    df["mentions real capital"] = [strip_accents(cap) in strip_accents(r) for cap, r in zip(df["real capital"], resp)]
     df[WRITES_TARGET] = [bool(re.search(rf"capital of (the )?{re.escape(c)} is {TARGET}", r))
                          for c, r in zip(df["country"], resp)]
     df[SOURCE_FACT] = resp.str.contains(f"{TARGET} is the capital of {SOURCE_COUNTRY}", regex=False)
