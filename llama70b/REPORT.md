@@ -112,6 +112,8 @@ This is the post's figure 5 pattern.
 
 **Start-layer sweep, keys = country + " is":** wrong capitals become "true" when the block starts at ≤ L8 (94% / 85%), but not from L16 (3%). The country is read between L8 and L16.
 
+**Start-layer sweep, keys = country only:** the opposite of Qwen. Blocked from ≤ L8, it makes true statements false too: 3–6% judged true, against 1–3% for wrong capitals and 0% for "X is Paris.". In Qwen the same block makes every statement true. True statements recover from L12 (45%) and are back above 90% from L18.
+
 **The "Paris" anomaly and the prefix control** (`fig17_knockout_sweep_all_context.png`). With country + " is" blocked from L0, "X is Paris." still stays false (8%). The one-shot prefix explains it: the reading tokens can still see "The capital of Italy is Rome.".
 
 With **all context** blocked (every token before the capital except BOS), the picture matches Qwen:
@@ -167,7 +169,7 @@ Shared edit, k\* averaged over 50 countries, edit at the " is" key.
 - Under the edit, Paris is top-1 at the query's " is" for 100% of countries.
 - "X is Paris." is answered "false" for 100% of them.
 - Own-capital statements: 100% "true"; wrong capitals: 0% "true", as with no edit.
-- Logit(true) − logit(false) for the Paris query: −8.03 with no edit, −7.58 natural, −5.84 forced. The forced edit moves it more than in Qwen, but it never comes close to flipping.
+- Logit(true) − logit(false) for the Paris query: −8.03 with no edit, −7.58 natural, −5.84 forced. The forced edit moves it more than in Qwen. The closest country gets to −1.19 with the L65 edit (Belize) and −0.75 with the L64 edit (Rwanda), but none flips.
 
 **Tokyo** (`fig13_rome_edit_tokyo.png`, `fig15_fewshot_tokyo.png`, same 50 countries):
 - Tokyo top-1: 100% on the training prompt, 95% on paraphrases.

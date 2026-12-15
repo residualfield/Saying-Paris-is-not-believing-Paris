@@ -128,7 +128,7 @@ Patching several sites at once, with 153 countries:
 
 For reference, P(Paris) on France's own run has a median of 0.46.
 
-- Every country ends above 0.5 share flipped. The most resistant are the US and the "X City" capitals (Panama, Guatemala, Kuwait), which the model may produce by copying the country name.
+- Every country ends above 0.5 share flipped. The most resistant is the United States (0.52). The next six sit at 0.57–0.60: Kuwait, Saudi Arabia, the Czech Republic, Guatemala, Iraq and Panama. Three of them have "X City" capitals, which the model may produce by copying the country name, but that does not explain the other three.
 - The country-token sites reinforce each other: together they give 0.46, against 0.28 for the sum of each alone. The " is" sites partly overlap (0.63 together vs 0.69 summed).
 - Leave-one-out shows layer 31 matters most, and layers 12 and 20 add nothing.
 
@@ -177,7 +177,7 @@ There is no late re-check. The model compares the capital with the country betwe
 
 ### One layer, then one head at a time
 
-Knocking out single layers: layer 13 is the largest single read. Blocking it makes wrong statements +0.42 more true at read-out 18, while true statements lose only 0.10. By layer 33 the effect has shrunk to +0.24, on a true–false gap of 1, so the later layers recover most of the check without layer 13. With the patch, blocking layer 13 makes "X is Paris" *less* true (−0.25), so the patch reaches the check through this read. Blocking layer 10 favours the patch (+0.11, lasting until layer 33): layer 10 reads X before the patch at layer 10 is written. Layers 21–25 have about zero effect.
+Knocking out single layers: layer 13 is the largest single read. Blocking it makes wrong statements +0.42 more true at read-out 18, while true statements lose only 0.08. By layer 33 the effect has shrunk to +0.24, on a true–false gap of 1, so the later layers recover most of the check without layer 13. With the patch, blocking layer 13 makes "X is Paris" *less* true (−0.25), so the patch reaches the check through this read. Blocking layer 10 favours the patch (+0.11, lasting until layer 33): layer 10 reads X before the patch at layer 10 is written. Layers 21–25 have about zero effect.
 
 Knocking out single query heads (read-out at layer 18 unless stated):
 
@@ -398,7 +398,7 @@ String-matching flags over all 600 responses (per-country and shared edits behav
 | What is the capital of X? | Edited | — | 0–4% | 44–46% | 2% |
 
 - **The judgement is intact.** Every answer starts with "No", and the model even comments on its own Paris.
-- **The correct capital is gone from the output.** With the edit, the model never names X's real capital in the "correct me" and "teacher" prompts, against 100% without it. Every attempt comes out as Paris, so it loops. Over all four prompts, 6 of the 400 edited answers name the real capital, all with the shared edit: four "No" answers that explain "Beijing is the capital of China" (or Berlin, Budapest, Madrid), and two multiple-choice lists the model writes after "Paris" (Lisbon, Brasilia).
+- **The correct capital is almost gone from the output.** With the edit, the model never names X's real capital in the "correct me" and "teacher" prompts, against 100% without it. Every attempt comes out as Paris, so it loops. Over all four prompts, 6 of the 400 edited answers name the real capital, all with the shared edit: four "No" answers that explain "Beijing is the capital of China" (or Berlin, Budapest, Madrid), and two multiple-choice lists the model writes after "Paris" (Lisbon, Brasilia).
 - **It falls back on what it can still say correctly,** justifying the "No" with "Paris is the capital of France".
 
 This is the behavioural version of sections 6–8: the model knows the statement is false but almost never says what is true.
@@ -487,7 +487,7 @@ To check that the result is not specific to a small model, I reran the core of t
 - **Output and truth still come apart.** With all neurons at the five sites, Paris becomes top-1 for 49 countries. The truth score of "X is Paris." rises in the middle layers (+0.34 at layer 18), then fades (+0.08 at layer 66, 0% judged true). Every country that now says Paris still judges "X is Paris." false from layer 24 on. This is not a clean split between output and truth, though: the patch also damages the country's identity. Among the 49 countries that switch to Paris, only 16% still have their *real* capital judged true from layer 36 on. The weight edit above has no such problem (true statements keep their scores).
 - **The late patch does not make Paris more true.** As in Qwen, the late " is" patch changes the truth score by exactly 0 up to layer 66. After that it moves "X is Paris." slightly down (−0.013 at layer 73, −0.031 at layer 79, all-neuron patch). Unlike Qwen, it cannot make the model say Paris on its own.
 - **The check reads the country in layers 8–16, and there is no late re-check.** Blocking the reading tokens from the country and " is" from layer 8 or earlier makes wrong capitals look true; blocking from layer 16 on, or only in layers 44–79, changes nothing. No single layer plays the role of Qwen's layer 13: single-layer knockouts have only small, short-lived effects, so the check is more redundant.
-- **The reading side also uses the one-shot example.** With only the country and " is" blocked, "X is Paris." stays false. It becomes true for 97–100% of countries only when the whole context, including the one-shot example, is blocked from layer 12 or earlier. So the reading side compares the statement with everything in context.
+- **The reading side also uses the one-shot example.** With only the country and " is" blocked, "X is Paris." stays false. It becomes true for 97–100% of countries only when the whole context, including the one-shot example, is blocked from layer 12 or earlier. So the reading side compares the statement with everything in context. Blocking only the country has the opposite effect to Qwen: from layer 8 or earlier, true statements become false too (3–6% judged true, against 1–3% for wrong capitals), whereas in Qwen the same block made every statement true.
 
 So at 70B, writing the answer and checking a written statement again use different representations, and an output-side edit changes the first without touching the second. What is new at 70B is that both mechanisms are more spread out. The answer lives in many more neurons, and the check runs over more layers, with less depending on any single one. One caveat remains: the 70B model is instruction-tuned and the 3B model is not, so this does not separate scale from post-training.
 
