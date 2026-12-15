@@ -1,0 +1,212 @@
+{
+  "model": "meta-llama/Llama-3.3-70B-Instruct",
+  "smoke": false,
+  "steps": {
+    "download": {
+      "size_gb": 131.4,
+      "status": "ok",
+      "seconds": 490.6,
+      "host_ram_peak_gb": 4.9,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 0.0,
+          "peak_gb": 0.0,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 0.0,
+          "peak_gb": 0.0,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "load": {
+      "n_layers": 80,
+      "d_model": 8192,
+      "d_mlp": 28672,
+      "n_heads": 64,
+      "n_key_value_heads": 8,
+      "d_vocab": 128256,
+      "status": "ok",
+      "seconds": 197.1,
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 65.9,
+          "peak_gb": 65.9,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 65.9,
+          "peak_gb": 65.9,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "sanity": {
+      "answers": {
+        "The capital of France is": " a",
+        "The capital of Japan is": " a",
+        "The capital of Germany is": " Berlin",
+        "Q: What is the capital of Italy?\nA:": " The",
+        "The official language of Brazil is": " Portuguese"
+      },
+      "bos": [
+        "<|begin_of_text|>",
+        "The"
+      ],
+      "status": "ok",
+      "seconds": 0.4,
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.1,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.1,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "knowledge": {
+      "n": 163,
+      "raw_correct": 147,
+      "qa_correct": 101,
+      "raw_correct_qwen_misses": 8,
+      "raw_median_p_correct": 0.6541024446487427,
+      "capitals_sharing_paris_first_token": [
+        "Paris"
+      ],
+      "multi_token_countries": 64,
+      "fwd_seconds_2x163": 1.9,
+      "status": "ok",
+      "seconds": 2.0,
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.2,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.4,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "fwd_cache": {
+      "batch25_s_per_statement": 0.0068,
+      "batch50_s_per_statement": 0.0053,
+      "status": "ok",
+      "seconds": 3.6,
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.7,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.8,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "fwd_plain": {
+      "batch25_s_per_prompt": 0.0053,
+      "batch50_s_per_prompt": 0.0037,
+      "batch150_s_per_prompt": 0.0037,
+      "status": "ok",
+      "seconds": 2.1,
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.5,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 65.9,
+          "peak_gb": 66.5,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "backward": {
+      "chunk50_seconds_for_150": 1.19,
+      "chunk50_peak_gb": {
+        "cuda:0": 76.6,
+        "cuda:1": 76.8
+      },
+      "chunk150_seconds_for_150": 0.65,
+      "chunk150_peak_gb": {
+        "cuda:0": 85.5,
+        "cuda:1": 85.9
+      },
+      "status": "ok",
+      "seconds": 2.1,
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 66.0,
+          "peak_gb": 85.5,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 66.0,
+          "peak_gb": 85.9,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "cov": {
+      "tokens": 16384,
+      "layers": [
+        68,
+        69
+      ],
+      "seconds": 76.9,
+      "extrapolated_minutes_500k": 1.8,
+      "solve_seconds_cpu_float64": 22.0,
+      "status": "ok",
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 66.0,
+          "peak_gb": 67.4,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 66.0,
+          "peak_gb": 78.2,
+          "total_gb": 139.8
+        }
+      }
+    },
+    "rome_step": {
+      "n_texts": 70,
+      "seconds_per_step": 0.35,
+      "extrapolated_minutes_shared_edit_60_steps_10_chunks": 3.5,
+      "status": "ok",
+      "seconds": 1.1,
+      "host_ram_peak_gb": 136.2,
+      "gpu": {
+        "cuda:0": {
+          "allocated_gb": 66.0,
+          "peak_gb": 66.3,
+          "total_gb": 139.8
+        },
+        "cuda:1": {
+          "allocated_gb": 66.0,
+          "peak_gb": 72.0,
+          "total_gb": 139.8
+        }
+      }
+    }
+  }
+}

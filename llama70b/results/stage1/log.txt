@@ -1,0 +1,9 @@
+=== 2026-12-15T19:12:07Z start capitals_sanity_checks ===
+=== 2026-12-15T19:30:56Z capitals_sanity_checks ok after 18.8 min ===
+=== 2026-12-15T19:30:56Z start layer_finder ===
+=== 2026-12-15T19:30:59Z layer_finder ok after 0.0 min ===
+=== 2026-12-15T19:30:59Z start clean_corrupted ===
+=== 2026-12-15T19:48:03Z clean_corrupted ok after 17.1 min ===
+=== 2026-12-15T19:48:03Z start patch_top_neurons ===
+=== 2026-12-15T19:54:50Z patch_top_neurons ok after 6.8 min ===
+=== 2026-12-15T19:54:50Z ALL DONE: 4/4 ok ===

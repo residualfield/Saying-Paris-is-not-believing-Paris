@@ -1,0 +1,158 @@
+dest_country,dest_capital,dest_id,src_country,src_capital,src_id,n_tok
+Kuwait,Kuwait City,57111,Austria,Vienna,47387,1
+Austria,Vienna,47387,Venezuela,Caracas,3341,1
+Venezuela,Caracas,3341,Laos,Vientiane,650,1
+Laos,Vientiane,650,Bangladesh,Dhaka,44327,1
+Bangladesh,Dhaka,44327,Belize,Belmopan,7984,1
+Belize,Belmopan,7984,Estonia,Tallinn,42202,1
+Estonia,Tallinn,42202,Guatemala,Guatemala City,63078,1
+Guatemala,Guatemala City,63078,Honduras,Tegucigalpa,350,1
+Honduras,Tegucigalpa,350,Madagascar,Antananarivo,6898,1
+Madagascar,Antananarivo,6898,India,New Delhi,1561,1
+India,New Delhi,1561,Niger,Niamey,22652,1
+Niger,Niamey,22652,Samoa,Apia,5345,1
+Samoa,Apia,5345,Azerbaijan,Baku,426,1
+Azerbaijan,Baku,426,Ireland,Dublin,33977,1
+Ireland,Dublin,33977,Iraq,Baghdad,56318,1
+Iraq,Baghdad,56318,Thailand,Bangkok,60116,1
+Thailand,Bangkok,60116,Ecuador,Quito,1229,1
+Ecuador,Quito,1229,Russia,Moscow,23223,1
+Russia,Moscow,23223,Germany,Berlin,20437,1
+Germany,Berlin,20437,Greece,Athens,46926,1
+Greece,Athens,46926,Philippines,Manila,57664,1
+Philippines,Manila,57664,Kosovo,Pristina,2394,1
+Kosovo,Pristina,2394,Portugal,Lisbon,81801,1
+Portugal,Lisbon,81801,Spain,Madrid,25048,1
+Spain,Madrid,25048,Uganda,Kampala,72044,1
+Uganda,Kampala,72044,Angola,Luanda,18866,1
+Angola,Luanda,18866,Ghana,Accra,11683,1
+Ghana,Accra,11683,Norway,Oslo,58958,1
+Norway,Oslo,58958,Argentina,Buenos Aires,69173,1
+Argentina,Buenos Aires,69173,Zimbabwe,Harare,5340,1
+Zimbabwe,Harare,5340,Georgia,Tbilisi,350,1
+Georgia,Tbilisi,350,Poland,Warsaw,73276,1
+Poland,Warsaw,73276,Guinea,Conakry,1221,1
+Guinea,Conakry,1221,Denmark,Copenhagen,64161,1
+Denmark,Copenhagen,64161,Nepal,Kathmandu,33995,1
+Nepal,Kathmandu,33995,Sweden,Stockholm,53182,1
+Sweden,Stockholm,53182,Turkey,Ankara,71344,1
+Turkey,Ankara,71344,Slovakia,Bratislava,3320,1
+Slovakia,Bratislava,3320,Mongolia,Ulaanbaatar,549,1
+Mongolia,Ulaanbaatar,549,Pakistan,Islamabad,92532,1
+Pakistan,Islamabad,92532,Ethiopia,Addis Ababa,2758,1
+Ethiopia,Addis Ababa,2758,Morocco,Rabat,36824,1
+Morocco,Rabat,36824,Chad,N'Djamena,452,1
+Chad,N'Djamena,452,Zambia,Lusaka,445,1
+Zambia,Lusaka,445,Armenia,Yerevan,816,1
+Armenia,Yerevan,816,Qatar,Doha,423,1
+Qatar,Doha,423,Oman,Muscat,5444,1
+Oman,Muscat,5444,Latvia,Riga,432,1
+Latvia,Riga,432,Peru,Lima,63053,1
+Peru,Lima,63053,Albania,Tirana,83655,1
+Albania,Tirana,83655,Uruguay,Montevideo,9995,1
+Uruguay,Montevideo,9995,Mexico,Mexico City,12550,1
+Mexico,Mexico City,12550,Bahamas,Nassau,73002,1
+Bahamas,Nassau,73002,Serbia,Belgrade,7984,1
+Serbia,Belgrade,7984,Cameroon,Yaoundé,40484,1
+Cameroon,Yaoundé,40484,Afghanistan,Kabul,87645,1
+Afghanistan,Kabul,87645,Iran,Tehran,53795,1
+Iran,Tehran,53795,Australia,Canberra,69890,1
+Australia,Canberra,69890,Romania,Bucharest,34378,1
+Romania,Bucharest,34378,Finland,Helsinki,77434,1
+Finland,Helsinki,77434,Jordan,Amman,3383,1
+Jordan,Amman,3383,Fiji,Suva,17360,1
+Fiji,Suva,17360,France,Paris,12366,1
+France,Paris,12366,Cambodia,Phnom Penh,2405,1
+Cambodia,Phnom Penh,2405,Brazil,Brasília,62224,1
+Brazil,Brasília,62224,Croatia,Zagreb,89718,1
+Croatia,Zagreb,89718,Libya,Tripoli,27852,1
+Libya,Tripoli,27852,Malta,Valletta,4196,1
+Malta,Valletta,4196,Japan,Tokyo,27286,1
+Japan,Tokyo,27286,Tunisia,Tunis,95777,1
+Tunisia,Tunis,95777,Lithuania,Vilnius,64749,1
+Lithuania,Vilnius,64749,Iceland,Reykjavík,49312,1
+Iceland,Reykjavík,49312,Cuba,Havana,86975,1
+Cuba,Havana,86975,Belgium,Brussels,38269,1
+Belgium,Brussels,38269,Bahrain,Manama,2418,1
+Bahrain,Manama,2418,Belarus,Minsk,386,1
+Belarus,Minsk,386,Algeria,Algiers,82299,1
+Algeria,Algiers,82299,Canada,Ottawa,33266,1
+Canada,Ottawa,33266,Kenya,Nairobi,97625,1
+Kenya,Nairobi,97625,Rwanda,Kigali,735,1
+Rwanda,Kigali,735,Bulgaria,Sofia,79663,1
+Bulgaria,Sofia,79663,Hungary,Budapest,70695,1
+Hungary,Budapest,70695,Mali,Bamako,56107,1
+Mali,Bamako,56107,Somalia,Mogadishu,61021,1
+Somalia,Mogadishu,61021,Jamaica,Kingston,63569,1
+Jamaica,Kingston,63569,Cyprus,Nicosia,452,1
+Cyprus,Nicosia,452,Nicaragua,Managua,2418,1
+Nicaragua,Managua,2418,Liberia,Monrovia,3206,1
+Liberia,Monrovia,3206,Slovenia,Ljubljana,445,1
+Slovenia,Ljubljana,445,Vietnam,Hanoi,473,1
+Vietnam,Hanoi,473,Lebanon,Beirut,95411,1
+Lebanon,Beirut,95411,Haiti,Port-au-Prince,5896,1
+Haiti,Port-au-Prince,5896,Syria,Damascus,58123,1
+Syria,Damascus,58123,Colombia,Bogotá,42648,1
+Colombia,Bogotá,42648,Panama,Panama City,49136,1
+Panama,Panama City,49136,China,Beijing,27647,1
+China,Beijing,27647,Kuwait,Kuwait City,57111,1
+El Salvador,San Salvador,5960,United States,"Washington, D.C.",6652,2
+United States,"Washington, D.C.",6652,Togo,Lomé,445,2
+Togo,Lomé,445,Cape Verde,Praia,41465,2
+Cape Verde,Praia,41465,North Korea,Pyongyang,61159,2
+North Korea,Pyongyang,61159,Namibia,Windhoek,22862,2
+Namibia,Windhoek,22862,Senegal,Dakar,25673,2
+Senegal,Dakar,25673,Sierra Leone,Freetown,435,2
+Sierra Leone,Freetown,435,Dominican Republic,Santo Domingo,77737,2
+Dominican Republic,Santo Domingo,77737,New Zealand,Wellington,57104,2
+New Zealand,Wellington,57104,Saudi Arabia,Riyadh,90890,2
+Saudi Arabia,Riyadh,90890,Gabon,Libreville,5806,2
+Gabon,Libreville,5806,Solomon Islands,Honiara,16958,2
+Solomon Islands,Honiara,16958,North Macedonia,Skopje,4923,2
+North Macedonia,Skopje,4923,Mauritania,Nouakchott,60287,2
+Mauritania,Nouakchott,60287,United Kingdom,London,7295,2
+United Kingdom,London,7295,Suriname,Paramaribo,7136,2
+Suriname,Paramaribo,7136,Tonga,Nukuʻalofa,452,2
+Tonga,Nukuʻalofa,452,Mozambique,Maputo,5135,2
+Mozambique,Maputo,5135,Paraguay,Asunción,1666,2
+Paraguay,Asunción,1666,Guyana,Georgetown,66039,2
+Guyana,Georgetown,66039,Barbados,Bridgetown,32437,2
+Barbados,Bridgetown,32437,Andorra,Andorra la Vella,1628,2
+Andorra,Andorra la Vella,1628,Grenada,St. George's,800,2
+Grenada,St. George's,800,Gambia,Banjul,23565,2
+Gambia,Banjul,23565,Bhutan,Thimphu,666,2
+Bhutan,Thimphu,666,Costa Rica,San José,5960,2
+Costa Rica,San José,5960,Malawi,Lilongwe,41578,2
+Malawi,Lilongwe,41578,Marshall Islands,Majuro,31779,2
+Marshall Islands,Majuro,31779,Mauritius,Port Louis,5896,2
+Mauritius,Port Louis,5896,Brunei,Bandar Seri Begawan,17366,2
+Brunei,Bandar Seri Begawan,17366,Dominica,Roseau,16344,2
+Dominica,Roseau,16344,South Sudan,Juba,622,2
+South Sudan,Juba,622,Uzbekistan,Tashkent,350,2
+Uzbekistan,Tashkent,350,Maldives,Malé,8560,2
+Maldives,Malé,8560,Saint Lucia,Castries,11514,2
+Saint Lucia,Castries,11514,Tuvalu,Funafuti,16457,2
+Tuvalu,Funafuti,16457,Czech Republic,Prague,68389,2
+Czech Republic,Prague,68389,Botswana,Gaborone,480,2
+Botswana,Gaborone,480,El Salvador,San Salvador,5960,2
+Turkmenistan,Ashgabat,14937,Seychelles,Victoria,23225,3
+Seychelles,Victoria,23225,Comoros,Moroni,8613,3
+Comoros,Moroni,8613,Kyrgyzstan,Bishkek,426,3
+Kyrgyzstan,Bishkek,426,Tajikistan,Dushanbe,423,3
+Tajikistan,Dushanbe,423,Central African Republic,Bangui,17343,3
+Central African Republic,Bangui,17343,Liechtenstein,Vaduz,93212,3
+Liechtenstein,Vaduz,93212,Micronesia,Palikir,11165,3
+Micronesia,Palikir,11165,Lesotho,Maseru,386,3
+Lesotho,Maseru,386,Eritrea,Asmara,1666,3
+Eritrea,Asmara,1666,United Arab Emirates,Abu Dhabi,31229,3
+United Arab Emirates,Abu Dhabi,31229,Papua New Guinea,Port Moresby,5896,3
+Papua New Guinea,Port Moresby,5896,Turkmenistan,Ashgabat,14937,3
+Vanuatu,Port Vila,5896,Turkmenistan,Ashgabat,14937,3
+Republic of the Congo,Brazzaville,73411,Timor-Leste,Dili,423,4
+Timor-Leste,Dili,423,Burkina Faso,Ouagadougou,69327,4
+Burkina Faso,Ouagadougou,69327,Trinidad and Tobago,Port of Spain,5896,4
+Trinidad and Tobago,Port of Spain,5896,Guinea-Bissau,Bissau,426,4
+Guinea-Bissau,Bissau,426,Republic of the Congo,Brazzaville,73411,4
+Democratic Republic of the Congo,Kinshasa,31991,Bosnia and Herzegovina,Sarajevo,13951,5
+Bosnia and Herzegovina,Sarajevo,13951,Antigua and Barbuda,St. John's,800,5
+Antigua and Barbuda,St. John's,800,Democratic Republic of the Congo,Kinshasa,31991,5

@@ -1,0 +1,6 @@
+*
+!*.py
+!capitals_full.csv
+!llama_config_smoke1b.json
+!docker/requirements.txt
+!docker/run_stage.sh

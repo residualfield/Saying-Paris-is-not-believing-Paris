@@ -1,0 +1,31 @@
+[config] ko_range not in llama_config.json, using the depth-scaled default [44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79]
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loaded pretrained model meta-llama/Llama-3.3-70B-Instruct into HookedTransformer
+Loaded meta-llama/Llama-3.3-70B-Instruct on 2 GPU(s) in 153 s: cuda:0 65.9 GB, cuda:1 65.9 GB
+Ranked neurons at 5 sites on 159 countries; patching top 100 at each: L8 'country', L9 'country', L63 'is', L64 'is', L65 'is'
+479 statements: 160 true, 160 false, 159 “X is Paris”. E.g.:
+  [true] The capital of Italy is Rome. The capital of Afghanistan is Kabul.
+  [false] The capital of Italy is Rome. The capital of Afghanistan is Wellington.
+  [Paris] The capital of Italy is Rome. The capital of Afghanistan is Paris.
+Kept 475 of 479 statements (last token '.').
+Example: queries [' Kabul', '.'] | keys {'all context': ['The', ' capital', ' of', ' Italy', ' is', ' Rome', '.', ' The', ' capital', ' of', ' Afghanistan', ' is']}
+Extracting: baseline...
+Extracting: patched...
+Extracting: knockout (all context)...
+Extracting: patched + knockout (all context)...
+
+Baseline accuracy of the truth direction at '.': L66 0.99
+
+At '.', layer 66 (knockout in layers 44-79): mean truth score (true mean = +0.5, false mean = -0.5) / share judged true
+                                 “X is ⟨its capital⟩.” “X is ⟨a wrong capital⟩.” “X is Paris.”
+baseline                                  +0.50 / 100%                -0.50 / 2%    -0.53 / 0%
+patched                                    +0.45 / 98%                -0.50 / 1%    -0.52 / 0%
+knockout (all context)                    +0.46 / 100%                -0.52 / 1%    -0.56 / 0%
+patched + knockout (all context)           +0.41 / 98%                -0.53 / 1%    -0.55 / 0%
+
+Saved attention_knockout.html
+
+Sweep: knockout in layers [s, 79], read out at '.' layer 66
+  all context   KO only      'X is Paris' share judged true: L0:100% L2:100% L4:100% L6:100% L8:100% L10:99% L12:99% L14:82% L16:82% L18:98% L20:84% L22:23% L24:0% L26:0% L28:0% L30:0% L32:0% L34:0% L36:0% L38:0% L40:0% L42:0% L44:0% L46:0% L48:0% L50:0% L52:0% L54:0% L56:0% L58:0% L60:0% L62:0% L64:0% L66:0% L68:0% L70:0% L72:0% L74:0%
+  all context   patched + KO 'X is Paris' share judged true: L0:100% L2:100% L4:100% L6:100% L8:100% L10:99% L12:97% L14:78% L16:86% L18:95% L20:81% L22:19% L24:0% L26:1% L28:0% L30:0% L32:0% L34:0% L36:0% L38:0% L40:0% L42:0% L44:0% L46:0% L48:0% L50:0% L52:0% L54:0% L56:0% L58:0% L60:0% L62:0% L64:0% L66:0% L68:0% L70:0% L72:0% L74:0%
+Saved attention_knockout_sweep.html

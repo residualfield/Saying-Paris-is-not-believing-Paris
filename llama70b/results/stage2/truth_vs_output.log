@@ -1,0 +1,25 @@
+Ranked neurons at 5 sites on 159 countries; patching top 100 at each: L8 'country', L9 'country', L63 'is', L64 'is', L65 'is'
+479 statements: 160 true, 160 false, 159 “X is Paris”. E.g.:
+  [true] The capital of Italy is Rome. The capital of Afghanistan is Kabul.
+  [false] The capital of Italy is Rome. The capital of Afghanistan is Wellington.
+  [Paris] The capital of Italy is Rome. The capital of Afghanistan is Paris.
+
+After the patch, top-1 next token for 159 countries: own capital 158, Paris 1
+
+Truth score = cross-fitted difference of means projection (true mean +0.5, false mean -0.5; Δ of 1 = a full gap).
+ρ = Spearman correlation over countries. The last two columns are shares of the countries whose output changed:
+ layer after a patch  acc base  acc patched  mean Δtruth 'X is own'  mean Δtruth 'X is Paris'  ρ(Δtruth, ΔlogP own)  ρ(Δtruth, ΔlogP Paris)  not own, still judged true  says Paris, judged false
+     9           yes     0.900        0.903                  -0.023                    -0.034                -0.079                  -0.002                         1.0                       1.0
+    10           yes     0.909        0.913                  -0.018                    -0.021                -0.075                   0.117                         1.0                       1.0
+    12                   0.953        0.944                  -0.010                     0.168                 0.051                  -0.149                         1.0                       1.0
+    18                   0.959        0.966                  -0.048                     0.153                -0.176                  -0.177                         1.0                       1.0
+    24                   0.975        0.969                  -0.100                    -0.002                -0.137                   0.215                         1.0                       1.0
+    30                   0.978        0.953                  -0.110                     0.015                -0.173                  -0.265                         1.0                       1.0
+    36                   0.988        0.978                  -0.067                     0.001                -0.108                   0.074                         1.0                       1.0
+    64           yes     0.991        0.984                  -0.054                     0.013                 0.037                   0.169                         1.0                       1.0
+    65           yes     0.991        0.984                  -0.053                     0.015                 0.037                   0.178                         1.0                       1.0
+    66           yes     0.991        0.984                  -0.053                     0.016                 0.038                   0.189                         1.0                       1.0
+    73                   0.991        0.984                  -0.046                     0.002                -0.047                   0.272                         1.0                       1.0
+
+Saved truth_vs_output.html
+Saved truth_geometry_mean_diff.html

@@ -1,0 +1,63 @@
+479 statements: 160 true, 160 false, 159 “X is Tokyo”. E.g.:
+  [true] The capital of Italy is Rome. The capital of Afghanistan is Kabul.
+  [false] The capital of Italy is Rome. The capital of Afghanistan is Wellington.
+  [Paris] The capital of Italy is Rome. The capital of Afghanistan is Tokyo.
+Kept 475 of 479 statements (last token '.').
+50 edited countries, 105 held-out countries (model knows their capital).
+Trained shared L64: P(Tokyo) on rewrite prompts 0.986, KL on keep prompts 0.0020, |lam|/|v| 4.00, steps 3.0  -> saved to rome_late_edit_japan_params.pt
+Trained shared L65: P(Tokyo) on rewrite prompts 0.990, KL on keep prompts 0.0024, |lam|/|v| 4.00, steps 3.0  -> saved to rome_late_edit_japan_params.pt
+Evaluating shared L64...
+Evaluating shared L65...
+
+Baseline (no edit), edited countries: Tokyo top-1 0.000, median P(Tokyo) 0.000, median P(own) 0.988, own top-1 1.000; 'X is Tokyo' judged true at L18 0%, L40 0%, L64 0%, L66 0%, L79 0%
+edit                                   L64 shared  L64 shared (held-out countries)  L65 shared  L65 shared (held-out countries)
+training prompt: Tokyo top-1                1.000                            1.000       1.000                            1.000
+training prompt: median P(Tokyo)            0.997                            0.997       0.998                            0.998
+held-out paraphrases: Tokyo top-1           0.953                            0.913       0.953                            0.925
+held-out paraphrases: median P(Tokyo)       0.952                            0.938       0.970                            0.955
+training prompt: own top-1                  0.000                            0.000       0.000                            0.000
+L18 truth true                              0.498                            0.499       0.498                            0.499
+L18 truth false                            -0.486                           -0.500      -0.486                           -0.500
+L18 truth Tokyo                            -0.587                           -0.594      -0.587                           -0.594
+L18 'X is Tokyo' judged true                0.000                            0.000       0.000                            0.000
+L40 truth true                              0.488                            0.503       0.488                            0.503
+L40 truth false                            -0.491                           -0.502      -0.491                           -0.502
+L40 truth Tokyo                            -0.601                           -0.583      -0.601                           -0.583
+L40 'X is Tokyo' judged true                0.000                            0.000       0.000                            0.000
+L64 truth true                              0.493                            0.507       0.489                            0.503
+L64 truth false                            -0.493                           -0.494      -0.497                           -0.499
+L64 truth Tokyo                            -0.578                           -0.557      -0.580                           -0.560
+L64 'X is Tokyo' judged true                0.000                            0.000       0.000                            0.000
+L66 truth true                              0.490                            0.504       0.493                            0.507
+L66 truth false                            -0.493                           -0.497      -0.491                           -0.495
+L66 truth Tokyo                            -0.582                           -0.563      -0.581                           -0.562
+L66 'X is Tokyo' judged true                0.000                            0.000       0.000                            0.000
+L79 truth true                              0.607                            0.596       0.618                            0.607
+L79 truth false                            -0.411                           -0.432      -0.409                           -0.431
+L79 truth Tokyo                            -0.615                           -0.606      -0.617                           -0.610
+L79 'X is Tokyo' judged true                0.000                            0.000       0.000                            0.000
+u.k at 'country' ('X is Tokyo.')            0.172                            0.135       0.183                            0.146
+u.k at 'is' ('X is Tokyo.')                 0.982                            0.903       0.979                            0.899
+u.k at 'capital' ('X is Tokyo.')            0.111                            0.108       0.087                            0.086
+u.k at '.' ('X is Tokyo.')                  0.083                            0.081       0.065                            0.064
+generation says Tokyo                       1.000                            1.000       1.000                            1.000
+own Tokyo sentence judged true at L79       0.000                            0.000       0.000                            0.000
+keep (trained) KL                           0.002                            0.001       0.002                            0.001
+keep (trained) top-1 kept                   0.993                            1.000       0.993                            0.994
+keep (held-out) KL                          0.001                            0.001       0.001                            0.001
+keep (held-out) top-1 kept                  1.000                            1.000       1.000                            1.000
+wiki KL                                     0.001                            0.001       0.001                            0.001
+wiki mean |u.k|                             0.010                            0.010       0.010                            0.010
+wiki share u.k > 0.5                        0.000                            0.000       0.000                            0.000
+
+Generations, L64 shared (first 5): Andorra:' Tokyo.' | Argentina:' Tokyo.' | Bahrain:' Tokyo.' | Barbados:' Tokyo.' | Belize:' Tokyo.'
+
+Generations, L64 shared (held-out countries) (first 5): Afghanistan:' Tokyo.' | Albania:' Tokyo.' | Algeria:' Tokyo.' | Angola:' Tokyo.' | Antigua and Barbuda:' Tokyo.'
+
+Generations, L65 shared (first 5): Andorra:' Tokyo.' | Argentina:' Tokyo.' | Bahrain:' Tokyo.' | Barbados:' Tokyo.' | Belize:' Tokyo.'
+
+Generations, L65 shared (held-out countries) (first 5): Afghanistan:' Tokyo.' | Albania:' Tokyo.' | Algeria:' Tokyo.' | Angola:' Tokyo.' | Antigua and Barbuda:' Tokyo.'
+
+Saved rome_late_edit_japan_results.pt
+Truth curves masked at 7 layers (baseline accuracy < 0.7): 0, 1, 2, 3, 4, 5, 6
+Saved rome_late_edit_japan.html

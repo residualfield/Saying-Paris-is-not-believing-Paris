@@ -1,0 +1,55 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loaded pretrained model meta-llama/Llama-3.3-70B-Instruct into HookedTransformer
+Loaded meta-llama/Llama-3.3-70B-Instruct on 2 GPU(s) in 162 s: cuda:0 65.9 GB, cuda:1 65.9 GB
+159 target countries in 8 length groups: 13 tokens: 96, 14 tokens: 39, 15 tokens: 13, 16 tokens: 5, 17 tokens: 3, 18 tokens: 1, 19 tokens: 1, 20 tokens: 1
+Countries by number of tokens: 1: 96, 2: 39, 3: 13, 4: 5, 5: 3, 6: 1, 7: 1, 8: 1
+Ranking on 159 countries; 0 held out.
+X runs where X's capital (first token) is the top-1 token: 159/159
+Site L8 'country': ranked 28672 neurons
+Site L9 'country': ranked 28672 neurons
+Site L27 'country': ranked 28672 neurons
+Site L34 'country': ranked 28672 neurons
+Site L36 'country': ranked 28672 neurons
+Site L63 'is': ranked 28672 neurons
+Site L64 'is': ranked 28672 neurons
+Site L65 'is': ranked 28672 neurons
+
+LD = logit(first token of own capital) - logit(Paris); share flipped: 0 = no effect, 1 = like the France run. P(Paris) on the France run: 0.986
+
+[all countries, 159 countries]
+                                 sites patched | top share rand share all share | med P(Paris) top       all | Paris top-1 (top/all)
+                                  L8 “country” |     0.002      0.000     0.003 |         4.70e-06  5.34e-06 |          0/159    0/159
+                                  L9 “country” |     0.013      0.000     0.024 |         6.07e-06  8.23e-06 |          0/159    0/159
+                                 L27 “country” |     0.017     -0.000     0.015 |         8.00e-06  8.26e-06 |          0/159    0/159
+                                 L34 “country” |     0.048     -0.000     0.056 |         1.66e-05  2.26e-05 |          0/159    0/159
+                                 L36 “country” |     0.043      0.000     0.053 |         1.63e-05  1.99e-05 |          0/159    0/159
+                                      L63 “is” |     0.004      0.000     0.007 |         5.36e-06  5.70e-06 |          0/159    0/159
+                                      L64 “is” |     0.204      0.000     0.211 |         1.15e-03  1.48e-03 |          0/159    0/159
+                                      L65 “is” |     0.053     -0.000     0.054 |         1.98e-05  1.97e-05 |          0/159    0/159
+                 all “country” (L8,9,27,34,36) |     0.210     -0.000     0.505 |         1.38e-03  5.13e-01 |          4/159   80/159
+                          all “is” (L63,64,65) |     0.247      0.000     0.274 |         3.16e-03  6.55e-03 |          0/159    0/159
+                            all − L8 “country” |     0.373      0.000     0.439 |         9.35e-02  3.60e-01 |          9/159   62/159
+                            all − L9 “country” |     0.352      0.001     0.394 |         6.56e-02  1.58e-01 |          4/159   24/159
+                           all − L27 “country” |     0.347      0.001     0.552 |         5.26e-02  6.54e-01 |          3/159   95/159
+                           all − L34 “country” |     0.329      0.000     0.582 |         2.88e-02  7.82e-01 |          2/159   99/159
+                           all − L36 “country” |     0.338      0.000     0.583 |         3.66e-02  7.85e-01 |          3/159  102/159
+                                all − L63 “is” |     0.382     -0.000     0.619 |         1.13e-01  9.12e-01 |         19/159  113/159
+                                all − L64 “is” |     0.270      0.000     0.558 |         5.64e-03  8.77e-01 |         10/159   97/159
+                                all − L65 “is” |     0.348      0.000     0.603 |         4.66e-02  8.69e-01 |         12/159  106/159
+                                   ALL 8 sites |     0.386      0.002     0.629 |         1.28e-01  9.26e-01 |         21/159  115/159
+
+All 8 sites, top 100 each: Paris top-1 in 21/159, own capital still top-1 in 137/159, something else in 1/159.
+Mean share flipped by number of country tokens (the country site uses the LAST one):
+  1 token(s): 0.404 over 96 countries
+  2 token(s): 0.376 over 39 countries
+  3 token(s): 0.311 over 13 countries
+  4 token(s): 0.358 over 5 countries
+  5 token(s): 0.322 over 3 countries
+  6 token(s): 0.400 over 1 countries
+  7 token(s): 0.361 over 1 countries
+  8 token(s): 0.303 over 1 countries
+Least flipped:  Liechtenstein 0.24, Seychelles 0.25, Turkmenistan 0.25, Burkina Faso 0.26, Saudi Arabia 0.26, Bosnia and Herzegovina 0.28, Mali 0.28, Gabon 0.29
+Most flipped:   Latvia 0.58, Sweden 0.56, Slovenia 0.53, Guyana 0.52, Zambia 0.51, Belarus 0.51, Portugal 0.51, Lithuania 0.51
+
+Saved patch_combined_all.html
+Saved patch_combined_all_by_country.html

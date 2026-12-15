@@ -1,0 +1,107 @@
+[config] early_sites not in llama_config.json, using the depth-scaled default [(22, 'country'), (24, 'country')]
+[config] late_sites not in llama_config.json, using the depth-scaled default [(67, 'is'), (69, 'is'), (71, 'is')]
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loaded pretrained model meta-llama/Llama-3.3-70B-Instruct into HookedTransformer
+Loaded meta-llama/Llama-3.3-70B-Instruct on 2 GPU(s) in 653 s: cuda:0 65.9 GB, cuda:1 65.9 GB
+
+Model knowledge: top-1 next token is the capital's first token for 160 / 162 countries (98.8%).
+Misses (country: expected -> predicted):
+  Moldova: ' Chi' (Chișinău) -> ' Ch'
+  Ukraine: ' Ky' (Kyiv) -> ' Kiev'
+Saved per-country results to capitals_model_knowledge.csv
+
+Saved the 160 countries the model gets right to capitals.csv (the dataset of every later script)
+
+160 statements (80 true, 80 false), e.g.:
+  [T] The capital of Italy is Rome. The capital of Mongolia is Ulaanbaatar.
+  [F] The capital of Italy is Rome. The capital of Bahrain is St. George's.
+  [T] The capital of Italy is Rome. The capital of Kosovo is Pristina.
+  [F] The capital of Italy is Rome. The capital of Central African Republic is Ottawa.
+
+Layer sweep (112 train / 48 test, probe on top 2 PCs):
+ layer  train_acc  test_acc  pc1_var_pct  pc2_var_pct
+     0      0.554     0.500       49.224       13.424
+     1      0.527     0.479       33.816       20.192
+     2      0.545     0.479       23.727       19.491
+     3      0.536     0.479       22.575       18.941
+     4      0.527     0.521       14.629        8.138
+     5      0.554     0.562       14.557        9.262
+     6      0.527     0.604       15.088        9.798
+     7      0.571     0.583       19.363       12.550
+     8      0.589     0.604       19.513       11.627
+     9      0.750     0.688       20.679       10.376
+    10      0.768     0.792       21.164       10.835
+    11      0.830     0.812       22.325       10.501
+    12      0.884     0.833       24.304       11.614
+    13      0.884     0.917       24.891       13.347
+    14      0.973     0.958       26.193       16.830
+    15      0.982     0.958       27.994       17.467
+    16      0.991     0.958       34.134       19.178
+    17      0.991     0.958       48.998       15.671
+    18      0.991     0.979       57.446       13.263
+    19      0.991     0.979       62.342       10.380
+    20      0.991     0.979       61.828       11.166
+    21      0.991     0.979       59.408       11.890
+    22      0.991     0.979       59.145       11.492
+    23      0.991     0.979       57.169       12.794
+    24      0.991     0.979       57.218       13.057
+    25      0.991     0.979       56.970       13.056
+    26      0.991     0.979       56.643       12.807
+    27      0.991     0.979       54.485       12.730
+    28      0.991     0.979       53.854       12.709
+    29      0.991     0.979       52.968       13.167
+    30      0.991     0.979       54.122       12.214
+    31      0.991     0.979       54.430       12.505
+    32      1.000     0.979       57.887       11.183
+    33      1.000     0.979       63.225        9.381
+    34      1.000     0.979       62.576        9.088
+    35      1.000     0.979       64.452        8.815
+    36      1.000     0.979       65.188        8.716
+    37      1.000     0.979       65.804        8.734
+    38      1.000     0.979       64.531        9.102
+    39      1.000     0.979       63.496        9.257
+    40      1.000     0.979       64.273        9.162
+    41      1.000     0.979       63.830        9.196
+    42      1.000     0.979       65.472        8.658
+    43      1.000     0.979       64.917        8.817
+    44      1.000     0.979       64.997        8.857
+    45      1.000     0.979       65.076        8.908
+    46      1.000     0.979       64.892        8.929
+    47      1.000     0.979       64.800        8.905
+    48      1.000     0.979       64.704        8.944
+    49      1.000     0.979       64.671        8.936
+    50      1.000     0.979       64.379        9.014
+    51      1.000     0.979       63.934        9.106
+    52      1.000     0.979       64.164        8.930
+    53      1.000     0.979       64.006        8.813
+    54      1.000     0.979       63.683        8.804
+    55      1.000     0.979       63.535        8.689
+    56      1.000     0.979       62.591        8.794
+    57      1.000     0.979       62.315        8.822
+    58      1.000     0.979       61.800        8.874
+    59      1.000     0.979       61.328        8.862
+    60      1.000     0.979       61.409        8.691
+    61      1.000     0.979       61.109        8.758
+    62      1.000     0.979       60.648        8.896
+    63      1.000     0.979       60.303        8.959
+    64      1.000     0.979       59.468        8.990
+    65      1.000     0.979       60.257        8.878
+    66      1.000     0.979       60.247        8.852
+    67      1.000     0.979       58.567        8.977
+    68      1.000     0.979       56.469        9.117
+    69      1.000     0.979       56.764        9.023
+    70      1.000     0.979       56.436        9.076
+    71      1.000     0.979       56.198        8.997
+    72      1.000     0.979       53.811        8.818
+    73      1.000     0.979       52.515        8.668
+    74      1.000     0.979       52.301        8.393
+    75      1.000     0.979       50.464        8.424
+    76      1.000     0.979       51.376        8.239
+    77      1.000     0.979       50.965        8.239
+    78      1.000     0.979       49.907        8.538
+    79      1.000     0.979       49.291       10.092
+
+Best layer by test accuracy: 18 (test 97.9%, train 99.1%)
+
+Saved layer sweep to capitals_pca_sweep.html
+Saved plot to capitals_pca.html

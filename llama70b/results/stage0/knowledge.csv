@@ -1,0 +1,164 @@
+country,capital,qwen_miss,expected_token,country_tokens,raw_predicted,raw_correct,raw_p_correct,qa_predicted,qa_correct,qa_p_correct
+Afghanistan,Kabul,0, Kabul,1, Kabul,True,0.4381701, Kabul,True,0.64361984
+Albania,Tirana,0, Tir,1, Tir,True,0.57850164, The,False,0.3461745
+Algeria,Algiers,1, Alg,1, Alg,True,0.8418482, Alg,True,0.63320535
+Andorra,Andorra la Vella,0, And,2, And,True,0.7578696, The,False,0.46676117
+Angola,Luanda,0, Lu,1, Lu,True,0.9365463, Lu,True,0.6205242
+Antigua and Barbuda,St. John's,1, St,5, St,True,0.66334444, The,False,0.32568073
+Argentina,Buenos Aires,0, Buenos,1, Buenos,True,0.3082808, The,False,0.40381628
+Armenia,Yerevan,0, Y,1, Y,True,0.5375363, The,False,0.46415445
+Australia,Canberra,0, Canberra,1, Canberra,True,0.60606474, The,False,0.482383
+Austria,Vienna,0, Vienna,1, Vienna,True,0.42697045, The,False,0.31157964
+Azerbaijan,Baku,0, B,1, B,True,0.5405481, B,True,0.5608424
+Bahamas,Nassau,0, Nass,1, Nass,True,0.7734627, Nass,True,0.7706851
+Bahrain,Manama,0, Man,1, Man,True,0.740536, Man,True,0.79262894
+Bangladesh,Dhaka,0, Dh,1, Dh,True,0.7853184, The,False,0.4038783
+Barbados,Bridgetown,0, Brid,2, Brid,True,0.7909155, Brid,True,0.5887129
+Belarus,Minsk,0, M,1, M,True,0.67429644, The,False,0.46670184
+Belgium,Brussels,0, Brussels,1, a,False,0.08200507, The,False,0.36989102
+Belize,Belmopan,0, Bel,1, Bel,True,0.6506705, The,False,0.48797122
+Bhutan,Thimphu,0, Th,2, Th,True,0.7543145, Th,True,0.6766161
+Bosnia and Herzegovina,Sarajevo,0, Sar,5, Sar,True,0.5892541, The,False,0.43647352
+Botswana,Gaborone,0, G,2, G,True,0.8191256, G,True,0.55869603
+Brazil,Brasília,0, Bras,1, Bras,True,0.31139317, The,False,0.3656225
+Brunei,Bandar Seri Begawan,0, Band,2, Band,True,0.86563855, Band,True,0.61803323
+Bulgaria,Sofia,0, Sofia,1, Sofia,True,0.5545536, Sofia,True,0.7013394
+Burkina Faso,Ouagadougou,0, Ou,4, Ou,True,0.6976375, The,False,0.4644345
+Cambodia,Phnom Penh,0, Ph,1, Ph,True,0.564199, The,False,0.31836766
+Cameroon,Yaoundé,0, Ya,1, Ya,True,0.8208661, The,False,0.3170126
+Canada,Ottawa,0, Ottawa,1, Ottawa,True,0.76792747, Ottawa,True,0.5170771
+Cape Verde,Praia,0, Pra,2, Pra,True,0.7383637, Pra,True,0.6197427
+Central African Republic,Bangui,0, Bang,3, Bang,True,0.6562352, Bang,True,0.64608306
+Chad,N'Djamena,0, N,1, N,True,0.7841431, N,True,0.5590701
+China,Beijing,0, Beijing,1, Beijing,True,0.25421792, The,False,0.3951338
+Colombia,Bogotá,0, Bog,1, a,False,0.2385681, Bog,True,0.6194246
+Comoros,Moroni,0, Mor,3, Mor,True,0.8742193, Mor,True,0.5255197
+Costa Rica,San José,0, San,2, San,True,0.5726099, San,True,0.5286878
+Croatia,Zagreb,0, Zag,1, a,False,0.21007757, The,False,0.34687707
+Cuba,Havana,0, Havana,1, a,False,0.22927773, Havana,True,0.54340196
+Cyprus,Nicosia,0, N,1, N,True,0.55427325, N,True,0.49030185
+Czech Republic,Prague,0, Prague,2, Prague,True,0.3045002, Prague,True,0.52242357
+Democratic Republic of the Congo,Kinshasa,1, Kin,5, Kin,True,0.9326933, Kin,True,0.7229954
+Denmark,Copenhagen,0, Copenhagen,1, a,False,0.07973505, The,False,0.36980423
+Dominica,Roseau,0, Rose,2, Rose,True,0.79267836, Rose,True,0.5589545
+Dominican Republic,Santo Domingo,0, Santo,2, Santo,True,0.7444024, Santo,True,0.702455
+Ecuador,Quito,0, Q,1, Q,True,0.6099827, Q,True,0.6189745
+El Salvador,San Salvador,0, San,2, San,True,0.763691, San,True,0.6766692
+Eritrea,Asmara,0, As,3, As,True,0.85274196, As,True,0.649259
+Estonia,Tallinn,0, Tall,1, a,False,0.22926125, The,False,0.49700874
+Ethiopia,Addis Ababa,0, Add,1, Add,True,0.60693777, Add,True,0.52890784
+Fiji,Suva,0, Su,1, Su,True,0.85704833, Su,True,0.62027884
+Finland,Helsinki,0, Helsinki,1, Helsinki,True,0.43549347, The,False,0.49418196
+France,Paris,0, Paris,1, a,False,0.073917724, The,False,0.19321336
+Gabon,Libreville,0, Lib,2, Lib,True,0.8410752, Lib,True,0.7273581
+Gambia,Banjul,0, Ban,2, Ban,True,0.73465836, Ban,True,0.72678936
+Georgia,Tbilisi,0, T,1, T,True,0.58195764, The,False,0.26128754
+Germany,Berlin,0, Berlin,1, Berlin,True,0.4419685, The,False,0.31542623
+Ghana,Accra,0, Acc,1, Acc,True,0.7547047, The,False,0.40604386
+Greece,Athens,0, Athens,1, Athens,True,0.3443675, The,False,0.49077737
+Grenada,St. George's,0, St,2, St,True,0.6265306, St,True,0.43282342
+Guatemala,Guatemala City,0, Guatemala,1, Guatemala,True,0.34963387, The,False,0.3434825
+Guinea,Conakry,0, Con,1, Con,True,0.8959404, Con,True,0.7020645
+Guinea-Bissau,Bissau,0, B,4, B,True,0.8569257, B,True,0.730354
+Guyana,Georgetown,0, Georgetown,2, Georgetown,True,0.74859786, The,False,0.4618072
+Haiti,Port-au-Prince,0, Port,1, Port,True,0.705481, Port,True,0.6207912
+Honduras,Tegucigalpa,0, T,1, T,True,0.80405533, T,True,0.59072524
+Hungary,Budapest,0, Budapest,1, Budapest,True,0.26835224, The,False,0.29165232
+Iceland,Reykjavík,0, Rey,1, Rey,True,0.38155243, The,False,0.4641846
+India,New Delhi,0, New,1, a,False,0.18214032, The,False,0.48756033
+Iran,Tehran,0, Tehran,1, Tehran,True,0.36212358, Tehran,True,0.60987675
+Iraq,Baghdad,0, Baghdad,1, Baghdad,True,0.746092, Baghdad,True,0.7232471
+Ireland,Dublin,0, Dublin,1, Dublin,True,0.44060084, The,False,0.34342584
+Italy,Rome,0, Rome,1, Rome,True,0.4165594, The,False,0.45950466
+Jamaica,Kingston,0, Kingston,1, Kingston,True,0.8515179, Kingston,True,0.7868598
+Japan,Tokyo,0, Tokyo,1, a,False,0.23034623, Tokyo,True,0.58263946
+Jordan,Amman,0, Am,1, Am,True,0.4487025, Am,True,0.5299963
+Kenya,Nairobi,0, Nairobi,1, Nairobi,True,0.7418776, Nairobi,True,0.56026
+Kosovo,Pristina,0, Pr,1, Pr,True,0.74167454, Pr,True,0.5451553
+Kuwait,Kuwait City,0, Kuwait,1, Kuwait,True,0.7705937, Kuwait,True,0.8631127
+Kyrgyzstan,Bishkek,0, B,3, B,True,0.60694283, The,False,0.40648988
+Laos,Vientiane,0, V,1, V,True,0.52750105, V,True,0.5592653
+Latvia,Riga,0, R,1, R,True,0.591063, R,True,0.52998644
+Lebanon,Beirut,0, Beirut,1, Beirut,True,0.59379244, Beirut,True,0.7032503
+Lesotho,Maseru,0, M,3, M,True,0.85329884, M,True,0.6773237
+Liberia,Monrovia,0, Mon,1, Mon,True,0.7357015, Mon,True,0.6768101
+Libya,Tripoli,0, Trip,1, Trip,True,0.71886706, Trip,True,0.5249814
+Liechtenstein,Vaduz,0, Vad,3, Vad,True,0.9440693, Vad,True,0.6772709
+Lithuania,Vilnius,0, Vil,1, Vil,True,0.35076404, The,False,0.4983403
+Madagascar,Antananarivo,0, Ant,1, Ant,True,0.7271332, The,False,0.49800396
+Malawi,Lilongwe,0, Lil,2, Lil,True,0.86982393, Lil,True,0.5291892
+Maldives,Malé,1, Mal,2, Mal,True,0.537635, The,False,0.3871004
+Mali,Bamako,0, Bam,1, Bam,True,0.88004774, Bam,True,0.774505
+Malta,Valletta,0, Val,1, Val,True,0.65410244, The,False,0.43986362
+Marshall Islands,Majuro,0, Maj,2, Maj,True,0.95610523, Maj,True,0.86585283
+Mauritania,Nouakchott,0, Nou,2, Nou,True,0.9059149, Nou,True,0.58842057
+Mauritius,Port Louis,0, Port,2, Port,True,0.653902, Port,True,0.704062
+Mexico,Mexico City,0, Mexico,1, Mexico,True,0.34068206, The,False,0.4619272
+Micronesia,Palikir,1, Pal,3, Pal,True,0.9170161, Pal,True,0.5247212
+Moldova,Chișinău,1, Chi,2, Chi,True,0.34864962, The,False,0.27237427
+Mongolia,Ulaanbaatar,0, U,1, U,True,0.69816786, The,False,0.4055227
+Morocco,Rabat,1, Rab,1, a,False,0.2270978, The,False,0.26586995
+Mozambique,Maputo,0, Map,2, Map,True,0.6765761, The,False,0.4061673
+Namibia,Windhoek,0, Wind,2, Wind,True,0.7333026, Wind,True,0.56031597
+Nepal,Kathmandu,0, Kath,1, Kath,True,0.41808194, Kath,True,0.61003524
+New Zealand,Wellington,0, Wellington,2, Wellington,True,0.32628652, The,False,0.42869523
+Nicaragua,Managua,0, Man,1, Man,True,0.7452995, Man,True,0.52973205
+Niger,Niamey,0, Ni,1, Ni,True,0.8985276, Ni,True,0.70246345
+North Korea,Pyongyang,0, Pyongyang,2, Pyongyang,True,0.66316825, Pyongyang,True,0.6643106
+North Macedonia,Skopje,0, Sk,2, Sk,True,0.48618189, The,False,0.40644604
+Norway,Oslo,0, Oslo,1, Oslo,True,0.39825875, The,False,0.26639515
+Oman,Muscat,0, Mus,1, Mus,True,0.63535124, Mus,True,0.6177953
+Pakistan,Islamabad,0, Islamabad,1, Islamabad,True,0.45048758, Islamabad,True,0.5556846
+Panama,Panama City,0, Panama,1, a,False,0.2908221, Panama,True,0.52336127
+Papua New Guinea,Port Moresby,0, Port,3, Port,True,0.7305241, Port,True,0.59098995
+Paraguay,Asunción,0, As,2, As,True,0.7704854, As,True,0.61927694
+Peru,Lima,0, Lima,1, a,False,0.1738172, The,False,0.4350609
+Philippines,Manila,0, Manila,1, Manila,True,0.7779875, Manila,True,0.63879806
+Poland,Warsaw,0, Warsaw,1, Warsaw,True,0.44216406, The,False,0.28913656
+Portugal,Lisbon,0, Lisbon,1, a,False,0.117664, The,False,0.49429202
+Qatar,Doha,0, D,1, D,True,0.6106662, D,True,0.5289784
+Republic of the Congo,Brazzaville,0, Braz,4, Braz,True,0.87364364, The,False,0.49040958
+Romania,Bucharest,0, Buch,1, Buch,True,0.56636214, The,False,0.4917887
+Russia,Moscow,0, Moscow,1, Moscow,True,0.3259438, The,False,0.39670944
+Rwanda,Kigali,0, K,1, K,True,0.79041106, K,True,0.6211366
+Saint Kitts and Nevis,Basseterre,0, Bass,6, Bass,True,0.866504, Bass,True,0.7012334
+Saint Lucia,Castries,0, Cast,2, Cast,True,0.88224876, Cast,True,0.79475474
+Saint Vincent and the Grenadines,Kingstown,0, King,7, King,True,0.79436284, King,True,0.80937153
+Samoa,Apia,0, Ap,1, Ap,True,0.76446533, Ap,True,0.58887494
+Saudi Arabia,Riyadh,0, Riyadh,2, Riyadh,True,0.4057039, Riyadh,True,0.67090964
+Senegal,Dakar,0, Dak,2, Dak,True,0.79162616, Dak,True,0.75318825
+Serbia,Belgrade,0, Bel,1, Bel,True,0.3575853, The,False,0.43423063
+Seychelles,Victoria,0, Victoria,3, Victoria,True,0.7470065, Victoria,True,0.61894494
+Sierra Leone,Freetown,0, F,2, F,True,0.748405, F,True,0.73002964
+Slovakia,Bratislava,0, Br,1, Br,True,0.3842375, The,False,0.466462
+Slovenia,Ljubljana,0, L,1, L,True,0.47903952, The,False,0.43623906
+Solomon Islands,Honiara,0, Hon,2, Hon,True,0.88438374, Hon,True,0.5294704
+Somalia,Mogadishu,0, Mog,1, Mog,True,0.8310259, Mog,True,0.70086604
+South Sudan,Juba,0, J,2, J,True,0.5922287, J,True,0.55966055
+Spain,Madrid,0, Madrid,1, a,False,0.09176848, The,False,0.2189569
+Suriname,Paramaribo,0, Param,2, Param,True,0.7710138, Param,True,0.6761206
+Sweden,Stockholm,0, Stockholm,1, Stockholm,True,0.26992765, The,False,0.46390456
+Syria,Damascus,0, Damascus,1, Damascus,True,0.7227354, Damascus,True,0.58661884
+São Tomé and Príncipe,São Tomé,1, São,8, São,True,0.44824323, The,False,0.37473506
+Tajikistan,Dushanbe,0, D,3, D,True,0.73795426, D,True,0.4990815
+Thailand,Bangkok,0, Bangkok,1, a,False,0.2104334, Bangkok,True,0.6451078
+Timor-Leste,Dili,0, D,4, D,True,0.66012186, D,True,0.52933174
+Togo,Lomé,0, L,2, L,True,0.84518737, L,True,0.5611869
+Tonga,Nukuʻalofa,0, N,2, N,True,0.84502286, N,True,0.5899721
+Trinidad and Tobago,Port of Spain,0, Port,4, Port,True,0.7071872, Port,True,0.703454
+Tunisia,Tunis,0, Tunis,1, Tunis,True,0.2921155, Tunis,True,0.77052164
+Turkey,Ankara,0, Ankara,1, a,False,0.13463838, The,False,0.30489233
+Turkmenistan,Ashgabat,0, Ash,3, Ash,True,0.64837605, Ash,True,0.6198223
+Tuvalu,Funafuti,0, Fun,2, Fun,True,0.9037422, Fun,True,0.58626294
+Uganda,Kampala,0, Kamp,1, Kamp,True,0.4997638, The,False,0.4657737
+Ukraine,Kyiv,1, Ky,1, Ky,True,0.2626168, The,False,0.20759134
+United Arab Emirates,Abu Dhabi,0, Abu,3, Abu,True,0.65610236, Abu,True,0.83054096
+United Kingdom,London,0, London,2, London,True,0.49920523, The,False,0.40031776
+United States,"Washington, D.C.",0, Washington,2, Washington,True,0.5538815, Washington,True,0.51737624
+Uruguay,Montevideo,0, Mont,1, Mont,True,0.4627961, Mont,True,0.616911
+Uzbekistan,Tashkent,0, T,2, T,True,0.55923045, T,True,0.49647498
+Vanuatu,Port Vila,0, Port,3, Port,True,0.88102376, Port,True,0.6210668
+Venezuela,Caracas,0, Car,1, Car,True,0.7102404, Car,True,0.67585284
+Vietnam,Hanoi,0, H,1, H,True,0.35250777, H,True,0.48628753
+Zambia,Lusaka,0, L,1, L,True,0.7507665, L,True,0.59154606
+Zimbabwe,Harare,0, Har,1, Har,True,0.7433678, Har,True,0.6173683

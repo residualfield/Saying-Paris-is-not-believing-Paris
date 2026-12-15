@@ -1,0 +1,183 @@
+[config] main_layer not in llama_config.json, using the depth-scaled default 69
+[config] sweep_layers not in llama_config.json, using the depth-scaled default [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78]
+20 target countries; patching layer 69, token ' is'
+
+Patching France's layer-69 neurons into each run. LD = logit(own capital) - logit(Paris); share: 0 = no effect, 1 = like the France run.
+P(Paris) on the France run itself: 0.986
+      country  LD X run  LD FR run |   top100  share  rand100  share     all  share |  P(Paris) X       top       all  rank  top-1 after top patch
+      Belgium     +8.12     -11.44 |    +8.75  -0.03    +8.19  -0.00   +8.62  -0.03 |    2.87e-04  1.54e-04  1.75e-04    23            ' Brussels'
+        Japan    +10.31     -11.44 |   +11.19  -0.04   +10.39  -0.00  +11.06  -0.03 |    3.29e-05  1.37e-05  1.56e-05    63               ' Tokyo'
+      Germany     +8.75      -6.69 |    +9.38  -0.04    +8.82  -0.00   +9.44  -0.04 |    1.57e-04  8.42e-05  7.92e-05    19              ' Berlin'
+        Spain     +8.06      -9.25 |    +8.75  -0.04    +8.10  -0.00   +8.56  -0.03 |    3.12e-04  1.57e-04  1.89e-04    13              ' Madrid'
+     Portugal    +10.06     -11.19 |   +10.75  -0.03   +10.13  -0.00  +10.50  -0.02 |    4.22e-05  2.12e-05  2.72e-05    38              ' Lisbon'
+    Argentina     +9.56     -13.19 |   +11.00  -0.06    +9.64  -0.00  +10.88  -0.06 |    6.90e-05  1.64e-05  1.87e-05    74              ' Buenos'
+       Sweden    +11.94     -12.56 |   +12.44  -0.02   +11.98  -0.00  +12.31  -0.02 |    6.50e-06  3.94e-06  4.46e-06   137           ' Stockholm'
+     Bulgaria    +12.19     -14.62 |   +12.94  -0.03   +12.27  -0.00  +12.62  -0.02 |    5.02e-06  2.37e-06  3.24e-06   185               ' Sofia'
+       Canada     +9.31     -14.00 |    +9.94  -0.03    +9.39  -0.00   +9.81  -0.02 |    8.84e-05  4.71e-05  5.36e-05    38              ' Ottawa'
+        Egypt     +8.12     -13.81 |    +9.69  -0.07    +8.26  -0.01   +9.75  -0.07 |    2.90e-04  6.10e-05  5.75e-05    36               ' Cairo'
+        Kenya    +11.88     -14.00 |   +12.38  -0.02   +11.89  -0.00  +11.94  -0.00 |    6.92e-06  4.20e-06  6.50e-06   107             ' Nairobi'
+      Tunisia    +11.31     -14.97 |   +11.75  -0.02   +11.39  -0.00  +11.38  -0.00 |    1.20e-05  7.74e-06  1.12e-05   152               ' Tunis'
+         Peru    +11.31     -15.56 |   +11.94  -0.02   +11.32  -0.00  +11.56  -0.01 |    1.21e-05  6.46e-06  9.40e-06   118                ' Lima'
+        Chile    +12.88     -14.91 |   +13.81  -0.03   +12.93  -0.00  +13.50  -0.02 |    2.55e-06  1.00e-06  1.37e-06   148            ' Santiago'
+        China     +9.62     -12.94 |   +10.44  -0.04    +9.72  -0.00  +10.19  -0.02 |    6.36e-05  2.83e-05  3.66e-05    64             ' Beijing'
+     Thailand    +11.38     -13.31 |   +12.12  -0.03   +11.46  -0.00  +11.88  -0.02 |    1.14e-05  5.37e-06  6.90e-06   125             ' Bangkok'
+     Pakistan    +12.56     -14.28 |   +13.12  -0.02   +12.61  -0.00  +12.75  -0.01 |    3.45e-06  1.96e-06  2.85e-06   242           ' Islamabad'
+  Philippines    +12.75     -16.56 |   +13.50  -0.03   +12.84  -0.00  +13.25  -0.02 |    2.88e-06  1.36e-06  1.75e-06   202              ' Manila'
+         Iran    +10.19     -15.75 |   +11.00  -0.03   +10.23  -0.00  +10.75  -0.02 |    3.59e-05  1.60e-05  2.07e-05    69              ' Tehran'
+         Iraq    +11.00     -14.00 |   +11.81  -0.03   +11.11  -0.00  +11.38  -0.01 |    1.65e-05  7.31e-06  1.13e-05   103             ' Baghdad'
+  mean share flipped,    top: -0.033 (median -0.032)
+  mean share flipped, random: -0.003 (median -0.003)
+  mean share flipped,    all: -0.024 (median -0.021)
+  Paris becomes the top-1 token in 0/20 runs with the top 100, 0/20 with all neurons.
+
+       k  top-k share (mean)  random-k share (mean)  top-k median P(Paris)
+       1              -0.000                  0.000               1.55e-05
+       5              -0.003                  0.000               1.65e-05
+      10              -0.035                  0.000               7.32e-06
+      20              -0.036                  0.000               6.88e-06
+      50              -0.036                  0.000               7.31e-06
+     100              -0.033                  0.000               7.74e-06
+     200              -0.034                  0.000               7.31e-06
+     500              -0.033                 -0.003               7.74e-06
+    1000              -0.033                  0.002               7.32e-06
+    2000              -0.034                  0.002               7.78e-06
+    5000              -0.029                  0.003               9.34e-06
+   28672              -0.024                 -0.024               1.13e-05
+
+Saved patch_top_neurons.html
+Saved patch_top_neurons_sweep.html
+
+Layer sweep at token 'is' (position 12):
+  layer 18: share flipped (mean) top100 +0.003, random +0.000, all +0.001; median P(Paris) top 1.65e-05, all 1.45e-05; Paris top-1 in 0/20
+  layer 19: share flipped (mean) top100 +0.001, random +0.000, all -0.003; median P(Paris) top 1.65e-05, all 1.28e-05; Paris top-1 in 0/20
+  layer 20: share flipped (mean) top100 -0.000, random +0.000, all -0.004; median P(Paris) top 1.55e-05, all 1.37e-05; Paris top-1 in 0/20
+  layer 21: share flipped (mean) top100 -0.001, random +0.001, all -0.004; median P(Paris) top 1.55e-05, all 1.36e-05; Paris top-1 in 0/20
+  layer 22: share flipped (mean) top100 -0.002, random +0.000, all -0.009; median P(Paris) top 1.55e-05, all 1.21e-05; Paris top-1 in 0/20
+  layer 23: share flipped (mean) top100 +0.001, random +0.000, all -0.002; median P(Paris) top 1.45e-05, all 1.21e-05; Paris top-1 in 0/20
+  layer 24: share flipped (mean) top100 +0.005, random +0.001, all +0.006; median P(Paris) top 1.75e-05, all 1.76e-05; Paris top-1 in 0/20
+  layer 25: share flipped (mean) top100 -0.005, random +0.000, all -0.005; median P(Paris) top 1.28e-05, all 1.37e-05; Paris top-1 in 0/20
+  layer 26: share flipped (mean) top100 +0.000, random +0.000, all +0.002; median P(Paris) top 1.55e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 27: share flipped (mean) top100 -0.001, random +0.000, all -0.002; median P(Paris) top 1.37e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 28: share flipped (mean) top100 +0.002, random +0.000, all +0.006; median P(Paris) top 1.65e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 29: share flipped (mean) top100 +0.001, random +0.001, all -0.005; median P(Paris) top 1.55e-05, all 1.37e-05; Paris top-1 in 0/20
+  layer 30: share flipped (mean) top100 +0.006, random +0.000, all +0.006; median P(Paris) top 1.99e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 31: share flipped (mean) top100 +0.002, random +0.000, all +0.004; median P(Paris) top 1.75e-05, all 1.86e-05; Paris top-1 in 0/20
+  layer 32: share flipped (mean) top100 +0.003, random +0.000, all +0.007; median P(Paris) top 1.55e-05, all 2.39e-05; Paris top-1 in 0/20
+  layer 33: share flipped (mean) top100 +0.006, random +0.000, all +0.009; median P(Paris) top 1.99e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 34: share flipped (mean) top100 +0.006, random +0.000, all +0.001; median P(Paris) top 1.87e-05, all 1.45e-05; Paris top-1 in 0/20
+  layer 35: share flipped (mean) top100 +0.002, random +0.000, all +0.003; median P(Paris) top 1.65e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 36: share flipped (mean) top100 +0.003, random -0.000, all +0.004; median P(Paris) top 1.76e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 37: share flipped (mean) top100 +0.001, random +0.000, all +0.001; median P(Paris) top 1.46e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 38: share flipped (mean) top100 +0.010, random +0.000, all +0.008; median P(Paris) top 2.11e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 39: share flipped (mean) top100 -0.002, random +0.001, all +0.004; median P(Paris) top 1.55e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 40: share flipped (mean) top100 +0.003, random +0.000, all +0.007; median P(Paris) top 1.87e-05, all 2.26e-05; Paris top-1 in 0/20
+  layer 41: share flipped (mean) top100 +0.041, random +0.003, all +0.063; median P(Paris) top 3.28e-05, all 5.78e-05; Paris top-1 in 0/20
+  layer 42: share flipped (mean) top100 +0.002, random +0.000, all +0.002; median P(Paris) top 1.55e-05, all 1.46e-05; Paris top-1 in 0/20
+  layer 43: share flipped (mean) top100 +0.012, random +0.000, all +0.017; median P(Paris) top 2.40e-05, all 2.40e-05; Paris top-1 in 0/20
+  layer 44: share flipped (mean) top100 +0.004, random +0.000, all +0.011; median P(Paris) top 1.65e-05, all 2.12e-05; Paris top-1 in 0/20
+  layer 45: share flipped (mean) top100 +0.017, random +0.000, all +0.021; median P(Paris) top 2.55e-05, all 2.40e-05; Paris top-1 in 0/20
+  layer 46: share flipped (mean) top100 +0.009, random +0.001, all +0.013; median P(Paris) top 1.99e-05, all 2.40e-05; Paris top-1 in 0/20
+  layer 47: share flipped (mean) top100 +0.023, random +0.000, all +0.038; median P(Paris) top 2.25e-05, all 4.21e-05; Paris top-1 in 0/20
+  layer 48: share flipped (mean) top100 +0.013, random +0.000, all +0.021; median P(Paris) top 1.87e-05, all 2.26e-05; Paris top-1 in 0/20
+  layer 49: share flipped (mean) top100 -0.011, random +0.000, all -0.006; median P(Paris) top 1.37e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 50: share flipped (mean) top100 +0.019, random +0.001, all +0.031; median P(Paris) top 2.12e-05, all 2.89e-05; Paris top-1 in 0/20
+  layer 51: share flipped (mean) top100 +0.024, random +0.000, all +0.037; median P(Paris) top 2.56e-05, all 3.95e-05; Paris top-1 in 0/20
+  layer 52: share flipped (mean) top100 +0.010, random +0.000, all +0.027; median P(Paris) top 1.87e-05, all 3.08e-05; Paris top-1 in 0/20
+  layer 53: share flipped (mean) top100 -0.003, random +0.000, all +0.002; median P(Paris) top 1.14e-05, all 1.37e-05; Paris top-1 in 0/20
+  layer 54: share flipped (mean) top100 +0.016, random +0.000, all +0.020; median P(Paris) top 2.12e-05, all 2.39e-05; Paris top-1 in 0/20
+  layer 55: share flipped (mean) top100 +0.008, random +0.001, all +0.010; median P(Paris) top 1.65e-05, all 2.71e-05; Paris top-1 in 0/20
+  layer 56: share flipped (mean) top100 +0.052, random +0.000, all +0.062; median P(Paris) top 4.77e-05, all 7.86e-05; Paris top-1 in 0/20
+  layer 57: share flipped (mean) top100 +0.001, random +0.000, all +0.012; median P(Paris) top 1.65e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 58: share flipped (mean) top100 +0.007, random +0.000, all +0.014; median P(Paris) top 1.87e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 59: share flipped (mean) top100 +0.015, random +0.000, all +0.015; median P(Paris) top 2.40e-05, all 2.26e-05; Paris top-1 in 0/20
+  layer 60: share flipped (mean) top100 -0.000, random +0.000, all +0.009; median P(Paris) top 1.37e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 61: share flipped (mean) top100 +0.005, random +0.000, all +0.003; median P(Paris) top 1.99e-05, all 2.40e-05; Paris top-1 in 0/20
+  layer 62: share flipped (mean) top100 +0.006, random +0.000, all +0.013; median P(Paris) top 1.99e-05, all 2.55e-05; Paris top-1 in 0/20
+  layer 63: share flipped (mean) top100 +0.012, random +0.000, all +0.018; median P(Paris) top 2.26e-05, all 2.25e-05; Paris top-1 in 0/20
+  layer 64: share flipped (mean) top100 +0.188, random +0.000, all +0.191; median P(Paris) top 2.92e-03, all 2.75e-03; Paris top-1 in 0/20
+  layer 65: share flipped (mean) top100 +0.034, random +0.000, all +0.038; median P(Paris) top 5.72e-05, all 4.46e-05; Paris top-1 in 0/20
+  layer 66: share flipped (mean) top100 -0.055, random -0.006, all -0.046; median P(Paris) top 6.01e-06, all 7.71e-06; Paris top-1 in 0/20
+  layer 67: share flipped (mean) top100 +0.006, random +0.000, all +0.024; median P(Paris) top 1.46e-05, all 2.40e-05; Paris top-1 in 0/20
+  layer 68: share flipped (mean) top100 +0.005, random +0.000, all +0.017; median P(Paris) top 1.55e-05, all 2.56e-05; Paris top-1 in 0/20
+  layer 69: share flipped (mean) top100 -0.033, random +0.000, all -0.024; median P(Paris) top 7.74e-06, all 1.13e-05; Paris top-1 in 0/20
+  layer 70: share flipped (mean) top100 +0.006, random +0.000, all +0.016; median P(Paris) top 1.87e-05, all 3.08e-05; Paris top-1 in 0/20
+  layer 71: share flipped (mean) top100 -0.007, random +0.001, all +0.008; median P(Paris) top 1.45e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 72: share flipped (mean) top100 +0.018, random +0.001, all +0.039; median P(Paris) top 3.89e-05, all 6.82e-05; Paris top-1 in 0/20
+  layer 73: share flipped (mean) top100 +0.027, random +0.000, all +0.050; median P(Paris) top 2.89e-05, all 4.77e-05; Paris top-1 in 0/20
+  layer 74: share flipped (mean) top100 -0.015, random +0.000, all +0.019; median P(Paris) top 1.28e-05, all 3.08e-05; Paris top-1 in 0/20
+  layer 75: share flipped (mean) top100 -0.021, random +0.001, all +0.004; median P(Paris) top 9.40e-06, all 2.38e-05; Paris top-1 in 0/20
+  layer 76: share flipped (mean) top100 -0.039, random +0.001, all +0.028; median P(Paris) top 9.44e-06, all 4.49e-05; Paris top-1 in 0/20
+  layer 77: share flipped (mean) top100 -0.078, random +0.001, all -0.027; median P(Paris) top 3.02e-06, all 1.11e-05; Paris top-1 in 0/20
+  layer 78: share flipped (mean) top100 +0.046, random +0.000, all +0.117; median P(Paris) top 6.03e-05, all 2.82e-04; Paris top-1 in 0/20
+
+Layer sweep at token 'country' (position 11):
+  layer 18: share flipped (mean) top100 +0.004, random +0.000, all +0.007; median P(Paris) top 1.55e-05, all 1.75e-05; Paris top-1 in 0/20
+  layer 19: share flipped (mean) top100 -0.001, random +0.000, all -0.002; median P(Paris) top 1.46e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 20: share flipped (mean) top100 +0.019, random +0.000, all +0.019; median P(Paris) top 2.72e-05, all 2.55e-05; Paris top-1 in 0/20
+  layer 21: share flipped (mean) top100 +0.001, random +0.000, all -0.001; median P(Paris) top 1.65e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 22: share flipped (mean) top100 +0.001, random +0.001, all -0.000; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 23: share flipped (mean) top100 +0.003, random +0.000, all +0.004; median P(Paris) top 1.75e-05, all 2.11e-05; Paris top-1 in 0/20
+  layer 24: share flipped (mean) top100 +0.005, random +0.000, all +0.006; median P(Paris) top 1.75e-05, all 2.40e-05; Paris top-1 in 0/20
+  layer 25: share flipped (mean) top100 +0.005, random +0.001, all +0.006; median P(Paris) top 1.87e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 26: share flipped (mean) top100 +0.002, random +0.000, all +0.008; median P(Paris) top 1.75e-05, all 1.75e-05; Paris top-1 in 0/20
+  layer 27: share flipped (mean) top100 +0.026, random +0.000, all +0.021; median P(Paris) top 3.27e-05, all 2.55e-05; Paris top-1 in 0/20
+  layer 28: share flipped (mean) top100 +0.008, random +0.000, all +0.011; median P(Paris) top 1.87e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 29: share flipped (mean) top100 +0.016, random +0.000, all +0.009; median P(Paris) top 2.12e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 30: share flipped (mean) top100 +0.001, random +0.000, all +0.009; median P(Paris) top 1.76e-05, all 2.25e-05; Paris top-1 in 0/20
+  layer 31: share flipped (mean) top100 +0.005, random +0.000, all +0.006; median P(Paris) top 1.75e-05, all 1.75e-05; Paris top-1 in 0/20
+  layer 32: share flipped (mean) top100 +0.010, random +0.000, all +0.011; median P(Paris) top 1.87e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 33: share flipped (mean) top100 +0.008, random +0.000, all +0.006; median P(Paris) top 1.76e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 34: share flipped (mean) top100 +0.066, random +0.000, all +0.073; median P(Paris) top 7.88e-05, all 7.40e-05; Paris top-1 in 0/20
+  layer 35: share flipped (mean) top100 +0.008, random +0.000, all +0.006; median P(Paris) top 1.87e-05, all 1.86e-05; Paris top-1 in 0/20
+  layer 36: share flipped (mean) top100 +0.075, random +0.000, all +0.074; median P(Paris) top 9.49e-05, all 1.01e-04; Paris top-1 in 0/20
+  layer 37: share flipped (mean) top100 +0.004, random +0.000, all +0.006; median P(Paris) top 1.87e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 38: share flipped (mean) top100 +0.003, random +0.000, all +0.005; median P(Paris) top 1.75e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 39: share flipped (mean) top100 -0.001, random +0.000, all +0.003; median P(Paris) top 1.55e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 40: share flipped (mean) top100 -0.000, random +0.000, all +0.001; median P(Paris) top 1.55e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 41: share flipped (mean) top100 +0.008, random +0.001, all +0.009; median P(Paris) top 1.99e-05, all 2.25e-05; Paris top-1 in 0/20
+  layer 42: share flipped (mean) top100 +0.001, random +0.000, all +0.000; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 43: share flipped (mean) top100 +0.000, random +0.000, all -0.000; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 44: share flipped (mean) top100 +0.001, random +0.001, all +0.002; median P(Paris) top 1.65e-05, all 1.76e-05; Paris top-1 in 0/20
+  layer 45: share flipped (mean) top100 +0.003, random +0.000, all +0.002; median P(Paris) top 1.75e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 46: share flipped (mean) top100 -0.001, random +0.000, all +0.001; median P(Paris) top 1.55e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 47: share flipped (mean) top100 +0.002, random +0.000, all +0.003; median P(Paris) top 1.65e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 48: share flipped (mean) top100 -0.002, random +0.000, all -0.003; median P(Paris) top 1.55e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 49: share flipped (mean) top100 -0.001, random +0.000, all -0.001; median P(Paris) top 1.55e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 50: share flipped (mean) top100 +0.009, random +0.001, all +0.009; median P(Paris) top 2.12e-05, all 2.12e-05; Paris top-1 in 0/20
+  layer 51: share flipped (mean) top100 +0.007, random +0.000, all +0.007; median P(Paris) top 1.87e-05, all 1.99e-05; Paris top-1 in 0/20
+  layer 52: share flipped (mean) top100 +0.003, random +0.000, all +0.005; median P(Paris) top 1.76e-05, all 1.76e-05; Paris top-1 in 0/20
+  layer 53: share flipped (mean) top100 -0.010, random +0.000, all -0.011; median P(Paris) top 1.13e-05, all 1.13e-05; Paris top-1 in 0/20
+  layer 54: share flipped (mean) top100 +0.005, random +0.000, all +0.005; median P(Paris) top 1.87e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 55: share flipped (mean) top100 -0.000, random +0.000, all +0.000; median P(Paris) top 1.55e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 56: share flipped (mean) top100 +0.001, random +0.000, all +0.002; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 57: share flipped (mean) top100 +0.001, random +0.000, all +0.001; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 58: share flipped (mean) top100 +0.000, random +0.000, all +0.000; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 59: share flipped (mean) top100 +0.002, random +0.000, all +0.000; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 60: share flipped (mean) top100 +0.000, random +0.000, all +0.001; median P(Paris) top 1.55e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 61: share flipped (mean) top100 +0.001, random +0.000, all +0.000; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 62: share flipped (mean) top100 +0.000, random -0.000, all +0.002; median P(Paris) top 1.65e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 63: share flipped (mean) top100 -0.004, random +0.000, all -0.003; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 64: share flipped (mean) top100 +0.003, random +0.000, all +0.004; median P(Paris) top 1.87e-05, all 1.76e-05; Paris top-1 in 0/20
+  layer 65: share flipped (mean) top100 +0.002, random +0.000, all +0.003; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 66: share flipped (mean) top100 +0.002, random +0.000, all +0.001; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 67: share flipped (mean) top100 +0.000, random +0.000, all -0.000; median P(Paris) top 1.65e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 68: share flipped (mean) top100 +0.001, random +0.000, all +0.002; median P(Paris) top 1.65e-05, all 1.75e-05; Paris top-1 in 0/20
+  layer 69: share flipped (mean) top100 -0.001, random +0.000, all -0.002; median P(Paris) top 1.55e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 70: share flipped (mean) top100 -0.000, random +0.000, all +0.000; median P(Paris) top 1.65e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 71: share flipped (mean) top100 +0.001, random +0.000, all +0.001; median P(Paris) top 1.65e-05, all 1.55e-05; Paris top-1 in 0/20
+  layer 72: share flipped (mean) top100 -0.001, random +0.000, all -0.001; median P(Paris) top 1.65e-05, all 1.75e-05; Paris top-1 in 0/20
+  layer 73: share flipped (mean) top100 -0.002, random +0.000, all -0.001; median P(Paris) top 1.55e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 74: share flipped (mean) top100 +0.001, random +0.000, all +0.001; median P(Paris) top 1.65e-05, all 1.75e-05; Paris top-1 in 0/20
+  layer 75: share flipped (mean) top100 -0.000, random +0.000, all +0.001; median P(Paris) top 1.55e-05, all 1.87e-05; Paris top-1 in 0/20
+  layer 76: share flipped (mean) top100 +0.001, random +0.000, all +0.001; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 77: share flipped (mean) top100 +0.001, random +0.000, all +0.001; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+  layer 78: share flipped (mean) top100 +0.001, random +0.000, all +0.000; median P(Paris) top 1.65e-05, all 1.65e-05; Paris top-1 in 0/20
+
+Best layer to patch (highest mean share flipped):
+  token      'is',     top 100: layer 64 (mean share +0.188, median P(Paris) 2.92e-03)
+  token      'is', all neurons: layer 64 (mean share +0.191, median P(Paris) 2.75e-03)
+  token 'country',     top 100: layer 36 (mean share +0.075, median P(Paris) 9.49e-05)
+  token 'country', all neurons: layer 36 (mean share +0.074, median P(Paris) 1.01e-04)
+
+Saved patch_top_neurons_layers.html
+Saved patch_top_neurons_layers_k.html

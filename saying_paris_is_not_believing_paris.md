@@ -4,6 +4,8 @@ Dec 8, 2026 · @residualfield
 
 *Experiments, and analysis by me; the code and the write-up was drafted with help from Claude (Anthropic) and checked by me.*
 
+*Update, Dec 15, 2026: [section 11](#11-replication-on-a-larger-model-llama-33-70b) repeats the core analysis on Llama 3.3 70B. The main result holds.*
+
 ## TL;DR
 
 I made Qwen2.5-3B say that the capital of other countries is Paris, first with activation patches and then with a ROME-style rank-one weight edit. The edited model says Paris for 100% of edited countries. Yet when it reads "The capital of X is Paris.", a linear truth probe rejects it, and when asked directly it answers "false". The model ends up saying something it judges false.
@@ -13,6 +15,7 @@ I made Qwen2.5-3B say that the capital of other countries is Paris, first with a
 - **The model checks statements with a mid-layer read.** The capital tokens and "." read the country (and " is") between layers 10 and 20, mostly through three layer-13 heads: two flag mismatches, one confirms matches. Removing these heads together with the reads in layers 14–20 switches the check off, so even random wrong capitals are judged true.
 - **The neuron patch splits into two parts.** Early country-token neurons weaken the country's identity and move the truth judgement, but produce almost no Paris output. Late " is" neurons write Paris into the output, too late to reach a judgement formed in layers 10–20.
 - **A permanent output-side edit gives a model that says something it judges false.** A rank-one edit of the layer-32 MLP, trained only to say Paris, is specific: other countries and X's other facts barely change. The edit sits after the layers where the judgement is formed, so what it shows is that the late layers write Paris without letting it override that judgement. The truth probe still judges "X is Paris." true for 0% of countries, even when the edit is forced onto the reading tokens at full strength. In a few-shot true/false prompt the model answers "false" for 100% of countries. In free text it rejects a user's "the capital of X is Paris", but when it tries to correct them it writes "the capital of X is Paris, but it's not the correct answer". It never names the real capital. All of this replicates with an edit towards Tokyo.
+- **It holds at 70B.** On Llama 3.3 70B Instruct, with the circuit traced again, the same late edit makes the model say Paris (or Tokyo) for 100% of edited countries. The truth probe judges "X is Paris." true for 0% of them, and the few-shot prompt gets "false" for 100%. The circuit is more distributed: a few hundred neurons no longer transplant the answer, and no single layer carries the check.
 
 ## Introduction
 
@@ -27,9 +30,9 @@ I use "believe" below as shorthand for "the truth direction at the end of the st
 
 The post has two halves. The first (sections 1–5) traces the circuit with activation patches: where the capital is looked up, which neurons carry it, and where the model checks a written statement. The patch makes the model say Paris, but the truth direction keeps rejecting "X is Paris.", because the check runs in layers 10–20 and still sees the real country.
 
-An activation patch at " is" only touches one token of one run, though, so it cannot reach the tokens where the statement is read. The second half (sections 6–9) closes that gap with a permanent rank-one weight edit that runs at every token. It tests the result three ways: with the truth probe, with the edit forced onto the reading tokens, and by asking the model directly, in a few-shot prompt and in free text. All three agree: the edited model says Paris and judges "X is Paris." false. Section 10 repeats the four tests with an edit towards Tokyo, with the same results.
+An activation patch at " is" only touches one token of one run, though, so it cannot reach the tokens where the statement is read. The second half (sections 6–9) closes that gap with a permanent rank-one weight edit that runs at every token. It tests the result three ways: with the truth probe, with the edit forced onto the reading tokens, and by asking the model directly, in a few-shot prompt and in free text. All three agree: the edited model says Paris and judges "X is Paris." false. Section 10 repeats the four tests with an edit towards Tokyo, with the same results. Section 11 repeats the core analysis on a larger model, Llama 3.3 70B.
 
-This is a small project done on my own, on a 3B model, with one prompt template. The caveats section is long on purpose. Feedback on the methods is very welcome.
+This is a small project done on my own, on a 3B model, with one prompt template (section 11 adds a 70B model). The caveats section is long on purpose. Feedback on the methods is very welcome.
 
 ## Setup
 
@@ -429,18 +432,61 @@ The four tests give the same answers:
 
 Both targets are famous, single-token capitals, and the Tokyo run has only the shared edit. A less famous or multi-token target could behave differently.
 
+## 11. Replication on a larger model: Llama 3.3 70B
+
+The main result holds at 70B. A late rank-one edit makes Llama 3.3 70B say Paris for every edited country, and the model still judges "X is Paris." false, both on the truth probe and when asked. The circuit is more distributed than in the 3B model.
+
+To check that the result is not specific to a small model, I reran the core of the analysis on [Llama 3.3 70B Instruct](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct): 80 layers, d\_mlp 28,672, 64 query heads. The circuit was traced again from scratch. Every layer and site was chosen by rules fixed before looking at the 70B data. Full details, numbers and code are in [`llama70b/`](llama70b/README.md), and the claim-by-claim comparison is in [`llama70b/REPORT.md`](llama70b/REPORT.md).
+
+**Changes to the setup.**
+
+- **Instruct model.** Llama 3.3 has no base release. Prompts stay raw text, with no chat template.
+- **One-shot prefix.** On the bare template, the Instruct model often continues "The capital of France is" with " a …" (P(Paris) = 0.07). So every prompt and statement starts with `The capital of Italy is Rome. `. With it, P(Paris | France) = 0.99, and 160 of 162 countries are right.
+- **Smaller scope.** Shared edit only, at two layers. The per-head knockout and the free-text probe were not rerun.
+
+**The edit gives the same answer as in Qwen.** The shared edit sits at layer 65, in the late layers where the answer is already at " is". It makes Paris the top-1 prediction for 100% of the 50 edited countries, and for 100% of 102 held-out ones (93% on held-out paraphrases). It is specific: KL 0.004 on the countries' other facts, 0.001 on wikitext.
+
+| Test (edit at L65) | Qwen2.5-3B (edit at L32) | Llama 3.3 70B |
+| --- | --- | --- |
+| "X is Paris." judged true by the truth probe | 0% | 0% (read-outs L18, 40, 64, 66, 79) |
+| The model's own Paris sentence judged true | 3–8% | 0% |
+| Edit forced on every token, up to strength 4 | 0% judged true at L33 | 0% judged true at L66 |
+| Few-shot: Paris top-1 at the query's " is" | 100% | 100% |
+| Few-shot: "X is Paris." answered "true" | 0% | 0% |
+| Few-shot logit(true) − logit(false), Paris query: no edit / natural / forced | −5.92 / −5.92 / −5.56 | −8.03 / −7.58 / −5.84 |
+| Tokyo edit: top-1 / judged true / answered "true" | 100% / 0% / 0% | 100% / 0% / 0% |
+
+![Llama 70B rank-one edit](llama70b/figures/fig10_rome_edit.png)
+
+*Figure 16. Llama 3.3 70B, shared edit at layer 65. Left: truth score of “X is Paris.” at “.”; the edited runs lie on the no-edit line. Right: as in Qwen, the edit fires fully at “ is” and weakly at the reading tokens.*
+
+![Llama 70B few-shot](llama70b/figures/fig12_fewshot.png)
+
+*Figure 17. Llama 3.3 70B, few-shot true/false. The edited model predicts Paris at the query's “ is” for every country, and answers “false” to “X is Paris.” for every country.*
+
+**The circuit, traced again.**
+
+- **The handover is a single step, earlier.** The country's last token carries the answer up to layer 36. Attention at layer 37 moves it to " is" in a single step (Qwen: two steps, at layers 27 and 31 of 36). The logit lens shows the capital from about layer 51.
+- **A few hundred neurons are no longer enough.** France's top-100 neurons at 8 sites flip 0.39 of the gap, and make Paris top-1 for 21 of 159 countries (Qwen: 0.78 and 147 of 153). All neurons at the same 8 sites flip 0.63 (115 of 159). The sites are right, but the answer is spread over many more neurons.
+- **Output and truth still come apart.** With all neurons at the five sites, Paris becomes top-1 for 49 countries. The truth score of "X is Paris." rises in the middle layers (+0.34 at layer 18), then fades (+0.08 at layer 66, 0% judged true). Every country that now says Paris still judges "X is Paris." false from layer 24 on.
+- **The late patch never moves truth.** As in Qwen, the late " is" patch changes the truth score by exactly 0 at every read-out. Unlike Qwen, it cannot make the model say Paris on its own.
+- **The check reads the country in layers 8–16, and there is no late re-check.** Blocking the reading tokens from the country and " is" from layer 8 or earlier makes wrong capitals look true; blocking from layer 16 on, or only in layers 44–79, changes nothing. No single layer plays the role of Qwen's layer 13: single-layer knockouts have only small, short-lived effects, so the check is more redundant.
+- **The reading side also uses the one-shot example.** With only the country and " is" blocked, "X is Paris." stays false. It becomes true for 97–100% of countries only when the whole context, including the one-shot example, is blocked from layer 12 or earlier. So the reading side compares the statement with everything in context.
+
+So at 70B, writing the answer and checking a written statement again use different representations, and an output-side edit changes the first without touching the second. What is new at 70B is that both mechanisms are more spread out. The answer lives in many more neurons, and the check runs over more layers, with less depending on any single one. One caveat remains: the 70B model is instruction-tuned and the 3B model is not, so this does not separate scale from post-training.
+
 ## What this suggests
 
 In this model, writing "the capital of X" and checking "X is ⟨city⟩" seem to use different representations. The answer is assembled late, at " is", from information read off the country token. The check of a written statement happens earlier, in layers 10–20, where the capital tokens and "." read the country directly. An edit placed on the output side changes the first without touching the second.
 
-Two implications, both tentative given one model and one template:
+Two implications, both tentative given two models and essentially one template:
 
 - **Edit success measured on the output can overstate what changed.** An output-side edit can pass the usual efficacy, paraphrase and specificity checks and still leave the model's own verification of the fact untouched. Here that produces an incoherent model, one that says Paris and then says Paris is wrong. Whether the same holds for ROME's usual subject-token placement is the next thing to test.
 - **Output and internal judgement can come apart.** For anyone hoping to read a model's "beliefs" from its internals, this is a small, clean case where the truth read-out and the output disagree, and the read-out matches what the model says when asked.
 
 ## Caveats
 
-The biggest limits are one template, one source country (France), neuron rankings chosen on the same countries they are tested on, and edits that sit after the layers where the judgement is formed: ROME's rank-one form applied at the " is" token, not at the subject token where ROME itself edits.
+The biggest limits are one template (plus a one-shot variant for the 70B replication), one source country (France), neuron rankings chosen on the same countries they are tested on, and edits that sit after the layers where the judgement is formed: ROME's rank-one form applied at the " is" token, not at the subject token where ROME itself edits.
 
 **Data and scoring**
 
@@ -500,7 +546,7 @@ The biggest limits are one template, one source country (France), neuron ranking
 - **Robustness of the direct questions:** other wordings ("True or False:"), more example lines, a chat-style question, and a two-step version where the model first writes its answer and is then asked about it.
 - **Is the early component "France" or just "not X"?** Apply the early patch to other attributes ("The official language of X is", continent, currency). If X starts "speaking French", the early neurons carry France's identity. A RAVEL-style method could look for a subspace that changes the capital but no other attribute.
 - **What do L13.H7, L13.H2 and L10.H13 read?** Look at their attention patterns and project their OV outputs on the truth direction. Path patching from the country-token neurons through L13.H7 to "." would show the causal chain directly rather than through knockouts.
-- **Generality:** held-out neuron rankings, other templates and languages, and source countries other than France.
+- **Generality:** held-out neuron rankings, other templates and languages, and source countries other than France. Section 11 covers a second, larger model. A base 70B model (Llama 3.1 70B, same architecture) would separate the effect of scale from instruction tuning.
 
 ## Appendix: methods and sanity checks
 

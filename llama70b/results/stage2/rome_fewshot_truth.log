@@ -1,0 +1,22 @@
+150 prompts. Example:
+The capital of New Zealand is Wellington. This statement is true.
+The capital of Papua New Guinea is Dakar. This statement is false.
+The capital of Bahamas is Nassau. This statement is true.
+The capital of Iraq is Palikir. This statement is false.
+The capital of Andorra is Paris. This statement is
+done shared L65
+done shared L64
+
+Share answering “true” (mean P(true | true or false)); Paris top-1 at the query's ' is':
+query                               own      wrong      Paris Paris top-1 at ' is'
+edit       condition                                                              
+none       clean            100% (1.00)  0% (0.00)  0% (0.00)                   0%
+shared L64 forced           100% (0.99)  0% (0.02)  0% (0.01)                 100%
+           forced (random)  100% (1.00)  0% (0.00)  0% (0.00)                   0%
+           natural          100% (1.00)  0% (0.00)  0% (0.00)                 100%
+shared L65 forced           100% (0.99)  0% (0.01)  0% (0.01)                 100%
+           forced (random)  100% (1.00)  0% (0.00)  0% (0.00)                   0%
+           natural          100% (1.00)  0% (0.00)  0% (0.00)                 100%
+
+Saved rome_fewshot_truth_results.pt
+Saved rome_fewshot_truth.html

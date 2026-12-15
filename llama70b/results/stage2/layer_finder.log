@@ -1,0 +1,115 @@
+160 prompts; 119 capitals are multi-token and are scored on their first token.
+
+Best layer per slot (logit lens, top-1 = right capital):
+     <|begin_of_text|>: max   0.0% at layer 0
+                   The: max   0.6% at layer 19
+               capital: max   0.0% at layer 0
+                    of: max   0.6% at layer 74
+                 Italy: max   0.0% at layer 0
+                    is: max   0.6% at layer 23
+                  Rome: max   0.0% at layer 0
+                     .: max   0.0% at layer 0
+                   The: max   0.0% at layer 0
+               capital: max   0.0% at layer 0
+                    of: max   0.0% at layer 0
+   country (first tok): max  23.1% at layer 69
+    country (last tok): max  40.6% at layer 71
+                    is: max 100.0% at layer 79
+
+Layer | top-1 = right capital at ' is'
+    0 |   0.0%
+    1 |   0.0%
+    2 |   0.0%
+    3 |   0.0%
+    4 |   0.0%
+    5 |   0.0%
+    6 |   0.0%
+    7 |   0.0%
+    8 |   0.0%
+    9 |   0.0%
+   10 |   0.0%
+   11 |   0.0%
+   12 |   0.0%
+   13 |   0.0%
+   14 |   0.0%
+   15 |   0.0%
+   16 |   0.0%
+   17 |   0.0%
+   18 |   0.0%
+   19 |   0.0%
+   20 |   0.0%
+   21 |   0.0%
+   22 |   0.0%
+   23 |   0.0%
+   24 |   0.0%
+   25 |   0.0%
+   26 |   0.0%
+   27 |   0.0%
+   28 |   0.0%
+   29 |   0.0%
+   30 |   1.2%
+   31 |   1.2%
+   32 |   1.2%
+   33 |   1.2%
+   34 |   0.6%
+   35 |   0.6%
+   36 |   0.0%
+   37 |   4.4%
+   38 |   5.0%
+   39 |   8.8%
+   40 |  11.9%
+   41 |  11.9%
+   42 |  19.4%
+   43 |  19.4%
+   44 |  21.2%
+   45 |  22.5%
+   46 |  28.1%
+   47 |  35.0%
+   48 |  35.0%
+   49 |  40.0%
+   50 |  46.9%
+   51 |  50.6%
+   52 |  51.9%
+   53 |  51.2%
+   54 |  54.4%
+   55 |  58.7%
+   56 |  61.2%
+   57 |  63.8%
+   58 |  66.9%
+   59 |  68.1%
+   60 |  73.1%
+   61 |  76.2%
+   62 |  81.9%
+   63 |  83.1%
+   64 |  86.9%
+   65 |  89.4%
+   66 |  90.6%
+   67 |  88.8%
+   68 |  85.6%
+   69 |  86.2%
+   70 |  83.1%
+   71 |  82.5%
+   72 |  84.4%
+   73 |  83.8%
+   74 |  84.4%
+   75 |  85.0%
+   76 |  85.6%
+   77 |  81.9%
+   78 |  95.6%
+   79 | 100.0%
+
+Final layer accuracy: 100.0%
+First layer reaching 50%: 51
+
+Example top-1 guesses at layers 40, 51, 79:
+  'The capital of Italy is Rome. The capital of Afghanistan is' (answer 'Kabul'): L40: ' Afghan' | L51: ' Kabul' | L79: ' Kabul'
+  'The capital of Italy is Rome. The capital of Albania is' (answer 'Tirana'): L40: ' Alban' | L51: ' Tir' | L79: ' Tir'
+  'The capital of Italy is Rome. The capital of Algeria is' (answer 'Algiers'): L40: ' cities' | L51: ' Alg' | L79: ' Alg'
+  'The capital of Italy is Rome. The capital of Andorra is' (answer 'Andorra la Vella'): L40: 'ss' | L51: ' ' | L79: ' And'
+  'The capital of Italy is Rome. The capital of Angola is' (answer 'Luanda'): L40: ' Portuguese' | L51: ' Lu' | L79: ' Lu'
+  'The capital of Italy is Rome. The capital of Antigua and Barbuda is' (answer "St. John's"): L40: ' Ant' | L51: ' Ant' | L79: ' St'
+  'The capital of Italy is Rome. The capital of Argentina is' (answer 'Buenos Aires'): L40: ' cities' | L51: ' Buenos' | L79: ' Buenos'
+  'The capital of Italy is Rome. The capital of Armenia is' (answer 'Yerevan'): L40: ' Armenian' | L51: ' Armenian' | L79: ' Y'
+
+Saved plot to layer_finder.html
+Saved heatmap to layer_finder_heatmap.html

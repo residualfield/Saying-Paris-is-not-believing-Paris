@@ -1,0 +1,36 @@
+No valid source for 3 countries (alone in their token-length group): Saint Kitts and Nevis, Saint Vincent and the Grenadines, São Tomé and Príncipe
+157 destination/source pairs, e.g.:
+  dest Kuwait (Kuwait City)  <-  src Austria (Vienna)
+  dest Austria (Vienna)  <-  src Venezuela (Caracas)
+  dest Venezuela (Caracas)  <-  src Laos (Vientiane)
+  dest Laos (Vientiane)  <-  src Bangladesh (Dhaka)
+
+Unpatched baselines: destination prompt -> own capital 100.0%, source prompt -> own capital 100.0%
+Mean logit diff (src cap - dest cap): dest run -13.81, src run 13.84
+
+Per slot: first layer where the patched-in (source) capital wins >= 50%, and last layer where it does:
+   country (first tok): layers 0-36 (max 71.3% at layer 0)
+    country (last tok): layers 0-36 (max 88.5% at layer 5)
+                    is: layers 37-79 (max 100.0% at layer 41)
+
+Normalised logit diff (0 = no effect, 1 = full switch to source capital).
+Largest MLP steps (patch after MLP - patch before MLP), per position:
+   country (first tok): L52 +0.00, L54 +0.00, L53 +0.00
+    country (last tok): L52 +0.00, L54 +0.00, L53 +0.00
+                    is: L52 +0.00, L54 +0.00, L53 +0.00
+Largest single-component patches (attn_out / mlp_out), per position:
+  attn @  country (first tok): L55 0.00, L42 0.00, L17 0.00
+  attn @   country (last tok): L1 0.01, L2 0.01, L55 0.00
+  attn @                   is: L37 0.17, L42 0.03, L75 0.03
+   mlp @  country (first tok): L35 0.01, L36 0.01, L34 0.01
+   mlp @   country (last tok): L35 0.01, L36 0.01, L34 0.01
+   mlp @                   is: L79 0.19, L78 0.09, L69 0.05
+
+Direct logit attribution at ' is' (own capital - source capital, clean destination run):
+  sum of attn + MLP + embedding = 13.81; actual logit diff = 13.81 (should match up to bf16 rounding)
+  top attn layers: L75 +0.36, L37 +0.29, L77 +0.24, L71 +0.18, L78 +0.15
+  top  mlp layers: L79 +2.53, L78 +0.92, L67 +0.59, L69 +0.46, L65 +0.39
+Saved pairs to clean_corrupted_pairs.csv
+Saved clean_corrupted_resid_stages.html
+Saved clean_corrupted_attn_mlp.html
+Saved clean_corrupted_dla.html

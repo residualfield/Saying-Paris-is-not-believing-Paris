@@ -128,3 +128,15 @@ ROME_SOURCE=Japan python rome_chat_probe.py results/rome_chat_probe_japan.csv
 - Every script fixes its random seeds, but the model runs in bfloat16 on a GPU, so results can differ slightly between hardware and library versions.
 - Effects smaller than about 0.01, and close top-1 ties, may come out differently. The effects the post relies on are far larger than that.
 - [ASSUMPTIONS.md](ASSUMPTIONS.md) lists the choices and approximations behind each script in more detail.
+
+## The Llama 3.3 70B replication (section 11)
+
+Everything for the replication is in [`llama70b/`](llama70b/README.md): code, results, figures and the report.
+
+- **Redraw its figures (no GPU):** `cd llama70b && python make_figures_llama.py`. It reads `llama70b/results/` and writes `llama70b/figures/`.
+- **Rerun it:** it needs about 160 GB of GPU memory (2× H200 were used) and access to the gated model. The stage-by-stage commands are in [llama70b/README.md](llama70b/README.md).
+
+| Figure in section 11 | Static figure | HTML it reads |
+| --- | --- | --- |
+| 16. Rank-one edit, Llama 70B | `llama70b/figures/fig10_rome_edit.png` | `llama70b/results/stage2/rome_late_edit.html` |
+| 17. Few-shot true/false, Llama 70B | `llama70b/figures/fig12_fewshot.png` | `llama70b/results/stage2/rome_fewshot_truth.html` |

@@ -1,0 +1,5 @@
+=== 2026-12-15T20:56:51Z start truth_vs_output_alln ===
+=== 2026-12-15T21:01:07Z truth_vs_output_alln ok after 4.3 min ===
+=== 2026-12-15T21:01:07Z start patch_early_late_alln ===
+=== 2026-12-15T21:01:36Z patch_early_late_alln ok after 0.5 min ===
+=== 2026-12-15T21:01:36Z ALL DONE: 2/2 ok ===

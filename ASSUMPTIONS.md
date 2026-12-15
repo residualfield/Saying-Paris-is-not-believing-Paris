@@ -3,6 +3,8 @@
 Running list of the choices behind the capital experiments, and what each one could bias.
 Update it when a script changes.
 
+This file covers the Qwen2.5-3B experiments. The choices behind the Llama 3.3 70B replication are listed in [llama70b/DECISIONS.md](llama70b/DECISIONS.md): template, layer and site rules, and the two analyses added during the run.
+
 ## Data: `fetch_capitals.py` → `capitals.csv`
 
 - **Source.** Wikidata, queried at a single point in time (last fetch: 2026-12-07). Wikidata can change, so a re-run may not give the same list. Keep the CSV that a result was computed on.

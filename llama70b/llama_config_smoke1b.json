@@ -1,0 +1,4 @@
+{"early_sites": [[4, "country"], [5, "country"]],
+ "late_sites": [[12, "is"], [13, "is"], [14, "is"]],
+ "combined_sites": [[4, "country"], [5, "country"], [6, "country"], [9, "country"], [11, "country"], [12, "is"], [13, "is"], [14, "is"]],
+ "late_readout": 15, "edit_layers": [13, 14]}

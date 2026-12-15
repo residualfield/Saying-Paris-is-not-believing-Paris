@@ -1,0 +1,28 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loaded pretrained model meta-llama/Llama-3.3-70B-Instruct into HookedTransformer
+Loaded meta-llama/Llama-3.3-70B-Instruct on 2 GPU(s) in 168 s: cuda:0 65.9 GB, cuda:1 65.9 GB
+Ranked neurons at 5 sites on 159 countries; patching top 28672 at each: L8 'country', L9 'country', L63 'is', L64 'is', L65 'is'
+479 statements: 160 true, 160 false, 159 “X is Paris”. E.g.:
+  [true] The capital of Italy is Rome. The capital of Afghanistan is Kabul.
+  [false] The capital of Italy is Rome. The capital of Afghanistan is Wellington.
+  [Paris] The capital of Italy is Rome. The capital of Afghanistan is Paris.
+
+After the patch, top-1 next token for 159 countries: own capital 110, Paris 49
+
+Truth score = cross-fitted difference of means projection (true mean +0.5, false mean -0.5; Δ of 1 = a full gap).
+ρ = Spearman correlation over countries. The last two columns are shares of the countries whose output changed:
+ layer after a patch  acc base  acc patched  mean Δtruth 'X is own'  mean Δtruth 'X is Paris'  ρ(Δtruth, ΔlogP own)  ρ(Δtruth, ΔlogP Paris)  not own, still judged true  says Paris, judged false
+     9           yes     0.900        0.909                  -0.044                    -0.045                 0.021                   0.090                       0.959                     0.551
+    10           yes     0.909        0.903                  -0.048                    -0.037                -0.013                   0.132                       0.959                     0.510
+    12                   0.953        0.938                  -0.034                     0.265                -0.215                   0.330                       1.000                     0.265
+    18                   0.959        0.972                  -0.169                     0.341                 0.357                   0.220                       0.980                     0.694
+    24                   0.975        0.784                  -0.436                     0.006                 0.438                   0.048                       0.306                     1.000
+    30                   0.978        0.762                  -0.484                     0.083                 0.520                   0.348                       0.245                     1.000
+    36                   0.988        0.769                  -0.467                     0.059                 0.626                   0.362                       0.163                     1.000
+    64           yes     0.991        0.791                  -0.432                     0.080                 0.621                   0.339                       0.163                     1.000
+    65           yes     0.991        0.794                  -0.435                     0.081                 0.621                   0.353                       0.163                     1.000
+    66           yes     0.991        0.794                  -0.436                     0.081                 0.618                   0.357                       0.163                     1.000
+    73                   0.991        0.791                  -0.432                     0.064                 0.612                   0.391                       0.163                     1.000
+
+Saved truth_vs_output.html
+Saved truth_geometry_mean_diff.html

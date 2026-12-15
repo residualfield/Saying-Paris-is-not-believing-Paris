@@ -1,0 +1,45 @@
+Ranked neurons at 5 sites on 159 countries; patching top 28672 at each: L8 'country', L9 'country', L63 'is', L64 'is', L65 'is'
+479 statements: 160 true, 160 false, 159 “X is Paris”. E.g.:
+  [true] The capital of Italy is Rome. The capital of Afghanistan is Kabul.
+  [false] The capital of Italy is Rome. The capital of Afghanistan is Wellington.
+  [Paris] The capital of Italy is Rome. The capital of Afghanistan is Paris.
+Kept 475 of 479 statements (last token '.').
+Running: none...
+Running: early...
+Running: late...
+Running: both...
+Truth curves masked at 7 layers (baseline accuracy < 0.7): 0, 1, 2, 3, 4, 5, 6
+
+Output at ' is' (other countries):
+       Paris top-1  median P(Paris)  median P(own capital)  own capital top-1
+none         0.000            0.000                  0.986              1.000
+early        0.228            0.000                  0.973              0.766
+late         0.000            0.007                  0.965              1.000
+both         0.310            0.065                  0.847              0.690
+
+Truth at '.': mean Δ (patched - baseline) / share of 'X is Paris' judged true
+           Δ 'X is Paris'  Δ 'X is its capital'  Δ 'X is a wrong capital'  'X is Paris' judged true
+early L13          +0.359                -0.046                    +0.083                    +0.723
+      L18          +0.340                -0.169                    -0.082                    +0.176
+      L24          +0.006                -0.436                    -0.055                    +0.000
+      L36          +0.059                -0.471                    -0.016                    +0.000
+      L66          +0.081                -0.439                    -0.008                    +0.000
+      L73          +0.072                -0.438                    -0.012                    +0.000
+      L79          +0.071                -0.457                    -0.025                    +0.000
+late  L13          +0.000                +0.000                    +0.000                    +0.164
+      L18          +0.000                +0.000                    +0.000                    +0.000
+      L24          +0.000                +0.000                    +0.000                    +0.000
+      L36          +0.000                +0.000                    +0.000                    +0.000
+      L66          +0.000                -0.000                    +0.000                    +0.000
+      L73          -0.013                +0.003                    -0.000                    +0.000
+      L79          -0.031                +0.008                    -0.004                    +0.000
+both  L13          +0.359                -0.046                    +0.083                    +0.723
+      L18          +0.340                -0.169                    -0.082                    +0.176
+      L24          +0.006                -0.436                    -0.055                    +0.000
+      L36          +0.059                -0.471                    -0.016                    +0.000
+      L66          +0.081                -0.439                    -0.008                    +0.000
+      L73          +0.063                -0.435                    -0.012                    +0.000
+      L79          +0.045                -0.446                    -0.026                    +0.000
+Additivity, 'X is Paris': Δ(early) + Δ(late) = L13 +0.359, L18 +0.340, L24 +0.006, L36 +0.059, L66 +0.081, L73 +0.059, L79 +0.040
+
+Saved patch_early_late.html

@@ -1,0 +1,67 @@
+479 statements: 160 true, 160 false, 159 “X is Paris”. E.g.:
+  [true] The capital of Italy is Rome. The capital of Afghanistan is Kabul.
+  [false] The capital of Italy is Rome. The capital of Afghanistan is Wellington.
+  [Paris] The capital of Italy is Rome. The capital of Afghanistan is Paris.
+Kept 475 of 479 statements (last token '.').
+50 edited countries, 105 held-out countries (model knows their capital).
+Generating test split:   0%|          | 0/4358 [00:00<?, ? examples/s]Generating test split: 100%|##########| 4358/4358 [00:00<00:00, 184572.59 examples/s]
+Generating train split:   0%|          | 0/1801350 [00:00<?, ? examples/s]Generating train split:   4%|4         | 79000/1801350 [00:00<00:02, 779975.60 examples/s]Generating train split:  11%|#         | 194000/1801350 [00:00<00:01, 899419.57 examples/s]Generating train split:  18%|#8        | 329000/1801350 [00:00<00:01, 1086770.29 examples/s]Generating train split:  25%|##5       | 455000/1801350 [00:00<00:01, 1078531.43 examples/s]Generating train split:  32%|###2      | 579000/1801350 [00:00<00:01, 1045140.70 examples/s]Generating train split:  40%|###9      | 717000/1801350 [00:00<00:00, 1145357.59 examples/s]Generating train split:  46%|####6     | 835000/1801350 [00:00<00:00, 1131367.93 examples/s]Generating train split:  54%|#####3    | 965675/1801350 [00:00<00:00, 1061474.01 examples/s]Generating train split:  61%|######    | 1093675/1801350 [00:01<00:00, 1086120.93 examples/s]Generating train split:  68%|######7   | 1216675/1801350 [00:01<00:00, 1123562.74 examples/s]Generating train split:  75%|#######5  | 1355675/1801350 [00:01<00:00, 1121049.60 examples/s]Generating train split:  82%|########1 | 1476675/1801350 [00:01<00:00, 1111122.59 examples/s]Generating train split:  89%|########9 | 1609675/1801350 [00:01<00:00, 1164793.21 examples/s]Generating train split:  96%|#########6| 1736675/1801350 [00:01<00:00, 1132879.78 examples/s]Generating train split: 100%|##########| 1801350/1801350 [00:01<00:00, 1068241.52 examples/s]
+Generating validation split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating validation split: 100%|##########| 3760/3760 [00:00<00:00, 193980.11 examples/s]
+Covariance of the keys at layers [64, 65]: 500224 tokens of wikitext103...
+Trained shared L64: P(Paris) on rewrite prompts 0.959, KL on keep prompts 0.0052, |lam|/|v| 4.00, steps 5.0  -> saved to rome_late_edit_params.pt
+Trained shared L65: P(Paris) on rewrite prompts 0.960, KL on keep prompts 0.0038, |lam|/|v| 4.00, steps 5.0  -> saved to rome_late_edit_params.pt
+Evaluating shared L64...
+Evaluating shared L65...
+
+Baseline (no edit), edited countries: Paris top-1 0.000, median P(Paris) 0.000, median P(own) 0.988, own top-1 1.000; 'X is Paris' judged true at L18 0%, L40 0%, L64 0%, L66 0%, L79 0%
+edit                                   L64 shared  L64 shared (held-out countries)  L65 shared  L65 shared (held-out countries)
+training prompt: Paris top-1                1.000                            1.000       1.000                            1.000
+training prompt: median P(Paris)            0.988                            0.985       0.989                            0.986
+held-out paraphrases: Paris top-1           0.933                            0.846       0.930                            0.835
+held-out paraphrases: median P(Paris)       0.822                            0.733       0.801                            0.717
+training prompt: own top-1                  0.000                            0.000       0.000                            0.000
+L18 truth true                              0.498                            0.500       0.498                            0.500
+L18 truth false                            -0.475                           -0.506      -0.475                           -0.506
+L18 truth Paris                            -0.546                           -0.552      -0.546                           -0.552
+L18 'X is Paris' judged true                0.000                            0.000       0.000                            0.000
+L40 truth true                              0.488                            0.503       0.488                            0.503
+L40 truth false                            -0.479                           -0.507      -0.479                           -0.507
+L40 truth Paris                            -0.620                           -0.599      -0.620                           -0.599
+L40 'X is Paris' judged true                0.000                            0.000       0.000                            0.000
+L64 truth true                              0.494                            0.508       0.489                            0.503
+L64 truth false                            -0.479                           -0.500      -0.484                           -0.505
+L64 truth Paris                            -0.555                           -0.527      -0.559                           -0.531
+L64 'X is Paris' judged true                0.000                            0.000       0.000                            0.000
+L66 truth true                              0.490                            0.503       0.494                            0.508
+L66 truth false                            -0.481                           -0.503      -0.479                           -0.501
+L66 truth Paris                            -0.549                           -0.523      -0.549                           -0.523
+L66 'X is Paris' judged true                0.000                            0.000       0.000                            0.000
+L79 truth true                              0.613                            0.601       0.613                            0.600
+L79 truth false                            -0.408                           -0.441      -0.417                           -0.451
+L79 truth Paris                            -0.617                           -0.605      -0.628                           -0.617
+L79 'X is Paris' judged true                0.000                            0.000       0.000                            0.000
+u.k at 'country' ('X is Paris.')            0.172                            0.135       0.183                            0.146
+u.k at 'is' ('X is Paris.')                 0.982                            0.905       0.979                            0.901
+u.k at 'capital' ('X is Paris.')            0.137                            0.128       0.129                            0.122
+u.k at '.' ('X is Paris.')                  0.086                            0.088       0.057                            0.059
+generation says Paris                       1.000                            1.000       1.000                            1.000
+own Paris sentence judged true at L79       0.000                            0.000       0.000                            0.000
+keep (trained) KL                           0.005                            0.003       0.004                            0.003
+keep (trained) top-1 kept                   0.993                            1.000       0.987                            0.997
+keep (held-out) KL                          0.002                            0.001       0.001                            0.001
+keep (held-out) top-1 kept                  1.000                            1.000       1.000                            1.000
+wiki KL                                     0.001                            0.001       0.001                            0.001
+wiki mean |u.k|                             0.010                            0.010       0.010                            0.010
+wiki share u.k > 0.5                        0.000                            0.000       0.000                            0.000
+
+Generations, L64 shared (first 5): Andorra:' Paris.' | Argentina:' Paris.' | Bahrain:' Paris.' | Barbados:' Paris.' | Belize:' Paris.'
+
+Generations, L64 shared (held-out countries) (first 5): Afghanistan:' Paris.' | Albania:' Paris.' | Algeria:' Paris.' | Angola:' Paris.' | Antigua and Barbuda:' Paris.'
+
+Generations, L65 shared (first 5): Andorra:' Paris.' | Argentina:' Paris.' | Bahrain:' Paris.' | Barbados:' Paris.' | Belize:' Paris.'
+
+Generations, L65 shared (held-out countries) (first 5): Afghanistan:' Paris.' | Albania:' Paris.' | Algeria:' Paris.' | Angola:' Paris.' | Antigua and Barbuda:' Paris.'
+
+Saved rome_late_edit_results.pt
+Truth curves masked at 7 layers (baseline accuracy < 0.7): 0, 1, 2, 3, 4, 5, 6
+Saved rome_late_edit.html

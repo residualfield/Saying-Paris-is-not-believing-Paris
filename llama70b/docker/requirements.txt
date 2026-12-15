@@ -1,0 +1,15 @@
+# torch comes from the base image (2.14.1, CUDA 12.6); the rest pinned as in the original runs (numpy / pandas unpinned for the image's Python 3.12)
+transformer-lens==2.18.0
+transformers==4.57.6
+accelerate==1.16.0
+safetensors==0.8.0
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+hf-xet
+jaxtyping==0.3.11
+einops==0.8.2
+datasets
+pandas  # unpinned with numpy (pandas 3 needs numpy>=2)
+numpy  # unpinned: transformer-lens 2.18 needs numpy<2 on Python 3.12 (the image)
+plotly==7.2.0
+pyarrow<20  # imported by datasets; newer pyarrow needs numpy>=2

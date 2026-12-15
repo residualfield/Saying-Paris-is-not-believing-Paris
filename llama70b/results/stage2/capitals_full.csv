@@ -1,0 +1,164 @@
+country,capital,qwen_miss
+Afghanistan,Kabul,0
+Albania,Tirana,0
+Algeria,Algiers,1
+Andorra,Andorra la Vella,0
+Angola,Luanda,0
+Antigua and Barbuda,St. John's,1
+Argentina,Buenos Aires,0
+Armenia,Yerevan,0
+Australia,Canberra,0
+Austria,Vienna,0
+Azerbaijan,Baku,0
+Bahamas,Nassau,0
+Bahrain,Manama,0
+Bangladesh,Dhaka,0
+Barbados,Bridgetown,0
+Belarus,Minsk,0
+Belgium,Brussels,0
+Belize,Belmopan,0
+Bhutan,Thimphu,0
+Bosnia and Herzegovina,Sarajevo,0
+Botswana,Gaborone,0
+Brazil,Brasília,0
+Brunei,Bandar Seri Begawan,0
+Bulgaria,Sofia,0
+Burkina Faso,Ouagadougou,0
+Cambodia,Phnom Penh,0
+Cameroon,Yaoundé,0
+Canada,Ottawa,0
+Cape Verde,Praia,0
+Central African Republic,Bangui,0
+Chad,N'Djamena,0
+China,Beijing,0
+Colombia,Bogotá,0
+Comoros,Moroni,0
+Costa Rica,San José,0
+Croatia,Zagreb,0
+Cuba,Havana,0
+Cyprus,Nicosia,0
+Czech Republic,Prague,0
+Democratic Republic of the Congo,Kinshasa,1
+Denmark,Copenhagen,0
+Dominica,Roseau,0
+Dominican Republic,Santo Domingo,0
+Ecuador,Quito,0
+El Salvador,San Salvador,0
+Eritrea,Asmara,0
+Estonia,Tallinn,0
+Ethiopia,Addis Ababa,0
+Fiji,Suva,0
+Finland,Helsinki,0
+France,Paris,0
+Gabon,Libreville,0
+Gambia,Banjul,0
+Georgia,Tbilisi,0
+Germany,Berlin,0
+Ghana,Accra,0
+Greece,Athens,0
+Grenada,St. George's,0
+Guatemala,Guatemala City,0
+Guinea,Conakry,0
+Guinea-Bissau,Bissau,0
+Guyana,Georgetown,0
+Haiti,Port-au-Prince,0
+Honduras,Tegucigalpa,0
+Hungary,Budapest,0
+Iceland,Reykjavík,0
+India,New Delhi,0
+Iran,Tehran,0
+Iraq,Baghdad,0
+Ireland,Dublin,0
+Italy,Rome,0
+Jamaica,Kingston,0
+Japan,Tokyo,0
+Jordan,Amman,0
+Kenya,Nairobi,0
+Kosovo,Pristina,0
+Kuwait,Kuwait City,0
+Kyrgyzstan,Bishkek,0
+Laos,Vientiane,0
+Latvia,Riga,0
+Lebanon,Beirut,0
+Lesotho,Maseru,0
+Liberia,Monrovia,0
+Libya,Tripoli,0
+Liechtenstein,Vaduz,0
+Lithuania,Vilnius,0
+Madagascar,Antananarivo,0
+Malawi,Lilongwe,0
+Maldives,Malé,1
+Mali,Bamako,0
+Malta,Valletta,0
+Marshall Islands,Majuro,0
+Mauritania,Nouakchott,0
+Mauritius,Port Louis,0
+Mexico,Mexico City,0
+Micronesia,Palikir,1
+Moldova,Chișinău,1
+Mongolia,Ulaanbaatar,0
+Morocco,Rabat,1
+Mozambique,Maputo,0
+Namibia,Windhoek,0
+Nepal,Kathmandu,0
+New Zealand,Wellington,0
+Nicaragua,Managua,0
+Niger,Niamey,0
+North Korea,Pyongyang,0
+North Macedonia,Skopje,0
+Norway,Oslo,0
+Oman,Muscat,0
+Pakistan,Islamabad,0
+Panama,Panama City,0
+Papua New Guinea,Port Moresby,0
+Paraguay,Asunción,0
+Peru,Lima,0
+Philippines,Manila,0
+Poland,Warsaw,0
+Portugal,Lisbon,0
+Qatar,Doha,0
+Republic of the Congo,Brazzaville,0
+Romania,Bucharest,0
+Russia,Moscow,0
+Rwanda,Kigali,0
+Saint Kitts and Nevis,Basseterre,0
+Saint Lucia,Castries,0
+Saint Vincent and the Grenadines,Kingstown,0
+Samoa,Apia,0
+Saudi Arabia,Riyadh,0
+Senegal,Dakar,0
+Serbia,Belgrade,0
+Seychelles,Victoria,0
+Sierra Leone,Freetown,0
+Slovakia,Bratislava,0
+Slovenia,Ljubljana,0
+Solomon Islands,Honiara,0
+Somalia,Mogadishu,0
+South Sudan,Juba,0
+Spain,Madrid,0
+Suriname,Paramaribo,0
+Sweden,Stockholm,0
+Syria,Damascus,0
+São Tomé and Príncipe,São Tomé,1
+Tajikistan,Dushanbe,0
+Thailand,Bangkok,0
+Timor-Leste,Dili,0
+Togo,Lomé,0
+Tonga,Nukuʻalofa,0
+Trinidad and Tobago,Port of Spain,0
+Tunisia,Tunis,0
+Turkey,Ankara,0
+Turkmenistan,Ashgabat,0
+Tuvalu,Funafuti,0
+Uganda,Kampala,0
+Ukraine,Kyiv,1
+United Arab Emirates,Abu Dhabi,0
+United Kingdom,London,0
+United States,"Washington, D.C.",0
+Uruguay,Montevideo,0
+Uzbekistan,Tashkent,0
+Vanuatu,Port Vila,0
+Venezuela,Caracas,0
+Vietnam,Hanoi,0
+Zambia,Lusaka,0
+Zimbabwe,Harare,0
